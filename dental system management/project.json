@@ -1,0 +1,138 @@
+{
+  "id": "dental-system-management",
+  "localDirectory": "dental system management",
+  "title": "Dental Lab Management System",
+  "slug": "dental-lab-management",
+  "category": "Full-Stack Platforms",
+  "tagline": "Specialized ERP and billing application for commercial dental laboratories featuring role-based pricing redaction and odontogram charting.",
+  "description": "Engineered to modernize operations in commercial dental laboratories. Features strict dual-role authentication (Admin vs. Staff), database-enforced Row Level Security to prevent unauthorized price viewing, interactive dental arch odontogram mapping, and dual print formatting for unpriced internal work slips and priced client invoices.",
+  "problem": "This project started when my uncle recommended me to a dental lab client who was managing work orders and billing through handwritten records. After meeting with the client and understanding their workflow from the moment a doctor placed an order to the moment the finished work was billed, I proposed a web application to bring the entire process into one place.",
+  "contribution": "I built a React and Supabase application with separate staff and admin access. Staff can record incoming orders, update trial and completion dates, and prepare bill entries. Admins can review completed work, set prices that remain hidden from staff, generate printable bills, and track billing activity by date. The system also helps identify work that remains unfinished past its expected completion date.",
+  "areas": ["full-stack"],
+  "limitations": ["The portfolio contains a recorded walkthrough and screenshots rather than a public live deployment.", "Access-control behavior is represented by implementation references; no independent penetration test is claimed."],
+  "evidenceNote": "Understanding the workflow\n\nDuring my first meeting with the client, I asked questions about every step of the existing process.\n\nWhen a dentist placed an order, the staff recorded details such as the doctor and patient names, product specifications, shade, serial number, and any required trial dates. Once the work was completed, they updated the original record and prepared a separate bill entry.\n\nThe admin would then review the bills, enter the prices, print them, and send them with the completed work. Since multiple bills could be created on the same day, the client also needed a way to review and search billing records by date.\n\nOne requirement that stood out was pricing confidentiality. Staff needed to prepare the work and bill entries, but the admin had to retain control over the actual prices.\n\nI designed the application around these separate responsibilities, with order tracking, completion reminders, date-based billing records, and role-based access. The goal was to replace a notebook-dependent workflow with a process where work could be tracked from the initial order through completion and billing.",
+  "featuredPriority": 5,
+  "presentationMode": "VIDEO_DEMO",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/Dental-system-management",
+  "status": "completed",
+  "year": 2025,
+  "techStack": {
+    "primaryLanguage": "JavaScript",
+    "frontend": [
+      "React 18.2",
+      "React Router DOM 6.11",
+      "Axios 1.4",
+      "Modern CSS Modules",
+      "JWT-Decode"
+    ],
+    "backend": [
+      "Supabase",
+      "PostgreSQL 15",
+      "Supabase Auth",
+      "Supabase Storage"
+    ],
+    "aiData": [
+      "PLpgSQL Schema Migrations",
+      "Row Level Security (RLS) Policies",
+      "FDI Tooth Serialization"
+    ],
+    "infrastructure": [
+      "Hostinger Business / Vercel",
+      "Supabase Pro Cloud",
+      "Jest",
+      "React Testing Library"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Database-Level Row Level Security (RLS) Redaction",
+      "mechanism": "Pricing was sensitive information for the client. Staff needed to record and update orders without being able to view the admin's pricing and billing details, so access restrictions had to be enforced at the database level rather than relying only on the interface.",
+      "impact": "Database policies restrict staff queries from reading pricing fields and revenue summaries while retaining work-order access.",
+      "codeReference": "supabase/fix_bill_items_rls.sql"
+    },
+    {
+      "title": "Interactive FDI Odontogram State Serialization",
+      "mechanism": "I also worked on representing tooth-related information in a structured format, so dental records could capture more detail than a basic text entry. The odontogram needed to preserve the selected tooth and its associated state.",
+      "impact": "Ensures precise clinical communication between ordering dentists and lab technicians without manual transcription errors.",
+      "codeReference": "src/components/dental/Odontogram.js"
+    },
+    {
+      "title": "Thermal & Laser Dual-Bill Print Engine",
+      "mechanism": "The client's workflow ended with a printed bill accompanying the completed dental work. I built the printing functionality around that final step, with formatted documents suitable for the lab's billing process.",
+      "impact": "Provides separate print-ready documentation for workshop benches and clinic deliveries.",
+      "codeReference": "src/utils/BillPrintUtils.js"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": "https://github.com/user-attachments/assets/32b640ce-aa08-4ff1-8b6d-4cbfb58ed4d6",
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "dental system management/admin-dashboard.png",
+        "filename": "admin-dashboard.png",
+        "caption": "Admin Master Operations Dashboard with revenue statistics, work order pipeline, and account controls.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": true
+      },
+      {
+        "path": "dental system management/bill-printing.png",
+        "filename": "bill-printing.png",
+        "caption": "Printable Laboratory Tax Invoice featuring dental chart visualization and treatment breakdowns.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "dental system management/bills-management.png",
+        "filename": "bills-management.png",
+        "caption": "Dual Billing Manager for generating initial technician slips and final client statements.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "dental system management/work-orders.png",
+        "filename": "work-orders.png",
+        "caption": "Work Order Tracking Table with lifecycle states (pending, in progress, completed).",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "dental system management/staff-dashboard.png",
+        "filename": "staff-dashboard.png",
+        "caption": "Staff Technician Workbench with price-redacted work order queues.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "dental system management/login.png",
+        "filename": "login.png",
+        "caption": "Dual-Role Authentication Gateway for laboratory administrators and technical staff.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "dental system management/WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
+        "filename": "WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
+        "caption": "Tablet-optimized responsive layout for dental laboratory bench use.",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16:9",
+        "isHero": false
+      }
+    ]
+  }
+}

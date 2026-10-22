@@ -1,0 +1,89 @@
+{
+  "id": "college-chatbot",
+  "localDirectory": "college chatbot",
+  "title": "St. Xavier's College Assistant Chatbot",
+  "slug": "college-assistant-chatbot",
+  "category": "Autonomous & AI Systems",
+  "tagline": "Semantic RAG assistant for St. Xavier’s Technical Institute streaming answers from college syllabi, faculty directories, and admissions policies.",
+  "description": "A retrieval-augmented generation (RAG) assistant developed for St. Xavier's Technical Institute. It ingests academic PDFs and faculty data into Pinecone vector indexes and streams answers to student queries over Server-Sent Events with conversational context retention.",
+  "problem": "Students need a faster way to find answers spread across academic documents, faculty information, and admissions material.",
+  "contribution": "Implemented document ingestion and chunking, vector retrieval, conversational query handling, streamed responses, and the student-facing chat interface.",
+  "areas": ["ai", "full-stack"],
+  "limitations": ["Answer quality depends on the indexed institutional material and retrieval coverage.", "The available evidence does not include a formal hallucination or latency benchmark."],
+  "evidenceNote": "A recorded interface demonstration and source repository are linked. Performance and answer quality are described qualitatively because no reproducible evaluation report is stored with this portfolio.",
+  "featuredPriority": 6,
+  "presentationMode": "VIDEO_DEMO",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/College-assistant-chatbot",
+  "status": "completed",
+  "year": 2024,
+  "techStack": {
+    "primaryLanguage": "TypeScript",
+    "frontend": [
+      "Next.js 14",
+      "React 18.2",
+      "TypeScript 5",
+      "Tailwind CSS",
+      "Framer Motion 11.0",
+      "NextUI React",
+      "Radix UI"
+    ],
+    "backend": [
+      "Next.js Edge API Routes",
+      "Server-Sent Events (SSE)",
+      "Stateless Client History Tuples",
+      "Node.js"
+    ],
+    "aiData": [
+      "LangChain 0.0.186",
+      "OpenAI API (GPT-4 / Ada Embeddings)",
+      "Pinecone Vector DB 1.1",
+      "PDF-Parse",
+      "ExcelJS"
+    ],
+    "infrastructure": [
+      "Vercel",
+      "GitHub Codespaces",
+      "Yarn",
+      "Prettier",
+      "ESLint"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Automated Vector Ingestion & Chunking Pipeline",
+      "mechanism": "Processes institutional PDFs using LangChain RecursiveCharacterTextSplitter (1000-char chunks, 200-char overlap) and OpenAI embeddings.",
+      "impact": "Transforms complex academic documents into semantically searchable vectors indexed across isolated Pinecone namespaces.",
+      "codeReference": "scripts/ingest-data.ts"
+    },
+    {
+      "title": "Server-Sent Events (SSE) Token Streaming",
+      "mechanism": "Hooks @microsoft/fetch-event-source on the client to Next.js streaming API routes, updating markdown and typewriter state token-by-token.",
+      "impact": "Shows partial responses as they arrive, making the chat interaction feel responsive without waiting for a complete answer.",
+      "codeReference": "pages/api/chat.ts"
+    },
+    {
+      "title": "Conversational Anaphora Resolution Window",
+      "mechanism": "Conversation context is passed statelessly from client request payloads into LangChain's ChatPromptTemplate condense step before querying Pinecone, with zero database overhead.",
+      "impact": "Enables natural multi-turn inquiry (e.g. 'what are the prerequisites for that course?') without losing retrieval grounding.",
+      "codeReference": "utils/makechain.ts"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": "https://github.com/kayas881/College-assistant-chatbot/raw/main/assets/16.06.2025_19.23.38_REC.gif",
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "college chatbot/Screenshot (37).png",
+        "filename": "Screenshot (37).png",
+        "caption": "College Assistant Chatbot interface for St. Xavier's Technical Institute showcasing dark-theme UI and live demo preview.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": true
+      }
+    ]
+  }
+}

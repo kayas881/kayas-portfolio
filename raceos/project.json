@@ -1,0 +1,187 @@
+{
+  "id": "raceos",
+  "localDirectory": "raceos",
+  "title": "Race-OS",
+  "slug": "race-os",
+  "category": "Full-Stack Platforms",
+  "tagline": "Full-stack financial operating system unifying Plaid banking feeds, YouTube ad revenue, and automated quarterly tax forecasting.",
+  "description": "A financial hub for creators and independent digital workers that brings income, expenses, invoicing, and tax-planning workflows into one interface. It integrates banking synchronization, income reconciliation, assisted expense classification, quarterly tax estimates, and invoice generation.",
+  "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
+  "contribution": "Implemented the full-stack product experience, including authenticated data flows, financial dashboards, classification assistance, tax-planning interfaces, and PDF invoice generation.",
+  "areas": ["full-stack"],
+  "limitations": ["Private application routes require the visitor to authenticate.", "Financial calculations are product features, not tax advice; configured integrations determine which external data is available."],
+  "evidenceNote": "The portfolio provides interface screenshots and links to the source repository and authenticated deployment. No independent production SLA or accuracy study is included here.",
+  "featuredPriority": 1,
+  "presentationMode": "LIVE_EMBED",
+  "liveUrl": "https://raceos.me",
+  "repoUrl": "https://github.com/kayas881/Race-OS",
+  "status": "production",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "JavaScript",
+    "frontend": [
+      "React 18.2",
+      "Tailwind CSS 3.3",
+      "Framer Motion 12.2",
+      "Recharts 2.8",
+      "React Query 3.39",
+      "Clerk React 6.14",
+      "Lucide React",
+      "Currency.js"
+    ],
+    "backend": [
+      "Node.js",
+      "Express 4.18",
+      "Mongoose 8.0",
+      "MongoDB",
+      "Clerk Express 2.1",
+      "Express Rate Limit",
+      "Helmet",
+      "Winston 3.11"
+    ],
+    "aiData": [
+      "Natural 6.8",
+      "Compromise 14.10",
+      "ML-Matrix 6.10",
+      "Plaid API 11.0",
+      "Google APIs (YouTube Data)",
+      "CSV Parser"
+    ],
+    "infrastructure": [
+      "Docker",
+      "Docker Compose",
+      "Puppeteer 24.17",
+      "HTML-PDF-Node",
+      "SendGrid Mail",
+      "Nodemailer",
+      "MongoDB Memory Server"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Hybrid NLP & Heuristic Expense Classification",
+      "mechanism": "Tokenizes unstructured transaction strings with natural and compromise while evaluating deduction heuristics to flag business write-offs.",
+      "impact": "Provides suggested transaction categories with a manual correction path instead of treating automated labels as final.",
+      "codeReference": "financial-hub/backend/server.js"
+    },
+    {
+      "title": "Dynamic Quarterly Tax Calculation Matrix",
+      "mechanism": "Evaluates progressive federal and state tax algorithms against YTD net income and deductible write-offs in real-time.",
+      "impact": "Automates IRS quarterly filing countdowns (Q1-Q4) and dynamically isolates an automated 'Tax Jar' reserve.",
+      "codeReference": "financial-hub/frontend/src/pages/Tax.js"
+    },
+    {
+      "title": "Clerk Auth Bridge & Headless Invoice Engine",
+      "mechanism": "Deploys a custom ClerkTokenBridge for JWT propagation across shared fetch utilities and spins up headless Puppeteer instances for PDF compilation.",
+      "impact": "Decouples authentication from React component hierarchies and supports consistently formatted PDF invoices.",
+      "codeReference": "financial-hub/frontend/src/utils/api.js"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": "https://raceos.me",
+    "screenshots": [
+      {
+        "path": "raceos/Screenshot (12).png",
+        "filename": "Screenshot (12).png",
+        "caption": "Primary Financial Dashboard with balance, overdue quarterly tax banner, and Tax Jar allocation.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": true
+      },
+      {
+        "path": "raceos/Screenshot (13).png",
+        "filename": "Screenshot (13).png",
+        "caption": "Recent transactions view with assisted categorization and summary indicators shown in the application UI.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (14).png",
+        "filename": "Screenshot (14).png",
+        "caption": "Searchable Transactions Table with deductibility flags and Plaid bank badges.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (15).png",
+        "filename": "Screenshot (15).png",
+        "caption": "Granular Transaction Category Dropdown (Ad Revenue, Sponsorships, Equipment, Travel, Meals).",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (16).png",
+        "filename": "Screenshot (16).png",
+        "caption": "Connected Accounts view supporting CSV bank statement imports and Plaid Sandbox sync.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (17).png",
+        "filename": "Screenshot (17).png",
+        "caption": "Invoices Ledger with PDF generation, direct email dispatch, and payment tracking.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (18).png",
+        "filename": "Screenshot (18).png",
+        "caption": "Client Management directory showing total billed amounts and outstanding balances.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (19).png",
+        "filename": "Screenshot (19).png",
+        "caption": "Reports and analytics view with cash-flow charts and an application-generated tax forecast.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (20).png",
+        "filename": "Screenshot (20).png",
+        "caption": "Creator Integrations Hub for YouTube, Twitch, Patreon, Substack, and Plaid banking.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (21).png",
+        "filename": "Screenshot (21).png",
+        "caption": "Dedicated Tax Center with YTD tax summary, Q1-Q4 due date countdowns, and IRS schedule alerts.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "raceos/Screenshot (22).png",
+        "filename": "Screenshot (22).png",
+        "caption": "White-Label Branding & Notifications engine with custom business name, logo, and hex palettes.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      }
+    ]
+  }
+}

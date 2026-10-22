@@ -1,0 +1,955 @@
+[
+  {
+    "id": "raceos",
+    "localDirectory": "raceos",
+    "title": "Race-OS",
+    "slug": "race-os",
+    "category": "Full-Stack Platforms",
+    "tagline": "Full-stack financial operating system unifying Plaid banking feeds, YouTube ad revenue, and automated quarterly tax forecasting.",
+    "description": "A financial hub for creators and independent digital workers that brings income, expenses, invoicing, and tax-planning workflows into one interface. It integrates banking synchronization, income reconciliation, assisted expense classification, quarterly tax estimates, and invoice generation.",
+    "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
+    "contribution": "Implemented the full-stack product experience, including authenticated data flows, financial dashboards, classification assistance, tax-planning interfaces, and PDF invoice generation.",
+    "areas": [
+      "full-stack"
+    ],
+    "limitations": [
+      "Private application routes require the visitor to authenticate.",
+      "Financial calculations are product features, not tax advice; configured integrations determine which external data is available."
+    ],
+    "evidenceNote": "The portfolio provides interface screenshots and links to the source repository and authenticated deployment. No independent production SLA or accuracy study is included here.",
+    "featuredPriority": 1,
+    "presentationMode": "LIVE_EMBED",
+    "liveUrl": "https://raceos.me",
+    "repoUrl": "https://github.com/kayas881/Race-OS",
+    "status": "production",
+    "year": 2026,
+    "techStack": {
+      "primaryLanguage": "JavaScript",
+      "frontend": [
+        "React 18.2",
+        "Tailwind CSS 3.3",
+        "Framer Motion 12.2",
+        "Recharts 2.8",
+        "React Query 3.39",
+        "Clerk React 6.14",
+        "Lucide React",
+        "Currency.js"
+      ],
+      "backend": [
+        "Node.js",
+        "Express 4.18",
+        "Mongoose 8.0",
+        "MongoDB",
+        "Clerk Express 2.1",
+        "Express Rate Limit",
+        "Helmet",
+        "Winston 3.11"
+      ],
+      "aiData": [
+        "Natural 6.8",
+        "Compromise 14.10",
+        "ML-Matrix 6.10",
+        "Plaid API 11.0",
+        "Google APIs (YouTube Data)",
+        "CSV Parser"
+      ],
+      "infrastructure": [
+        "Docker",
+        "Docker Compose",
+        "Puppeteer 24.17",
+        "HTML-PDF-Node",
+        "SendGrid Mail",
+        "Nodemailer",
+        "MongoDB Memory Server"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Hybrid NLP & Heuristic Expense Classification",
+        "mechanism": "Tokenizes unstructured transaction strings with natural and compromise while evaluating deduction heuristics to flag business write-offs.",
+        "impact": "Provides suggested transaction categories with a manual correction path instead of treating automated labels as final.",
+        "codeReference": "financial-hub/backend/server.js"
+      },
+      {
+        "title": "Dynamic Quarterly Tax Calculation Matrix",
+        "mechanism": "Evaluates progressive federal and state tax algorithms against YTD net income and deductible write-offs in real-time.",
+        "impact": "Automates IRS quarterly filing countdowns (Q1-Q4) and dynamically isolates an automated 'Tax Jar' reserve.",
+        "codeReference": "financial-hub/frontend/src/pages/Tax.js"
+      },
+      {
+        "title": "Clerk Auth Bridge & Headless Invoice Engine",
+        "mechanism": "Deploys a custom ClerkTokenBridge for JWT propagation across shared fetch utilities and spins up headless Puppeteer instances for PDF compilation.",
+        "impact": "Decouples authentication from React component hierarchies and supports consistently formatted PDF invoices.",
+        "codeReference": "financial-hub/frontend/src/utils/api.js"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": null,
+      "demoGifUrl": null,
+      "primaryEmbedUrl": "https://raceos.me",
+      "screenshots": [
+        {
+          "path": "raceos/Screenshot (12).png",
+          "filename": "Screenshot (12).png",
+          "caption": "Primary Financial Dashboard with balance, overdue quarterly tax banner, and Tax Jar allocation.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/raceos/Screenshot%20(12).png",
+          "sourcePath": "raceos/Screenshot (12).png"
+        },
+        {
+          "path": "raceos/Screenshot (13).png",
+          "filename": "Screenshot (13).png",
+          "caption": "Recent transactions view with assisted categorization and summary indicators shown in the application UI.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(13).png",
+          "sourcePath": "raceos/Screenshot (13).png"
+        },
+        {
+          "path": "raceos/Screenshot (14).png",
+          "filename": "Screenshot (14).png",
+          "caption": "Searchable Transactions Table with deductibility flags and Plaid bank badges.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(14).png",
+          "sourcePath": "raceos/Screenshot (14).png"
+        },
+        {
+          "path": "raceos/Screenshot (15).png",
+          "filename": "Screenshot (15).png",
+          "caption": "Granular Transaction Category Dropdown (Ad Revenue, Sponsorships, Equipment, Travel, Meals).",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(15).png",
+          "sourcePath": "raceos/Screenshot (15).png"
+        },
+        {
+          "path": "raceos/Screenshot (16).png",
+          "filename": "Screenshot (16).png",
+          "caption": "Connected Accounts view supporting CSV bank statement imports and Plaid Sandbox sync.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(16).png",
+          "sourcePath": "raceos/Screenshot (16).png"
+        },
+        {
+          "path": "raceos/Screenshot (17).png",
+          "filename": "Screenshot (17).png",
+          "caption": "Invoices Ledger with PDF generation, direct email dispatch, and payment tracking.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(17).png",
+          "sourcePath": "raceos/Screenshot (17).png"
+        },
+        {
+          "path": "raceos/Screenshot (18).png",
+          "filename": "Screenshot (18).png",
+          "caption": "Client Management directory showing total billed amounts and outstanding balances.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(18).png",
+          "sourcePath": "raceos/Screenshot (18).png"
+        },
+        {
+          "path": "raceos/Screenshot (19).png",
+          "filename": "Screenshot (19).png",
+          "caption": "Reports and analytics view with cash-flow charts and an application-generated tax forecast.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(19).png",
+          "sourcePath": "raceos/Screenshot (19).png"
+        },
+        {
+          "path": "raceos/Screenshot (20).png",
+          "filename": "Screenshot (20).png",
+          "caption": "Creator Integrations Hub for YouTube, Twitch, Patreon, Substack, and Plaid banking.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(20).png",
+          "sourcePath": "raceos/Screenshot (20).png"
+        },
+        {
+          "path": "raceos/Screenshot (21).png",
+          "filename": "Screenshot (21).png",
+          "caption": "Dedicated Tax Center with YTD tax summary, Q1-Q4 due date countdowns, and IRS schedule alerts.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(21).png",
+          "sourcePath": "raceos/Screenshot (21).png"
+        },
+        {
+          "path": "raceos/Screenshot (22).png",
+          "filename": "Screenshot (22).png",
+          "caption": "White-Label Branding & Notifications engine with custom business name, logo, and hex palettes.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/raceos/Screenshot%20(22).png",
+          "sourcePath": "raceos/Screenshot (22).png"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gymnos",
+    "localDirectory": "gymnos",
+    "title": "Gymnos",
+    "slug": "gymnos",
+    "category": "Mobile Systems & Tools",
+    "tagline": "Mobile-first gym operating platform handling QR door check-ins, UPI fee collection, and batch announcements without app store friction.",
+    "description": "Built specifically for Indian fitness centre owners who manage memberships and front desks directly from their smartphones. Combines a public product landing page with a cross-platform React Native/Expo mobile app, PostgreSQL RPC concurrency safeguards, automated receipt generators, and direct APK delivery.",
+    "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
+    "contribution": "Built the React Native/Expo application and its supporting data workflows, QR attendance flow, payment records, receipts, segmented announcements, and direct Android distribution path.",
+    "areas": [
+      "full-stack"
+    ],
+    "limitations": [
+      "The embedded public site is the product landing experience; mobile operations are demonstrated through screenshots and repository evidence.",
+      "Direct APK distribution trades app-store discovery for a shorter release path."
+    ],
+    "evidenceNote": "What I wanted to solve\n\nI wanted the gym owner to know who his members were, when their memberships expired, and who still had outstanding fees, without relying on handwritten records or memory.\n\nMembers needed their own space, too — somewhere to check their membership status, register, receive announcements, and raise complaints. I also wanted notifications to respect when different members usually trained, rather than treating everyone as if they followed the same schedule.",
+    "featuredPriority": 2,
+    "presentationMode": "LIVE_EMBED",
+    "liveUrl": "https://gymnos.tech",
+    "repoUrl": "https://github.com/kayas881/gym-app",
+    "secondaryRepoUrl": "https://github.com/kayas881/Gymnos-Landing-page",
+    "secondaryRepoLabel": "Web Landing Page (HTML/CSS)",
+    "status": "production",
+    "year": 2026,
+    "techStack": {
+      "primaryLanguage": "TypeScript",
+      "frontend": [
+        "React Native",
+        "Expo",
+        "TypeScript 5",
+        "Modern CSS3",
+        "HTML5"
+      ],
+      "backend": [
+        "Supabase",
+        "PostgreSQL 15",
+        "Supabase Storage",
+        "Supabase Auth",
+        "Supabase Edge Functions"
+      ],
+      "aiData": [
+        "PLpgSQL Stored Procedures",
+        "Real-Time WebSocket Check-ins",
+        "Attendance Analytics"
+      ],
+      "infrastructure": [
+        "Expo Application Services (EAS)",
+        "GitHub Releases APK Pipeline",
+        "WhatsApp Business Deep Link"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Atomic Member Photo & Profile Mutation RPC",
+        "mechanism": "I wanted member details and profile photos to stay consistent when someone updated their profile, rather than risking partially saved changes.",
+        "impact": "Keeps related profile changes together and reduces the risk of overlapping front-desk updates overwriting member data.",
+        "codeReference": "app/manage-member.tsx"
+      },
+      {
+        "title": "Zero-Friction GitHub Releases Distribution",
+        "mechanism": "I wanted a practical way to get the app onto Android phones without making installation another obstacle for a small gym.",
+        "impact": "Bypasses Google Play Store review delays, mandatory subscriptions, and 15–30% platform billing commissions.",
+        "codeReference": "eas.json"
+      },
+      {
+        "title": "Time-Slot Partitioned Attendance & Broadcasts",
+        "mechanism": "Members train at different times. An announcement sent at night shouldn't unnecessarily disturb someone who only visits the gym in the morning.",
+        "impact": "Reduces off-shift notification noise and keeps attendance queries scoped to the relevant operating window.",
+        "codeReference": "supabase/migrations/attendance_slots.sql"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": null,
+      "demoGifUrl": null,
+      "primaryEmbedUrl": "https://gymnos.tech",
+      "screenshots": [
+        {
+          "path": "gymnos/Screenshot (5).png",
+          "filename": "Screenshot (5).png",
+          "caption": "Hero Landing Section on gymnos.tech with APK direct download, WhatsApp onboarding, and phone preview.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/gymnos/Screenshot%20(5).png",
+          "sourcePath": "gymnos/Screenshot (5).png"
+        },
+        {
+          "path": "gymnos/Screenshot (7).png",
+          "filename": "Screenshot (7).png",
+          "caption": "Feature 01: Real-time member roster with active, expiring, and pending subscription plan filters.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/gymnos/Screenshot%20(7).png",
+          "sourcePath": "gymnos/Screenshot (7).png"
+        },
+        {
+          "path": "gymnos/Screenshot (8).png",
+          "filename": "Screenshot (8).png",
+          "caption": "Feature 02: Cash & UPI fee payment ledger with instant digital receipt generation.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/gymnos/Screenshot%20(8).png",
+          "sourcePath": "gymnos/Screenshot (8).png"
+        },
+        {
+          "path": "gymnos/Screenshot (9).png",
+          "filename": "Screenshot (9).png",
+          "caption": "Feature 03: Digital QR check-in scanner and live front-desk attendance counter.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/gymnos/Screenshot%20(9).png",
+          "sourcePath": "gymnos/Screenshot (9).png"
+        },
+        {
+          "path": "gymnos/Screenshot (10).png",
+          "filename": "Screenshot (10).png",
+          "caption": "Feature 04: Segmented gym announcements targeted to staff or specific morning/evening batches.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/gymnos/Screenshot%20(10).png",
+          "sourcePath": "gymnos/Screenshot (10).png"
+        },
+        {
+          "path": "gymnos/Screenshot (11).png",
+          "filename": "Screenshot (11).png",
+          "caption": "Bottom Call to Action with APK direct distribution and instant WhatsApp contact link.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/gymnos/Screenshot%20(11).png",
+          "sourcePath": "gymnos/Screenshot (11).png"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kayas-assistant",
+    "localDirectory": "Kayas-assistant",
+    "title": "Kayas AI Assistant",
+    "slug": "kayas-assistant",
+    "category": "Autonomous & AI Systems",
+    "tagline": "Autonomous local desktop assistant combining Qwen3-32B reasoning with multi-layer computer vision, neural voice, and native Windows automation.",
+    "description": "A deep-reasoning desktop agent running locally on Windows. Integrates remote 32B AWQ inference hosted on Kaggle GPUs via secure tunnels, triple-layer desktop UI perception (pywinauto + OpenCV + Tesseract), accent-tolerant neural voice activation via faster-whisper and Edge TTS, and multi-tier memory (SQLite + ChromaDB vector search).",
+    "problem": "I have always been interested in automation systems and was really inspired by JARVIS-type technology. GPT launched while I was in diploma, which gave me hope that I could build something like that. I started experimenting with the GPT API, and that became my diploma final-year project — a [[college-chatbot|college chatbot]]. After graduating and starting B.Tech, I began this in 2024: a personal JARVIS-like system that automates Windows workflows.",
+    "contribution": "Built the agent loop, remote model connection, layered desktop perception and automation, voice pipeline, memory system, and local control surfaces.",
+    "areas": [
+      "ai",
+      "infrastructure"
+    ],
+    "limitations": [
+      "This is active development and depends on an external GPU runtime for the configured large model.",
+      "Desktop automation reliability varies with application markup, visual state, and operating-system permissions."
+    ],
+    "evidenceNote": "A video walkthrough, repository, and file-level implementation references are available. Latency and wake-word quality are not stated as formal benchmarks because test conditions are not included here.",
+    "featuredPriority": 3,
+    "presentationMode": "VIDEO_DEMO",
+    "liveUrl": null,
+    "repoUrl": "https://github.com/kayas881/kayas_Assistant",
+    "status": "active-development",
+    "year": "2024–2026",
+    "techStack": {
+      "primaryLanguage": "Python",
+      "frontend": [
+        "Rich CLI",
+        "HTML5/Jinja Local GUI",
+        "Pystray System Tray"
+      ],
+      "backend": [
+        "FastAPI 0.112",
+        "Uvicorn 0.30",
+        "Pydantic 2.9",
+        "Aiohttp 3.9",
+        "Psutil 5.9"
+      ],
+      "aiData": [
+        "Qwen3-32B-AWQ (vLLM)",
+        "Hugging Face PEFT (LoRA)",
+        "ChromaDB 0.5",
+        "SQLite",
+        "Faster-Whisper 1.1",
+        "Edge-TTS"
+      ],
+      "infrastructure": [
+        "Pywinauto 0.6.8",
+        "OpenCV 4.10",
+        "Tesseract OCR",
+        "Playwright 1.46",
+        "Ngrok Tunnels"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Three-Tier Multi-Layer Desktop Perception",
+        "mechanism": "Chains Windows UI Automation (Layer A), computer vision template matching (Layer B), and OCR text parsing (Layer C) in sequence.",
+        "impact": "Provides fallback perception strategies when a Windows interface is not exposed reliably through a single automation method.",
+        "codeReference": "src/executors/desktop_exec.py"
+      },
+      {
+        "title": "Remote 32B AWQ Inference with Structured Tool-Routing",
+        "mechanism": "Streams prompt contexts to a remote Qwen3-32B-AWQ vLLM instance over encrypted ngrok tunnels, isolating <think> blocks from JSON tool calls.",
+        "impact": "Enables complex multi-step reasoning and reliable tool execution on commodity client hardware without a local 24GB+ GPU.",
+        "codeReference": "src/agent/http_llm.py"
+      },
+      {
+        "title": "Phonetic Accent-Tolerant Ambient Wake-Word Pipeline",
+        "mechanism": "Runs lightweight Whisper Tiny continuously in memory, phonetically mapping dialect variations ('Hey Guys', 'Hey Chaos') to the primary wake event.",
+        "impact": "Makes wake-word matching more tolerant of common phonetic variations before commands enter the agent pipeline.",
+        "codeReference": "src/voice/wake_word.py"
+      }
+    ],
+    "media": {
+      "youtubeUrl": "https://youtu.be/nnDcUl4WiPE?si=EZhWe8QD9lbVocJ-",
+      "videoWalkthroughUrl": "https://github.com/user-attachments/assets/84f3ddf8-f055-472e-9134-be1e9cbe1cfa",
+      "demoGifUrl": null,
+      "primaryEmbedUrl": null,
+      "coverImage": {
+        "path": "Kayas-assistant/walkthrough-poster.jpg",
+        "alt": "Kayas AI Assistant CLI walkthrough showing the local desktop agent session",
+        "webPath": "/projects/kayas-assistant/walkthrough-poster.jpg",
+        "sourcePath": "Kayas-assistant/walkthrough-poster.jpg"
+      },
+      "screenshots": []
+    }
+  },
+  {
+    "id": "kayas-watch",
+    "localDirectory": "kayas-watch",
+    "title": "Saral Watch (Kayas-Watch)",
+    "slug": "saral-watch",
+    "category": "OS & Monitoring Interfaces",
+    "tagline": "Self-hosted website telemetry and uptime monitoring platform diagnosing SNI TLS certificate failures, latency degradation, and HTTP incidents.",
+    "description": "An on-premise monitoring platform built for development agencies and infrastructure teams to oversee multi-client website fleets. Runs non-blocking asynchronous socket sweeps, detects TLS handshake failures and certificate mismatches, maintains automated 7-day rolling telemetry, and serves a unified React 19 / Express 5 monorepo.",
+    "problem": "where i am currently doing internship as a web developer, after realising that i can do full stack work my senior had let me know that he had a problem with managing his websites for his clients, his client used to call him and say that \"Sir, the website is down\" so he wanted a system where he would know beforehand which website is down and why, to be more professional about his many websites that are running for his clients",
+    "contribution": "Implemented the monitoring scheduler, HTTP and TLS diagnostics, rolling check history, website inventory workflows, and the React/Express deployment shape.",
+    "areas": [
+      "infrastructure",
+      "full-stack"
+    ],
+    "limitations": [
+      "The showcased monitor counts and status values are snapshots from the application UI, not live portfolio telemetry.",
+      "Observed availability depends on where the self-hosted monitor is deployed and what it can reach."
+    ],
+    "evidenceNote": "Repository code, screenshots, and configured probe behavior support the implementation description. No independently measured availability or memory benchmark is claimed.",
+    "featuredPriority": 4,
+    "presentationMode": "SCREENSHOT_GALLERY",
+    "liveUrl": null,
+    "repoUrl": "https://github.com/kayas881/kayas-watch",
+    "status": "production",
+    "year": 2026,
+    "techStack": {
+      "primaryLanguage": "TypeScript",
+      "frontend": [
+        "React 19.2",
+        "Vite 7.1",
+        "TypeScript 5",
+        "Tailwind CSS 4.1",
+        "Lucide React 1.53",
+        "SheetJS (XLSX)"
+      ],
+      "backend": [
+        "Express 5.1",
+        "Node.js 20",
+        "Prisma ORM 6.12",
+        "Node-cron 4.2",
+        "Zod 4.4",
+        "JWT",
+        "Bcryptjs"
+      ],
+      "aiData": [
+        "MySQL 8 (InnoDB, utf8mb4)",
+        "Rolling 7-Day Metric Pruning",
+        "Time-Series Aggregates"
+      ],
+      "infrastructure": [
+        "Google Cloud Compute Engine",
+        "Nginx Reverse Proxy",
+        "PM2 Process Manager",
+        "Certbot",
+        "Vitest 4.1"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Non-Blocking Asynchronous Socket & SNI TLS Probes",
+        "mechanism": "Dispatches concurrent HTTP/HTTPS checks with hard 8-second socket timeouts, inspecting TLS handshakes, certificate hostnames, and redirect chains.",
+        "impact": "Allows multiple domain checks to run concurrently without serially blocking the Express event loop.",
+        "codeReference": "server/src/scheduler/monitorRunner.ts"
+      },
+      {
+        "title": "Automated Rolling 7-Day Metric Pruning",
+        "mechanism": "Executes automated cron-driven SQL batch cleanup queries via Prisma to prune raw latency check data older than seven days.",
+        "impact": "Prevents unbounded database growth while preserving 50-point diagnostic sparklines for active dashboards.",
+        "codeReference": "server/src/services/monitorService.ts"
+      },
+      {
+        "title": "Unified Dual-Target Monorepo Compilation",
+        "mechanism": "Vite compiles the React 19 client into server/public, allowing Express to host both REST API endpoints and dashboard UI from a single PM2 worker.",
+        "impact": "Keeps the client and API in one deployable service and simplifies on-premise operation.",
+        "codeReference": "server/src/index.ts"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": null,
+      "demoGifUrl": null,
+      "primaryEmbedUrl": null,
+      "screenshots": [
+        {
+          "path": "kayas-watch/Dashboard.png",
+          "filename": "Dashboard.png",
+          "caption": "Saral Watch dashboard snapshot with monitor states, rolling latency curves, status distribution, and an alert queue.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/kayas-watch/Dashboard.png",
+          "sourcePath": "kayas-watch/Dashboard.png"
+        },
+        {
+          "path": "kayas-watch/Monitors.png",
+          "filename": "Monitors.png",
+          "caption": "Detailed Monitor Diagnostic View: TLS certificate hostname mismatch findings and 50-check audit log.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/kayas-watch/Monitors.png",
+          "sourcePath": "kayas-watch/Monitors.png"
+        },
+        {
+          "path": "kayas-watch/Websites.png",
+          "filename": "Websites.png",
+          "caption": "Multi-Tenant Website Inventory: Excel spreadsheet import/export templates and live monitor health sync.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/kayas-watch/Websites.png",
+          "sourcePath": "kayas-watch/Websites.png"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dental-system-management",
+    "localDirectory": "dental system management",
+    "title": "Dental Lab Management System",
+    "slug": "dental-lab-management",
+    "category": "Full-Stack Platforms",
+    "tagline": "Specialized ERP and billing application for commercial dental laboratories featuring role-based pricing redaction and odontogram charting.",
+    "description": "Engineered to modernize operations in commercial dental laboratories. Features strict dual-role authentication (Admin vs. Staff), database-enforced Row Level Security to prevent unauthorized price viewing, interactive dental arch odontogram mapping, and dual print formatting for unpriced internal work slips and priced client invoices.",
+    "problem": "This project started when my uncle recommended me to a dental lab client who was managing work orders and billing through handwritten records. After meeting with the client and understanding their workflow from the moment a doctor placed an order to the moment the finished work was billed, I proposed a web application to bring the entire process into one place.",
+    "contribution": "I built a React and Supabase application with separate staff and admin access. Staff can record incoming orders, update trial and completion dates, and prepare bill entries. Admins can review completed work, set prices that remain hidden from staff, generate printable bills, and track billing activity by date. The system also helps identify work that remains unfinished past its expected completion date.",
+    "areas": [
+      "full-stack"
+    ],
+    "limitations": [
+      "The portfolio contains a recorded walkthrough and screenshots rather than a public live deployment.",
+      "Access-control behavior is represented by implementation references; no independent penetration test is claimed."
+    ],
+    "evidenceNote": "Understanding the workflow\n\nDuring my first meeting with the client, I asked questions about every step of the existing process.\n\nWhen a dentist placed an order, the staff recorded details such as the doctor and patient names, product specifications, shade, serial number, and any required trial dates. Once the work was completed, they updated the original record and prepared a separate bill entry.\n\nThe admin would then review the bills, enter the prices, print them, and send them with the completed work. Since multiple bills could be created on the same day, the client also needed a way to review and search billing records by date.\n\nOne requirement that stood out was pricing confidentiality. Staff needed to prepare the work and bill entries, but the admin had to retain control over the actual prices.\n\nI designed the application around these separate responsibilities, with order tracking, completion reminders, date-based billing records, and role-based access. The goal was to replace a notebook-dependent workflow with a process where work could be tracked from the initial order through completion and billing.",
+    "featuredPriority": 5,
+    "presentationMode": "VIDEO_DEMO",
+    "liveUrl": null,
+    "repoUrl": "https://github.com/kayas881/Dental-system-management",
+    "status": "completed",
+    "year": 2025,
+    "techStack": {
+      "primaryLanguage": "JavaScript",
+      "frontend": [
+        "React 18.2",
+        "React Router DOM 6.11",
+        "Axios 1.4",
+        "Modern CSS Modules",
+        "JWT-Decode"
+      ],
+      "backend": [
+        "Supabase",
+        "PostgreSQL 15",
+        "Supabase Auth",
+        "Supabase Storage"
+      ],
+      "aiData": [
+        "PLpgSQL Schema Migrations",
+        "Row Level Security (RLS) Policies",
+        "FDI Tooth Serialization"
+      ],
+      "infrastructure": [
+        "Hostinger Business / Vercel",
+        "Supabase Pro Cloud",
+        "Jest",
+        "React Testing Library"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Database-Level Row Level Security (RLS) Redaction",
+        "mechanism": "Pricing was sensitive information for the client. Staff needed to record and update orders without being able to view the admin's pricing and billing details, so access restrictions had to be enforced at the database level rather than relying only on the interface.",
+        "impact": "Database policies restrict staff queries from reading pricing fields and revenue summaries while retaining work-order access.",
+        "codeReference": "supabase/fix_bill_items_rls.sql"
+      },
+      {
+        "title": "Interactive FDI Odontogram State Serialization",
+        "mechanism": "I also worked on representing tooth-related information in a structured format, so dental records could capture more detail than a basic text entry. The odontogram needed to preserve the selected tooth and its associated state.",
+        "impact": "Ensures precise clinical communication between ordering dentists and lab technicians without manual transcription errors.",
+        "codeReference": "src/components/dental/Odontogram.js"
+      },
+      {
+        "title": "Thermal & Laser Dual-Bill Print Engine",
+        "mechanism": "The client's workflow ended with a printed bill accompanying the completed dental work. I built the printing functionality around that final step, with formatted documents suitable for the lab's billing process.",
+        "impact": "Provides separate print-ready documentation for workshop benches and clinic deliveries.",
+        "codeReference": "src/utils/BillPrintUtils.js"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": "https://github.com/user-attachments/assets/32b640ce-aa08-4ff1-8b6d-4cbfb58ed4d6",
+      "demoGifUrl": null,
+      "primaryEmbedUrl": null,
+      "screenshots": [
+        {
+          "path": "dental system management/admin-dashboard.png",
+          "filename": "admin-dashboard.png",
+          "caption": "Admin Master Operations Dashboard with revenue statistics, work order pipeline, and account controls.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/dental-system-management/admin-dashboard.png",
+          "sourcePath": "dental system management/admin-dashboard.png"
+        },
+        {
+          "path": "dental system management/bill-printing.png",
+          "filename": "bill-printing.png",
+          "caption": "Printable Laboratory Tax Invoice featuring dental chart visualization and treatment breakdowns.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/bill-printing.png",
+          "sourcePath": "dental system management/bill-printing.png"
+        },
+        {
+          "path": "dental system management/bills-management.png",
+          "filename": "bills-management.png",
+          "caption": "Dual Billing Manager for generating initial technician slips and final client statements.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/bills-management.png",
+          "sourcePath": "dental system management/bills-management.png"
+        },
+        {
+          "path": "dental system management/work-orders.png",
+          "filename": "work-orders.png",
+          "caption": "Work Order Tracking Table with lifecycle states (pending, in progress, completed).",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/work-orders.png",
+          "sourcePath": "dental system management/work-orders.png"
+        },
+        {
+          "path": "dental system management/staff-dashboard.png",
+          "filename": "staff-dashboard.png",
+          "caption": "Staff Technician Workbench with price-redacted work order queues.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/staff-dashboard.png",
+          "sourcePath": "dental system management/staff-dashboard.png"
+        },
+        {
+          "path": "dental system management/login.png",
+          "filename": "login.png",
+          "caption": "Dual-Role Authentication Gateway for laboratory administrators and technical staff.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/login.png",
+          "sourcePath": "dental system management/login.png"
+        },
+        {
+          "path": "dental system management/WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
+          "filename": "WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
+          "caption": "Tablet-optimized responsive layout for dental laboratory bench use.",
+          "width": 1280,
+          "height": 720,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/dental-system-management/WhatsApp%20Image%202025-07-06%20at%2013.33.21_20ac6dc6.png",
+          "sourcePath": "dental system management/WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png"
+        }
+      ]
+    }
+  },
+  {
+    "id": "college-chatbot",
+    "localDirectory": "college chatbot",
+    "title": "St. Xavier's College Assistant Chatbot",
+    "slug": "college-assistant-chatbot",
+    "category": "Autonomous & AI Systems",
+    "tagline": "Semantic RAG assistant for St. Xavier’s Technical Institute streaming answers from college syllabi, faculty directories, and admissions policies.",
+    "description": "A retrieval-augmented generation (RAG) assistant developed for St. Xavier's Technical Institute. It ingests academic PDFs and faculty data into Pinecone vector indexes and streams answers to student queries over Server-Sent Events with conversational context retention.",
+    "problem": "Students need a faster way to find answers spread across academic documents, faculty information, and admissions material.",
+    "contribution": "Implemented document ingestion and chunking, vector retrieval, conversational query handling, streamed responses, and the student-facing chat interface.",
+    "areas": [
+      "ai",
+      "full-stack"
+    ],
+    "limitations": [
+      "Answer quality depends on the indexed institutional material and retrieval coverage.",
+      "The available evidence does not include a formal hallucination or latency benchmark."
+    ],
+    "evidenceNote": "A recorded interface demonstration and source repository are linked. Performance and answer quality are described qualitatively because no reproducible evaluation report is stored with this portfolio.",
+    "featuredPriority": 6,
+    "presentationMode": "VIDEO_DEMO",
+    "liveUrl": null,
+    "repoUrl": "https://github.com/kayas881/College-assistant-chatbot",
+    "status": "completed",
+    "year": 2024,
+    "techStack": {
+      "primaryLanguage": "TypeScript",
+      "frontend": [
+        "Next.js 14",
+        "React 18.2",
+        "TypeScript 5",
+        "Tailwind CSS",
+        "Framer Motion 11.0",
+        "NextUI React",
+        "Radix UI"
+      ],
+      "backend": [
+        "Next.js Edge API Routes",
+        "Server-Sent Events (SSE)",
+        "Stateless Client History Tuples",
+        "Node.js"
+      ],
+      "aiData": [
+        "LangChain 0.0.186",
+        "OpenAI API (GPT-4 / Ada Embeddings)",
+        "Pinecone Vector DB 1.1",
+        "PDF-Parse",
+        "ExcelJS"
+      ],
+      "infrastructure": [
+        "Vercel",
+        "GitHub Codespaces",
+        "Yarn",
+        "Prettier",
+        "ESLint"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Automated Vector Ingestion & Chunking Pipeline",
+        "mechanism": "Processes institutional PDFs using LangChain RecursiveCharacterTextSplitter (1000-char chunks, 200-char overlap) and OpenAI embeddings.",
+        "impact": "Transforms complex academic documents into semantically searchable vectors indexed across isolated Pinecone namespaces.",
+        "codeReference": "scripts/ingest-data.ts"
+      },
+      {
+        "title": "Server-Sent Events (SSE) Token Streaming",
+        "mechanism": "Hooks @microsoft/fetch-event-source on the client to Next.js streaming API routes, updating markdown and typewriter state token-by-token.",
+        "impact": "Shows partial responses as they arrive, making the chat interaction feel responsive without waiting for a complete answer.",
+        "codeReference": "pages/api/chat.ts"
+      },
+      {
+        "title": "Conversational Anaphora Resolution Window",
+        "mechanism": "Conversation context is passed statelessly from client request payloads into LangChain's ChatPromptTemplate condense step before querying Pinecone, with zero database overhead.",
+        "impact": "Enables natural multi-turn inquiry (e.g. 'what are the prerequisites for that course?') without losing retrieval grounding.",
+        "codeReference": "utils/makechain.ts"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": null,
+      "demoGifUrl": "https://github.com/kayas881/College-assistant-chatbot/raw/main/assets/16.06.2025_19.23.38_REC.gif",
+      "primaryEmbedUrl": null,
+      "screenshots": [
+        {
+          "path": "college chatbot/Screenshot (37).png",
+          "filename": "Screenshot (37).png",
+          "caption": "College Assistant Chatbot interface for St. Xavier's Technical Institute showcasing dark-theme UI and live demo preview.",
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/college-chatbot/Screenshot%20(37).png",
+          "sourcePath": "college chatbot/Screenshot (37).png"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wangp-kaggle",
+    "localDirectory": "Wangp-new-kaggle",
+    "title": "WanGP Kaggle GPU Orchestrator",
+    "slug": "wangp-kaggle-orchestrator",
+    "category": "Data Science & ML Infrastructure",
+    "tagline": "GPU orchestration notebook virtualizing checkpoint storage to run Wan 2.1 video diffusion and multimodal models on free 16GB Kaggle T4 runtimes.",
+    "description": "An applied machine learning workflow notebook designed to run cutting-edge video, image, audio, and TTS models on resource-constrained Kaggle NVIDIA T4 GPUs. Overcomes ephemeral disk quotas by symlinking checkpoints to scratch space and configures low-bit quantization (FP8, GGUF) and SDPA/SageAttention for maximum VRAM efficiency.",
+    "problem": "I've always been interested in AI, and media generation was no exception. I started with Stable Diffusion using Fooocus, but my old laptop with a GeForce 930MX could take hours to generate a single image. I nearly gave up on it until I discovered cloud GPUs through Google Colab and Kaggle.",
+    "contribution": "I adapted the WanGP workflow to run in Kaggle notebooks, working around storage and GPU memory constraints by redirecting model checkpoints, configuring memory-saving options, and exposing the interface through a temporary Gradio link. This let me experiment with large generative-media models without relying on a powerful local GPU.",
+    "areas": [
+      "ai",
+      "infrastructure"
+    ],
+    "limitations": [
+      "The notebook relies on ephemeral Kaggle sessions and temporary public links.",
+      "Model compatibility and output quality vary by checkpoint and quantization choice; this portfolio does not claim parity with full-precision evaluation."
+    ],
+    "evidenceNote": "Why I built this\n\nDiscovering cloud GPUs made AI experimentation possible for me when my own hardware couldn't keep up. I wanted to share that experience with other students and people who didn't have access to powerful GPUs of their own.\n\nKaggle's T4 GPU gave me a way to experiment with WanGP, but fitting a large generative-media workflow into a notebook environment came with its own challenges. I explored ways to manage checkpoint storage and memory so I could make better use of the available resources.\n\nThis project grew out of that experimentation. It wasn't about building new hardware; it was about seeing how far I could get with the hardware and resources already available.",
+    "featuredPriority": 7,
+    "presentationMode": "SCREENSHOT_GALLERY",
+    "liveUrl": null,
+    "repoUrl": "https://github.com/kayas881/Wangp-new-kaggle",
+    "secondaryRepoUrl": "https://github.com/deepbeepmeep/Wan2GP",
+    "secondaryRepoLabel": "Upstream WanGP Core Engine",
+    "status": "active-development",
+    "year": 2026,
+    "techStack": {
+      "primaryLanguage": "Python",
+      "frontend": [
+        "Gradio WebUI",
+        "Gradio Live Tunnel",
+        "Interactive Inpainting Canvas"
+      ],
+      "backend": [
+        "Jupyter Notebook",
+        "Python 3.10",
+        "FFmpeg",
+        "Shell Automation"
+      ],
+      "aiData": [
+        "PyTorch",
+        "Wan 2.1/2.2 Video Diffusion",
+        "Hunyuan Video",
+        "LTX-2",
+        "Flux",
+        "Qwen Image",
+        "SageAttention",
+        "SDPA"
+      ],
+      "infrastructure": [
+        "Kaggle GPU Runtime (NVIDIA T4 16GB)",
+        "GGUF/FP8/NVFP4 Quantization",
+        "Symlinked Scratch Storage"
+      ]
+    },
+    "architectureHighlights": [
+      {
+        "title": "Filesystem Virtualization via Symlink Redirection",
+        "mechanism": "I redirected model checkpoint storage to Kaggle's available storage so large model files wouldn't fill up the notebook's working directory as quickly.",
+        "impact": "Moves large checkpoint storage away from the working directory so the notebook can use Kaggle scratch space.",
+        "codeReference": "wangp.ipynb"
+      },
+      {
+        "title": "Hardware-Aware VRAM Budget Optimization",
+        "mechanism": "My laptop couldn't handle these models locally, so I experimented with memory-saving settings to make better use of the available T4 GPU memory.",
+        "impact": "Makes larger generative-media workflows more practical within the memory limits of a Kaggle T4 session.",
+        "codeReference": "wangp.ipynb"
+      },
+      {
+        "title": "Headless Self-Healing Public Tunnel Daemon",
+        "mechanism": "I wanted to access the generation interface through a browser without running the entire workflow on my own machine, so I worked on exposing the notebook's interface through a temporary Gradio link.",
+        "impact": "Provides immediate, secure browser access to the generation WebUI without local GPU hardware.",
+        "codeReference": "wangp.ipynb"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": null,
+      "demoGifUrl": null,
+      "primaryEmbedUrl": null,
+      "screenshots": [
+        {
+          "path": "Wangp-new-kaggle/screenshots/wangp-ui.png",
+          "filename": "wangp-ui.png",
+          "caption": "WanGP Multimodal Workspace supporting video, image, audio, and text-to-speech generation pipelines.",
+          "width": 1919,
+          "height": 1034,
+          "aspectRatio": "16:9",
+          "isHero": true,
+          "webPath": "/projects/wangp-kaggle/wangp-ui.png",
+          "sourcePath": "Wangp-new-kaggle/screenshots/wangp-ui.png"
+        },
+        {
+          "path": "Wangp-new-kaggle/screenshots/model-selection.png",
+          "filename": "model-selection.png",
+          "caption": "Model Family Selector showing Wan 2.1, LTX-2, Flux, Hunyuan Video, and Qwen Image choices.",
+          "width": 1920,
+          "height": 1026,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/wangp-kaggle/model-selection.png",
+          "sourcePath": "Wangp-new-kaggle/screenshots/model-selection.png"
+        },
+        {
+          "path": "Wangp-new-kaggle/screenshots/inpainting-workflow.png",
+          "filename": "inpainting-workflow.png",
+          "caption": "Interactive Mask Painting Canvas for precision multi-modal image and video inpainting.",
+          "width": 1920,
+          "height": 1023,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/wangp-kaggle/inpainting-workflow.png",
+          "sourcePath": "Wangp-new-kaggle/screenshots/inpainting-workflow.png"
+        },
+        {
+          "path": "Wangp-new-kaggle/screenshots/gradio-link.png",
+          "filename": "gradio-link.png",
+          "caption": "Kaggle Terminal Output generating the public Gradio live tunnel URL for instant remote browser access.",
+          "width": 1916,
+          "height": 918,
+          "aspectRatio": "16:9",
+          "isHero": false,
+          "webPath": "/projects/wangp-kaggle/gradio-link.png",
+          "sourcePath": "Wangp-new-kaggle/screenshots/gradio-link.png"
+        }
+      ]
+    }
+  }
+]

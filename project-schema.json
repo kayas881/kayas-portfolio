@@ -1,0 +1,444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kayas.dev/schemas/project-schema.json",
+  "title": "PortfolioProject",
+  "description": "Polymorphic, future-proof schema contract for projects in Kayas's engineering portfolio. Designed so that adding Project #8 requires zero UI code modifications—only dropping a new folder into the directory with project.json and media files.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "slug",
+    "category",
+    "tagline",
+    "repoUrl",
+    "presentationMode",
+    "featuredPriority",
+    "techStack",
+    "architectureHighlights",
+    "media"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique immutable identifier matching or referencing the project directory (e.g. 'raceos', 'kayas-assistant').",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "localDirectory": {
+      "type": "string",
+      "description": "Exact directory folder name in the workspace filesystem (e.g. 'dental system management', 'Kayas-assistant')."
+    },
+    "title": {
+      "type": "string",
+      "description": "Display name of the engineering project.",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug for routing (e.g. 'race-os', 'saral-watch').",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary engineering domain for clustering and filtering.",
+      "enum": [
+        "Autonomous & AI Systems",
+        "Full-Stack Platforms",
+        "OS & Monitoring Interfaces",
+        "Data Science & ML Infrastructure",
+        "Mobile Systems & Tools"
+      ]
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Sharp, recruiter-friendly one-line hook devoid of fluff words.",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "description": "Comprehensive engineering summary detailing the problem domain and operational context."
+    },
+    "problem": {
+      "type": "string",
+      "description": "Recruiter-readable statement of the user or operational problem."
+    },
+    "contribution": {
+      "type": "string",
+      "description": "Evidence-based summary of the work implemented by the portfolio owner."
+    },
+    "areas": {
+      "type": "array",
+      "description": "Broad recruiter filters derived from the project's actual scope.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["full-stack", "ai", "infrastructure"]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "description": "Known constraints, trade-offs, and evaluation boundaries.",
+      "items": { "type": "string" }
+    },
+    "evidenceNote": {
+      "type": "string",
+      "description": "Context explaining which artifacts support the case study and what is not independently verified."
+    },
+    "featuredPriority": {
+      "type": "integer",
+      "description": "Ordering weight for display (1 = highest priority featured project).",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "presentationMode": {
+      "type": "string",
+      "description": "Determines the primary interactive viewport rendering mode in the portfolio UI.",
+      "enum": [
+        "LIVE_EMBED",
+        "VIDEO_DEMO",
+        "SCREENSHOT_GALLERY"
+      ]
+    },
+    "liveUrl": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Publicly accessible hosted production or staging URL (required and non-null if presentationMode is LIVE_EMBED)."
+    },
+    "repoUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://github\\.com/",
+      "description": "Verified GitHub repository URL containing source code."
+    },
+    "secondaryRepoUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://github\\.com/",
+      "description": "Optional secondary GitHub repository URL (e.g. companion landing page or mobile client)."
+    },
+    "secondaryRepoLabel": {
+      "type": "string",
+      "description": "Optional display label for secondary repository (e.g. 'Mobile App (Expo & Supabase)')."
+    },
+    "status": {
+      "type": "string",
+      "description": "Current lifecycle status of the project.",
+      "enum": [
+        "production",
+        "active-development",
+        "completed",
+        "prototype",
+        "archived"
+      ],
+      "default": "production"
+    },
+    "year": {
+      "description": "Year or year range of primary development.",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 2020,
+          "maximum": 2030
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}([–-][0-9]{4})?$"
+        }
+      ]
+    },
+    "techStack": {
+      "type": "object",
+      "description": "Verified technology stack grouped by functional layer.",
+      "required": [
+        "primaryLanguage",
+        "frontend",
+        "backend",
+        "aiData",
+        "infrastructure"
+      ],
+      "properties": {
+        "primaryLanguage": {
+          "type": "string",
+          "description": "Dominant programming language (e.g. 'TypeScript', 'Python', 'JavaScript')."
+        },
+        "frontend": {
+          "type": "array",
+          "description": "Client-side libraries, frameworks, and UI toolkits.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "backend": {
+          "type": "array",
+          "description": "Server frameworks, APIs, databases, ORMs, and runtimes.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aiData": {
+          "type": "array",
+          "description": "LLMs, vector stores, machine learning runtimes, data pipelines, and NLP libraries.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "infrastructure": {
+          "type": "array",
+          "description": "Hosting, containerization, automation tools, CI/CD, and deployment infrastructure.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "architectureHighlights": {
+      "type": "array",
+      "description": "Technical under-the-hood mechanisms grounded in actual repository implementation.",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "mechanism",
+          "impact"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Concise title of the architectural problem or subsystem."
+          },
+          "mechanism": {
+            "type": "string",
+            "description": "Detailed explanation of how the mechanism works under the hood."
+          },
+          "impact": {
+            "type": "string",
+            "description": "Operational outcome, performance gain, or reliability safeguard."
+          },
+          "codeReference": {
+            "type": "string",
+            "description": "File path or function reference in the repository (e.g. 'lib/supabase.ts', 'src/agent/react.py')."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "media": {
+      "type": "object",
+      "description": "Polymorphic visual and interactive assets supporting all presentation modes.",
+      "required": [
+        "screenshots"
+      ],
+      "properties": {
+        "youtubeUrl": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "pattern": "^https?://(www\\.)?(youtube\\.com|youtu\\.be)/",
+          "description": "Direct YouTube showcase video link."
+        },
+        "videoWalkthroughUrl": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Hosted MP4/WebM video walkthrough asset link (e.g. GitHub attachment or CDN)."
+        },
+        "demoGifUrl": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Lightweight animated preview GIF for inline cards."
+        },
+        "primaryEmbedUrl": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "URL to embed directly into an iframe when in LIVE_EMBED mode."
+        },
+        "coverImage": {
+          "type": "object",
+          "description": "Optional local, reliable project-card preview. Falls back to the hero screenshot when omitted.",
+          "required": ["path", "alt"],
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Relative workspace path to a local preview image."
+            },
+            "alt": {
+              "type": "string",
+              "description": "Accessible description of the preview image."
+            }
+          },
+          "additionalProperties": false
+        },
+        "screenshots": {
+          "type": "array",
+          "description": "Array of screenshots with descriptive captions and display properties.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "filename",
+              "caption"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative workspace file path to the asset (e.g. 'raceos/Screenshot (12).png')."
+              },
+              "filename": {
+                "type": "string",
+                "description": "Filename of the media asset."
+              },
+              "caption": {
+                "type": "string",
+                "description": "Contextual caption explaining what technical feature or UI state is visible."
+              },
+              "width": {
+                "type": "integer",
+                "description": "Native image pixel width."
+              },
+              "height": {
+                "type": "integer",
+                "description": "Native image pixel height."
+              },
+              "aspectRatio": {
+                "type": "string",
+                "description": "Standardized aspect ratio (e.g. '16:9', '16:10', '4:3').",
+                "default": "16:9"
+              },
+              "isHero": {
+                "type": "boolean",
+                "description": "Designates the screenshot as the primary preview thumbnail.",
+                "default": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "description": "Optional measured observations. Every value must include the method used to obtain it.",
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "method"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "method": { "type": "string" },
+          "conditions": { "type": "string" },
+          "source": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "presentationMode": {
+            "const": "LIVE_EMBED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "liveUrl"
+        ],
+        "properties": {
+          "liveUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentationMode": {
+            "const": "VIDEO_DEMO"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "media": {
+                "required": [
+                  "youtubeUrl"
+                ],
+                "properties": {
+                  "youtubeUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "media": {
+                "required": [
+                  "videoWalkthroughUrl"
+                ],
+                "properties": {
+                  "videoWalkthroughUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "media": {
+                "required": [
+                  "demoGifUrl"
+                ],
+                "properties": {
+                  "demoGifUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentationMode": {
+            "const": "SCREENSHOT_GALLERY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "media": {
+            "properties": {
+              "screenshots": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

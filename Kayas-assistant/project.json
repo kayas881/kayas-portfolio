@@ -1,0 +1,81 @@
+{
+  "id": "kayas-assistant",
+  "localDirectory": "Kayas-assistant",
+  "title": "Kayas AI Assistant",
+  "slug": "kayas-assistant",
+  "category": "Autonomous & AI Systems",
+  "tagline": "Autonomous local desktop assistant combining Qwen3-32B reasoning with multi-layer computer vision, neural voice, and native Windows automation.",
+  "description": "A deep-reasoning desktop agent running locally on Windows. Integrates remote 32B AWQ inference hosted on Kaggle GPUs via secure tunnels, triple-layer desktop UI perception (pywinauto + OpenCV + Tesseract), accent-tolerant neural voice activation via faster-whisper and Edge TTS, and multi-tier memory (SQLite + ChromaDB vector search).",
+  "problem": "I have always been interested in automation systems and was really inspired by JARVIS-type technology. GPT launched while I was in diploma, which gave me hope that I could build something like that. I started experimenting with the GPT API, and that became my diploma final-year project — a [[college-chatbot|college chatbot]]. After graduating and starting B.Tech, I began this in 2024: a personal JARVIS-like system that automates Windows workflows.",
+  "contribution": "Built the agent loop, remote model connection, layered desktop perception and automation, voice pipeline, memory system, and local control surfaces.",
+  "areas": ["ai", "infrastructure"],
+  "limitations": ["This is active development and depends on an external GPU runtime for the configured large model.", "Desktop automation reliability varies with application markup, visual state, and operating-system permissions."],
+  "evidenceNote": "A video walkthrough, repository, and file-level implementation references are available. Latency and wake-word quality are not stated as formal benchmarks because test conditions are not included here.",
+  "featuredPriority": 3,
+  "presentationMode": "VIDEO_DEMO",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/kayas_Assistant",
+  "status": "active-development",
+  "year": "2024–2026",
+  "techStack": {
+    "primaryLanguage": "Python",
+    "frontend": [
+      "Rich CLI",
+      "HTML5/Jinja Local GUI",
+      "Pystray System Tray"
+    ],
+    "backend": [
+      "FastAPI 0.112",
+      "Uvicorn 0.30",
+      "Pydantic 2.9",
+      "Aiohttp 3.9",
+      "Psutil 5.9"
+    ],
+    "aiData": [
+      "Qwen3-32B-AWQ (vLLM)",
+      "Hugging Face PEFT (LoRA)",
+      "ChromaDB 0.5",
+      "SQLite",
+      "Faster-Whisper 1.1",
+      "Edge-TTS"
+    ],
+    "infrastructure": [
+      "Pywinauto 0.6.8",
+      "OpenCV 4.10",
+      "Tesseract OCR",
+      "Playwright 1.46",
+      "Ngrok Tunnels"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Three-Tier Multi-Layer Desktop Perception",
+      "mechanism": "Chains Windows UI Automation (Layer A), computer vision template matching (Layer B), and OCR text parsing (Layer C) in sequence.",
+      "impact": "Provides fallback perception strategies when a Windows interface is not exposed reliably through a single automation method.",
+      "codeReference": "src/executors/desktop_exec.py"
+    },
+    {
+      "title": "Remote 32B AWQ Inference with Structured Tool-Routing",
+      "mechanism": "Streams prompt contexts to a remote Qwen3-32B-AWQ vLLM instance over encrypted ngrok tunnels, isolating <think> blocks from JSON tool calls.",
+      "impact": "Enables complex multi-step reasoning and reliable tool execution on commodity client hardware without a local 24GB+ GPU.",
+      "codeReference": "src/agent/http_llm.py"
+    },
+    {
+      "title": "Phonetic Accent-Tolerant Ambient Wake-Word Pipeline",
+      "mechanism": "Runs lightweight Whisper Tiny continuously in memory, phonetically mapping dialect variations ('Hey Guys', 'Hey Chaos') to the primary wake event.",
+      "impact": "Makes wake-word matching more tolerant of common phonetic variations before commands enter the agent pipeline.",
+      "codeReference": "src/voice/wake_word.py"
+    }
+  ],
+  "media": {
+    "youtubeUrl": "https://youtu.be/nnDcUl4WiPE?si=EZhWe8QD9lbVocJ-",
+    "videoWalkthroughUrl": "https://github.com/user-attachments/assets/84f3ddf8-f055-472e-9134-be1e9cbe1cfa",
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "coverImage": {
+      "path": "Kayas-assistant/walkthrough-poster.jpg",
+      "alt": "Kayas AI Assistant CLI walkthrough showing the local desktop agent session"
+    },
+    "screenshots": []
+  }
+}

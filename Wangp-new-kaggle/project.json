@@ -1,0 +1,115 @@
+{
+  "id": "wangp-kaggle",
+  "localDirectory": "Wangp-new-kaggle",
+  "title": "WanGP Kaggle GPU Orchestrator",
+  "slug": "wangp-kaggle-orchestrator",
+  "category": "Data Science & ML Infrastructure",
+  "tagline": "GPU orchestration notebook virtualizing checkpoint storage to run Wan 2.1 video diffusion and multimodal models on free 16GB Kaggle T4 runtimes.",
+  "description": "An applied machine learning workflow notebook designed to run cutting-edge video, image, audio, and TTS models on resource-constrained Kaggle NVIDIA T4 GPUs. Overcomes ephemeral disk quotas by symlinking checkpoints to scratch space and configures low-bit quantization (FP8, GGUF) and SDPA/SageAttention for maximum VRAM efficiency.",
+  "problem": "I've always been interested in AI, and media generation was no exception. I started with Stable Diffusion using Fooocus, but my old laptop with a GeForce 930MX could take hours to generate a single image. I nearly gave up on it until I discovered cloud GPUs through Google Colab and Kaggle.",
+  "contribution": "I adapted the WanGP workflow to run in Kaggle notebooks, working around storage and GPU memory constraints by redirecting model checkpoints, configuring memory-saving options, and exposing the interface through a temporary Gradio link. This let me experiment with large generative-media models without relying on a powerful local GPU.",
+  "areas": ["ai", "infrastructure"],
+  "limitations": ["The notebook relies on ephemeral Kaggle sessions and temporary public links.", "Model compatibility and output quality vary by checkpoint and quantization choice; this portfolio does not claim parity with full-precision evaluation."],
+  "evidenceNote": "Why I built this\n\nDiscovering cloud GPUs made AI experimentation possible for me when my own hardware couldn't keep up. I wanted to share that experience with other students and people who didn't have access to powerful GPUs of their own.\n\nKaggle's T4 GPU gave me a way to experiment with WanGP, but fitting a large generative-media workflow into a notebook environment came with its own challenges. I explored ways to manage checkpoint storage and memory so I could make better use of the available resources.\n\nThis project grew out of that experimentation. It wasn't about building new hardware; it was about seeing how far I could get with the hardware and resources already available.",
+  "featuredPriority": 7,
+  "presentationMode": "SCREENSHOT_GALLERY",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/Wangp-new-kaggle",
+  "secondaryRepoUrl": "https://github.com/deepbeepmeep/Wan2GP",
+  "secondaryRepoLabel": "Upstream WanGP Core Engine",
+  "status": "active-development",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "Python",
+    "frontend": [
+      "Gradio WebUI",
+      "Gradio Live Tunnel",
+      "Interactive Inpainting Canvas"
+    ],
+    "backend": [
+      "Jupyter Notebook",
+      "Python 3.10",
+      "FFmpeg",
+      "Shell Automation"
+    ],
+    "aiData": [
+      "PyTorch",
+      "Wan 2.1/2.2 Video Diffusion",
+      "Hunyuan Video",
+      "LTX-2",
+      "Flux",
+      "Qwen Image",
+      "SageAttention",
+      "SDPA"
+    ],
+    "infrastructure": [
+      "Kaggle GPU Runtime (NVIDIA T4 16GB)",
+      "GGUF/FP8/NVFP4 Quantization",
+      "Symlinked Scratch Storage"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Filesystem Virtualization via Symlink Redirection",
+      "mechanism": "I redirected model checkpoint storage to Kaggle's available storage so large model files wouldn't fill up the notebook's working directory as quickly.",
+      "impact": "Moves large checkpoint storage away from the working directory so the notebook can use Kaggle scratch space.",
+      "codeReference": "wangp.ipynb"
+    },
+    {
+      "title": "Hardware-Aware VRAM Budget Optimization",
+      "mechanism": "My laptop couldn't handle these models locally, so I experimented with memory-saving settings to make better use of the available T4 GPU memory.",
+      "impact": "Makes larger generative-media workflows more practical within the memory limits of a Kaggle T4 session.",
+      "codeReference": "wangp.ipynb"
+    },
+    {
+      "title": "Headless Self-Healing Public Tunnel Daemon",
+      "mechanism": "I wanted to access the generation interface through a browser without running the entire workflow on my own machine, so I worked on exposing the notebook's interface through a temporary Gradio link.",
+      "impact": "Provides immediate, secure browser access to the generation WebUI without local GPU hardware.",
+      "codeReference": "wangp.ipynb"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "Wangp-new-kaggle/screenshots/wangp-ui.png",
+        "filename": "wangp-ui.png",
+        "caption": "WanGP Multimodal Workspace supporting video, image, audio, and text-to-speech generation pipelines.",
+        "width": 1919,
+        "height": 1034,
+        "aspectRatio": "16:9",
+        "isHero": true
+      },
+      {
+        "path": "Wangp-new-kaggle/screenshots/model-selection.png",
+        "filename": "model-selection.png",
+        "caption": "Model Family Selector showing Wan 2.1, LTX-2, Flux, Hunyuan Video, and Qwen Image choices.",
+        "width": 1920,
+        "height": 1026,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "Wangp-new-kaggle/screenshots/inpainting-workflow.png",
+        "filename": "inpainting-workflow.png",
+        "caption": "Interactive Mask Painting Canvas for precision multi-modal image and video inpainting.",
+        "width": 1920,
+        "height": 1023,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "Wangp-new-kaggle/screenshots/gradio-link.png",
+        "filename": "gradio-link.png",
+        "caption": "Kaggle Terminal Output generating the public Gradio live tunnel URL for instant remote browser access.",
+        "width": 1916,
+        "height": 918,
+        "aspectRatio": "16:9",
+        "isHero": false
+      }
+    ]
+  }
+}

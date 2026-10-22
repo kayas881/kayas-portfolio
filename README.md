@@ -1,0 +1,54 @@
+# Kayas Portfolio Workbench
+
+Developer portfolio for [Ayan Salmani](https://github.com/kayas881) (`kayas881`).  
+Vite + React site with a recruiter overview, an engineering workbench, and a system topology view.
+
+Live project data is compiled from each project folder’s `project.json`.
+
+## Stack
+
+- React 18 + TypeScript
+- Vite 6
+- Tailwind CSS
+- Framer Motion
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+The compile step runs automatically before `dev` and `build`.
+
+```bash
+npm run compile   # refresh src/data/projects.generated.json and public/projects
+npm run build     # production build
+npm run preview   # serve dist/
+```
+
+## Layout
+
+```
+src/                 App, views, and UI
+public/              Favicon, résumé PDF, compiled project media
+scripts/             Project compiler and regression tests
+resume/              Source résumé PDF
+assets/              Portrait source files
+project-schema.json  Shared project metadata schema
+
+college chatbot/
+dental system management/
+gymnos/
+Kayas-assistant/
+kayas-watch/
+raceos/
+Wangp-new-kaggle/
+```
+
+Each project folder holds `project.json` plus that project’s screenshots or walkthrough media.  
+`npm run compile` copies referenced media into `public/projects/` and writes `src/data/projects.generated.json`.
+
+## Deploy
+
+This is a static Vite app. On Vercel, import the repo and use the default Vite settings (`npm run build`, output `dist`). No serverless functions or Fluid CPU are required.

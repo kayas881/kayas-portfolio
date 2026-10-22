@@ -1,0 +1,107 @@
+{
+  "id": "kayas-watch",
+  "localDirectory": "kayas-watch",
+  "title": "Saral Watch (Kayas-Watch)",
+  "slug": "saral-watch",
+  "category": "OS & Monitoring Interfaces",
+  "tagline": "Self-hosted website telemetry and uptime monitoring platform diagnosing SNI TLS certificate failures, latency degradation, and HTTP incidents.",
+  "description": "An on-premise monitoring platform built for development agencies and infrastructure teams to oversee multi-client website fleets. Runs non-blocking asynchronous socket sweeps, detects TLS handshake failures and certificate mismatches, maintains automated 7-day rolling telemetry, and serves a unified React 19 / Express 5 monorepo.",
+  "problem": "where i am currently doing internship as a web developer, after realising that i can do full stack work my senior had let me know that he had a problem with managing his websites for his clients, his client used to call him and say that \"Sir, the website is down\" so he wanted a system where he would know beforehand which website is down and why, to be more professional about his many websites that are running for his clients",
+  "contribution": "Implemented the monitoring scheduler, HTTP and TLS diagnostics, rolling check history, website inventory workflows, and the React/Express deployment shape.",
+  "areas": ["infrastructure", "full-stack"],
+  "limitations": ["The showcased monitor counts and status values are snapshots from the application UI, not live portfolio telemetry.", "Observed availability depends on where the self-hosted monitor is deployed and what it can reach."],
+  "evidenceNote": "Repository code, screenshots, and configured probe behavior support the implementation description. No independently measured availability or memory benchmark is claimed.",
+  "featuredPriority": 4,
+  "presentationMode": "SCREENSHOT_GALLERY",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/kayas-watch",
+  "status": "production",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "TypeScript",
+    "frontend": [
+      "React 19.2",
+      "Vite 7.1",
+      "TypeScript 5",
+      "Tailwind CSS 4.1",
+      "Lucide React 1.53",
+      "SheetJS (XLSX)"
+    ],
+    "backend": [
+      "Express 5.1",
+      "Node.js 20",
+      "Prisma ORM 6.12",
+      "Node-cron 4.2",
+      "Zod 4.4",
+      "JWT",
+      "Bcryptjs"
+    ],
+    "aiData": [
+      "MySQL 8 (InnoDB, utf8mb4)",
+      "Rolling 7-Day Metric Pruning",
+      "Time-Series Aggregates"
+    ],
+    "infrastructure": [
+      "Google Cloud Compute Engine",
+      "Nginx Reverse Proxy",
+      "PM2 Process Manager",
+      "Certbot",
+      "Vitest 4.1"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Non-Blocking Asynchronous Socket & SNI TLS Probes",
+      "mechanism": "Dispatches concurrent HTTP/HTTPS checks with hard 8-second socket timeouts, inspecting TLS handshakes, certificate hostnames, and redirect chains.",
+      "impact": "Allows multiple domain checks to run concurrently without serially blocking the Express event loop.",
+      "codeReference": "server/src/scheduler/monitorRunner.ts"
+    },
+    {
+      "title": "Automated Rolling 7-Day Metric Pruning",
+      "mechanism": "Executes automated cron-driven SQL batch cleanup queries via Prisma to prune raw latency check data older than seven days.",
+      "impact": "Prevents unbounded database growth while preserving 50-point diagnostic sparklines for active dashboards.",
+      "codeReference": "server/src/services/monitorService.ts"
+    },
+    {
+      "title": "Unified Dual-Target Monorepo Compilation",
+      "mechanism": "Vite compiles the React 19 client into server/public, allowing Express to host both REST API endpoints and dashboard UI from a single PM2 worker.",
+      "impact": "Keeps the client and API in one deployable service and simplifies on-premise operation.",
+      "codeReference": "server/src/index.ts"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "kayas-watch/Dashboard.png",
+        "filename": "Dashboard.png",
+        "caption": "Saral Watch dashboard snapshot with monitor states, rolling latency curves, status distribution, and an alert queue.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": true
+      },
+      {
+        "path": "kayas-watch/Monitors.png",
+        "filename": "Monitors.png",
+        "caption": "Detailed Monitor Diagnostic View: TLS certificate hostname mismatch findings and 50-check audit log.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "kayas-watch/Websites.png",
+        "filename": "Websites.png",
+        "caption": "Multi-Tenant Website Inventory: Excel spreadsheet import/export templates and live monitor health sync.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      }
+    ]
+  }
+}

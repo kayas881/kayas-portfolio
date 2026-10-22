@@ -1,0 +1,131 @@
+{
+  "id": "gymnos",
+  "localDirectory": "gymnos",
+  "title": "Gymnos",
+  "slug": "gymnos",
+  "category": "Mobile Systems & Tools",
+  "tagline": "Mobile-first gym operating platform handling QR door check-ins, UPI fee collection, and batch announcements without app store friction.",
+  "description": "Built specifically for Indian fitness centre owners who manage memberships and front desks directly from their smartphones. Combines a public product landing page with a cross-platform React Native/Expo mobile app, PostgreSQL RPC concurrency safeguards, automated receipt generators, and direct APK delivery.",
+  "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
+  "contribution": "Built the React Native/Expo application and its supporting data workflows, QR attendance flow, payment records, receipts, segmented announcements, and direct Android distribution path.",
+  "areas": ["full-stack"],
+  "limitations": ["The embedded public site is the product landing experience; mobile operations are demonstrated through screenshots and repository evidence.", "Direct APK distribution trades app-store discovery for a shorter release path."],
+  "evidenceNote": "What I wanted to solve\n\nI wanted the gym owner to know who his members were, when their memberships expired, and who still had outstanding fees, without relying on handwritten records or memory.\n\nMembers needed their own space, too — somewhere to check their membership status, register, receive announcements, and raise complaints. I also wanted notifications to respect when different members usually trained, rather than treating everyone as if they followed the same schedule.",
+  "featuredPriority": 2,
+  "presentationMode": "LIVE_EMBED",
+  "liveUrl": "https://gymnos.tech",
+  "repoUrl": "https://github.com/kayas881/gym-app",
+  "secondaryRepoUrl": "https://github.com/kayas881/Gymnos-Landing-page",
+  "secondaryRepoLabel": "Web Landing Page (HTML/CSS)",
+  "status": "production",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "TypeScript",
+    "frontend": [
+      "React Native",
+      "Expo",
+      "TypeScript 5",
+      "Modern CSS3",
+      "HTML5"
+    ],
+    "backend": [
+      "Supabase",
+      "PostgreSQL 15",
+      "Supabase Storage",
+      "Supabase Auth",
+      "Supabase Edge Functions"
+    ],
+    "aiData": [
+      "PLpgSQL Stored Procedures",
+      "Real-Time WebSocket Check-ins",
+      "Attendance Analytics"
+    ],
+    "infrastructure": [
+      "Expo Application Services (EAS)",
+      "GitHub Releases APK Pipeline",
+      "WhatsApp Business Deep Link"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Atomic Member Photo & Profile Mutation RPC",
+      "mechanism": "I wanted member details and profile photos to stay consistent when someone updated their profile, rather than risking partially saved changes.",
+      "impact": "Keeps related profile changes together and reduces the risk of overlapping front-desk updates overwriting member data.",
+      "codeReference": "app/manage-member.tsx"
+    },
+    {
+      "title": "Zero-Friction GitHub Releases Distribution",
+      "mechanism": "I wanted a practical way to get the app onto Android phones without making installation another obstacle for a small gym.",
+      "impact": "Bypasses Google Play Store review delays, mandatory subscriptions, and 15–30% platform billing commissions.",
+      "codeReference": "eas.json"
+    },
+    {
+      "title": "Time-Slot Partitioned Attendance & Broadcasts",
+      "mechanism": "Members train at different times. An announcement sent at night shouldn't unnecessarily disturb someone who only visits the gym in the morning.",
+      "impact": "Reduces off-shift notification noise and keeps attendance queries scoped to the relevant operating window.",
+      "codeReference": "supabase/migrations/attendance_slots.sql"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": "https://gymnos.tech",
+    "screenshots": [
+      {
+        "path": "gymnos/Screenshot (5).png",
+        "filename": "Screenshot (5).png",
+        "caption": "Hero Landing Section on gymnos.tech with APK direct download, WhatsApp onboarding, and phone preview.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": true
+      },
+      {
+        "path": "gymnos/Screenshot (7).png",
+        "filename": "Screenshot (7).png",
+        "caption": "Feature 01: Real-time member roster with active, expiring, and pending subscription plan filters.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "gymnos/Screenshot (8).png",
+        "filename": "Screenshot (8).png",
+        "caption": "Feature 02: Cash & UPI fee payment ledger with instant digital receipt generation.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "gymnos/Screenshot (9).png",
+        "filename": "Screenshot (9).png",
+        "caption": "Feature 03: Digital QR check-in scanner and live front-desk attendance counter.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "gymnos/Screenshot (10).png",
+        "filename": "Screenshot (10).png",
+        "caption": "Feature 04: Segmented gym announcements targeted to staff or specific morning/evening batches.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "gymnos/Screenshot (11).png",
+        "filename": "Screenshot (11).png",
+        "caption": "Bottom Call to Action with APK direct distribution and instant WhatsApp contact link.",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "isHero": false
+      }
+    ]
+  }
+}
