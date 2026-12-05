@@ -4,13 +4,19 @@
   "title": "Kayas AI Assistant",
   "slug": "kayas-assistant",
   "category": "Autonomous & AI Systems",
-  "tagline": "Autonomous local desktop assistant combining Qwen3-32B reasoning with multi-layer computer vision, neural voice, and native Windows automation.",
-  "description": "A deep-reasoning desktop agent running locally on Windows. Integrates remote 32B AWQ inference hosted on Kaggle GPUs via secure tunnels, triple-layer desktop UI perception (pywinauto + OpenCV + Tesseract), accent-tolerant neural voice activation via faster-whisper and Edge TTS, and multi-tier memory (SQLite + ChromaDB vector search).",
-  "problem": "I have always been interested in automation systems and was really inspired by JARVIS-type technology. GPT launched while I was in diploma, which gave me hope that I could build something like that. I started experimenting with the GPT API, and that became my diploma final-year project — a [[college-chatbot|college chatbot]]. After graduating and starting B.Tech, I began this in 2024: a personal JARVIS-like system that automates Windows workflows.",
-  "contribution": "Built the agent loop, remote model connection, layered desktop perception and automation, voice pipeline, memory system, and local control surfaces.",
-  "areas": ["ai", "infrastructure"],
-  "limitations": ["This is active development and depends on an external GPU runtime for the configured large model.", "Desktop automation reliability varies with application markup, visual state, and operating-system permissions."],
-  "evidenceNote": "A video walkthrough, repository, and file-level implementation references are available. Latency and wake-word quality are not stated as formal benchmarks because test conditions are not included here.",
+  "tagline": "How does the assistant find a Windows control?",
+  "description": "Kayas Assistant combines voice input with desktop and browser tools. Windows perception can use UI Automation, app-specific handlers, OpenCV image matching and Tesseract OCR.",
+  "problem": "I’ve always been interested in JARVIS-style automation. I wanted to speak an instruction and see my Windows computer carry it out.",
+  "contribution": "The ReAct loop can use tool results to decide what to try next. Configured backends can emit structured tool calls. Playwright handles browser actions. The assistant uses SQLite for history and can use Chroma for vector search.",
+  "areas": [
+    "ai",
+    "infrastructure"
+  ],
+  "limitations": [
+    "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
+    "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."
+  ],
+  "evidenceNote": "Recorded walkthrough · Selected Windows tasks. Use the tool loop and perception code in the architecture view to inspect the implemented paths.",
   "featuredPriority": 3,
   "presentationMode": "VIDEO_DEMO",
   "liveUrl": null,
@@ -49,21 +55,21 @@
   },
   "architectureHighlights": [
     {
-      "title": "Three-Tier Multi-Layer Desktop Perception",
-      "mechanism": "Chains Windows UI Automation (Layer A), computer vision template matching (Layer B), and OCR text parsing (Layer C) in sequence.",
-      "impact": "Provides fallback perception strategies when a Windows interface is not exposed reliably through a single automation method.",
-      "codeReference": "src/executors/desktop_exec.py"
+      "title": "Finding Windows controls",
+      "mechanism": "The perception code can use UI Automation, app-specific handlers, image matching or OCR.",
+      "impact": "The available methods depend on how the app exposes or draws its controls.",
+      "codeReference": "src/executors/perception_engine.py"
     },
     {
-      "title": "Remote 32B AWQ Inference with Structured Tool-Routing",
-      "mechanism": "Streams prompt contexts to a remote Qwen3-32B-AWQ vLLM instance over encrypted ngrok tunnels, isolating <think> blocks from JSON tool calls.",
-      "impact": "Enables complex multi-step reasoning and reliable tool execution on commodity client hardware without a local 24GB+ GPU.",
-      "codeReference": "src/agent/http_llm.py"
+      "title": "ReAct tool loop",
+      "mechanism": "An observation from a tool call can inform the next step in the ReAct loop.",
+      "impact": "Configured inference paths can also return structured tool calls.",
+      "codeReference": "src/agent/react.py"
     },
     {
-      "title": "Phonetic Accent-Tolerant Ambient Wake-Word Pipeline",
-      "mechanism": "Runs lightweight Whisper Tiny continuously in memory, phonetically mapping dialect variations ('Hey Guys', 'Hey Chaos') to the primary wake event.",
-      "impact": "Makes wake-word matching more tolerant of common phonetic variations before commands enter the agent pipeline.",
+      "title": "Wake word and speech input",
+      "mechanism": "The voice path can wait for a wake word and pass recognized speech to the agent.",
+      "impact": "Speech processing and inference depend on the configured components.",
       "codeReference": "src/voice/wake_word.py"
     }
   ],

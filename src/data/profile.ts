@@ -7,6 +7,14 @@ import portraitWithoutBackground from '../../assets/me_without_backround.png';
 export const profile = {
   name: 'Ayan Salmani',
   alias: 'Kayas',
+  contactHref: 'mailto:kayas881@gmail.com',
+  experience: [
+    { organization: 'Saral Infosoft', role: 'Web development internship', dates: 'June 2026–present' },
+    { organization: 'Soryouth Renewable Energy', role: 'CRM internship', dates: 'June 2026–present' },
+    { organization: 'Dental lab', role: 'Completed freelance development', dates: 'July–October 2025' },
+    { organization: 'Saral Infosoft', role: 'Web development internship', dates: 'July–August 2022' },
+  ],
+  education: 'B.E. in Electronics and Telecommunication Engineering, Shah & Anchor Kutchhi Engineering College, 2024–2027.',
   portrait: {
     src: portraitWithoutBackground,
     alt: 'Portrait of Ayan Salmani',

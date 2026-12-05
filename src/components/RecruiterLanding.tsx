@@ -1,14 +1,14 @@
-import { useMemo, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   Bot,
+  Briefcase,
   Code2,
   ExternalLink,
   GitBranch,
-  Layers3,
   Mail,
   Network,
-  ServerCog,
 } from 'lucide-react';
 import { Project, RecruiterArea } from '../types/project';
 import { profile } from '../data/profile';
@@ -26,16 +26,47 @@ const AREA_LABELS: Record<RecruiterArea, string> = {
   infrastructure: 'Infrastructure & tools',
 };
 
-const AREA_ICONS: Record<RecruiterArea, typeof Code2> = {
-  'full-stack': Layers3,
-  ai: Bot,
-  infrastructure: ServerCog,
-};
+const areas = ['all', 'full-stack', 'ai', 'infrastructure'] as const;
+const quickLinks = [
+  { label: 'Experience & résumé', href: '#experience', icon: Briefcase },
+  { label: 'Read the code', href: '#engineering', icon: Code2 },
+  { label: 'Explore experiments', href: '#experiments', icon: Bot },
+  { label: 'See client work', href: '#client-work', icon: BookOpen },
+];
 
-const CAPABILITY_AREAS: RecruiterArea[] = ['full-stack', 'ai', 'infrastructure'];
+const selectedCards = [
+  {
+    id: 'kayas-assistant',
+    title: 'Kayas Assistant',
+    summary: 'What happens after I ask my computer to do something? Follow a spoken instruction through the model, the tools and the Windows controls the assistant tries to use.',
+    action: 'Follow a spoken command',
+  },
+  {
+    id: 'dental-system-management',
+    title: 'Dental Lab Management',
+    summary: 'A dental lab showed me how an order moves from clinic to technician and back. I built and deployed an app around that process.',
+    action: 'Read the project summary',
+  },
+  {
+    id: 'kayas-watch',
+    title: 'Saral Watch',
+    summary: 'A website check failed. Was it DNS, the certificate, or the server? Open the dashboard and the code that works out what happened.',
+    action: 'Inspect a failed check',
+  },
+];
 
-const projectsForArea = (projects: Project[], area: RecruiterArea | 'all') =>
-  projects.filter((project) => area === 'all' || project.areas?.includes(area));
+const moreProjects = [
+  { id: 'gymnos', title: 'Gymnos', summary: 'Gym operations and a hackathon voice logger' },
+  { id: 'wangp-kaggle', title: 'WanGP on Kaggle', summary: 'An upstream adaptation for T4 sessions' },
+  { id: 'college-chatbot', title: 'College Assistant Chatbot', summary: 'Diploma project adapting a PDF chatbot starter' },
+];
+
+const pathPanel = 'min-w-0 scroll-mt-20 rounded-2xl border border-white/10 bg-workbench-panel p-5 sm:p-6';
+const pathHeading = 'text-xl font-semibold tracking-tight text-white';
+const pathCopy = 'mt-2 text-sm leading-6 text-slate-300';
+const pathLink = 'text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100';
+
+const projectHref = (project: Project) => `/?project=${encodeURIComponent(project.slug || project.id)}`;
 
 export function RecruiterLanding({
   projects,
@@ -44,114 +75,108 @@ export function RecruiterLanding({
   onOpenTopology,
 }: RecruiterLandingProps) {
   const [area, setArea] = useState<RecruiterArea | 'all'>('all');
-  const featuredWorkRef = useRef<HTMLElement>(null);
-  const visibleProjects = useMemo(() => projectsForArea(projects, area), [area, projects]);
-  const featuredProjects = visibleProjects.slice(0, 3);
+  const byId = new Map(projects.map((project) => [project.id, project]));
+  const visibleProjects = projects.filter((project) => area === 'all' || project.areas?.includes(area));
 
-  const selectArea = (nextArea: RecruiterArea | 'all', moveToResults = false) => {
-    setArea(nextArea);
-    if (moveToResults) {
-      window.requestAnimationFrame(() => featuredWorkRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    }
+  const projectLink = (id: string, label: string) => {
+    const project = byId.get(id);
+    if (!project) return null;
+    return (
+      <a href={projectHref(project)} className={pathLink}>
+        {label}
+      </a>
+    );
   };
 
   return (
     <main className="landing-shell min-w-0 flex-1 bg-obsidian-deep">
+      <nav aria-label="Portfolio sections" className="border-hairline-b bg-workbench-panel/60">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-3 text-sm sm:px-8 lg:px-12">
+          <a className={pathLink} href="#featured-work">Work</a>
+          <a className={pathLink} href="#experience">Experience</a>
+          <a className={pathLink} href="#experiments">Experiments</a>
+          <a className={pathLink} href="#contact">Contact</a>
+        </div>
+      </nav>
       <section className="relative overflow-hidden border-hairline-b">
         <div className="landing-grid absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-32">
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-16">
           <div className="max-w-3xl">
-            <div className="mb-6 flex items-center gap-3 font-mono text-xs text-emerald-300">
+            <div className="mb-4 flex items-center gap-3 font-mono text-xs text-emerald-300 sm:mb-6">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              AYAN SALMANI · KAYAS
+              Ayan Salmani · Kayas
             </div>
-            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
-              Full-stack developer building practical applications and AI-powered systems.
+            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4rem]">
+              I build software and experiment with what computers can do.
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-             I Implement software across product interfaces, backend services, data workflows and deployment. After that I document software architecture so the software work is easy to evaluate.
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
+              I work across interfaces, backend services and applied AI. Some of my work starts with a person who needs something built, like a dental lab managing its work orders. Some starts with a question I can’t leave alone, like whether I can give my Windows computer a spoken instruction and get it to find the right control.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <button onClick={onOpenWorkbench} className="landing-primary-action">
-                Enter engineering workbench <ArrowRight className="h-4 w-4" />
-              </button>
-              <a href="https://github.com/kayas881" target="_blank" rel="noreferrer" className="landing-secondary-action">
-                <GitBranch className="h-4 w-4" /> GitHub
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
+              Pick a project below for the short version, or open the workbench to see how the pieces fit together.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
+              <a href="#featured-work" className="landing-primary-action">
+                Explore selected projects <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="mailto:kayas881@gmail.com" className="landing-secondary-action">
-                <Mail className="h-4 w-4" /> Contact
-              </a>
+              <button onClick={onOpenWorkbench} className="landing-secondary-action">Open the workbench</button>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <a href="#experience" className={pathLink}>Experience &amp; résumé</a>
+              <a href="https://github.com/kayas881" target="_blank" rel="noreferrer" className={pathLink}>GitHub</a>
+              <a href="#contact" className={pathLink}>Contact</a>
             </div>
           </div>
 
           <div className="relative self-end">
             {profile.portrait && (
-              <div className="pointer-events-none relative z-0 mx-auto flex min-h-[18rem] max-w-lg items-end justify-center lg:min-h-[22rem]" aria-hidden="false">
+              <div className="pointer-events-none relative z-0 mx-auto flex min-h-[16rem] max-w-lg items-end justify-center sm:min-h-[18rem] lg:min-h-[22rem]" aria-hidden="false">
                 <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[0.08] blur-3xl sm:h-80 sm:w-80" aria-hidden="true" />
                 <div className="absolute inset-x-[12%] bottom-10 h-px bg-gradient-to-r from-transparent via-cyan-300/25 to-transparent" aria-hidden="true" />
                 <img
                   src={profile.portrait.src}
                   alt={profile.portrait.alt}
-                  className="relative h-auto max-h-[21rem] w-auto max-w-full object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] lg:max-h-[25rem]"
+                  className="relative h-auto max-h-[18rem] w-auto max-w-full object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] sm:max-h-[21rem] lg:max-h-[25rem]"
                   loading="eager"
                 />
               </div>
             )}
             <div className={`relative z-10 rounded-2xl border border-white/10 bg-workbench-panel/90 p-5 shadow-panel backdrop-blur sm:p-6 ${profile.portrait ? '-mt-12 lg:-mt-16' : ''}`}>
-            <div className="mb-5 flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">Workbench index</span>
-              <span className="font-mono text-xs text-emerald-300">{projects.length} projects</span>
-            </div>
-            <div className="space-y-4">
-              {CAPABILITY_AREAS.map((key) => {
-                const Icon = AREA_ICONS[key];
-                const count = projectsForArea(projects, key).length;
-                return (
-                  <button key={key} onClick={() => selectArea(key, true)} className={`group flex w-full items-center justify-between rounded-xl border p-4 text-left transition ${area === key ? 'border-cyan-400/40 bg-cyan-400/10' : 'border-white/5 bg-obsidian/70 hover:border-cyan-400/30'}`} aria-pressed={area === key} aria-label={`Show ${count} ${AREA_LABELS[key]} projects`}>
-                    <span className="flex items-center gap-3 text-sm text-slate-200"><Icon className="h-4 w-4 text-cyan-300" />{AREA_LABELS[key]}</span>
-                    <span className="font-mono text-xs text-slate-500 group-hover:text-cyan-300">{count} →</span>
-                  </button>
-                );
-              })}
-            </div>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                {quickLinks.map(({ label, href, icon: Icon }) => (
+                  <a key={href} href={href} className="group flex items-center justify-between gap-2 rounded-xl border border-white/5 bg-obsidian/70 p-3 text-sm text-slate-200 transition hover:border-cyan-400/30">
+                    <span className="flex items-center gap-2"><Icon className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />{label}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-cyan-300" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section ref={featuredWorkRef} id="featured-work" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 lg:px-12 lg:py-24" aria-labelledby="featured-heading">
-        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Selected work</p>
-            <h2 id="featured-heading" className="mt-2 text-3xl font-semibold tracking-tight text-white">Evidence before adjectives.</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">Open any project for its problem, implementation scope, media, architecture, and source links.</p>
-          </div>
-          <div className="flex max-w-full gap-1 overflow-x-auto rounded-lg border border-white/10 bg-workbench-panel p-1" aria-label="Filter projects by area">
-            {(['all', ...CAPABILITY_AREAS] as const).map((key) => (
-              <button key={key} onClick={() => selectArea(key)} className={`whitespace-nowrap rounded-md px-3 py-2 text-xs transition ${area === key ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`} aria-pressed={area === key}>
-                {key === 'all' ? 'Featured' : AREA_LABELS[key]}
-              </button>
-            ))}
-          </div>
-        </div>
-
+      <section id="featured-work" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-12 sm:px-8 lg:px-12 lg:py-16" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" className="mb-6 text-3xl font-semibold tracking-tight text-white">Selected work</h2>
         <div className="grid gap-5 lg:grid-cols-3">
-          {featuredProjects.map((project) => {
-            const hero = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+          {selectedCards.map((card) => {
+            const project = byId.get(card.id);
+            if (!project) return null;
+            const hero = card.id === 'dental-system-management' ? undefined
+              : project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
             return (
-              <article key={project.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30">
-                <button onClick={() => onSelectProject(project)} className="block w-full text-left">
-                  <div className="aspect-[16/9] overflow-hidden bg-obsidian-subtle">
-                    {hero?.webPath ? <img src={hero.webPath} alt={'alt' in hero ? hero.alt : ''} className="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100" loading="lazy" /> : <div className="flex h-full items-center justify-center"><Code2 className="h-9 w-9 text-slate-700" /></div>}
+              <article key={card.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30">
+                <button onClick={() => onSelectProject(project)} className="flex h-full w-full flex-col text-left">
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-obsidian-subtle">
+                    {hero?.webPath ? <img src={hero.webPath} alt="" className="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100" loading="lazy" />
+                      : <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-9 w-9 text-cyan-400/70" aria-hidden="true" /></div>}
                   </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">{project.category}</span>
-                      <span className="font-mono text-[10px] text-slate-500">{project.year}</span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-semibold text-white">{project.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-400">{(project.problem || project.tagline).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2')}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-300">Review project <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                      {card.id === 'dental-system-management' ? 'Completed freelance project' : project.category}
+                    </span>
+                    <h3 className="mt-2 text-xl font-semibold text-white">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-400">{card.summary}</p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-cyan-300">{card.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
                   </div>
                 </button>
               </article>
@@ -159,12 +184,90 @@ export function RecruiterLanding({
           })}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-white/10 pt-8">
-          <button onClick={onOpenWorkbench} className="landing-primary-action">Explore all work <ArrowRight className="h-4 w-4" /></button>
-          <button onClick={onOpenTopology} className="landing-secondary-action"><Network className="h-4 w-4" /> View system topology</button>
-          <a href="https://www.linkedin.com/in/ayan-salmani-aa8a9a27b" target="_blank" rel="noreferrer" className="landing-secondary-action">LinkedIn <ExternalLink className="h-3.5 w-3.5" /></a>
+        <ul className="mt-6 grid gap-3 md:grid-cols-3" aria-label="More work">
+          {moreProjects.map(({ id, title, summary }) => {
+            const project = byId.get(id);
+            if (!project) return null;
+            const thumb = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+            return (
+              <li key={id} className="min-w-0">
+                <a href={projectHref(project)} className="group flex h-full items-center gap-3 rounded-xl border border-white/10 bg-workbench-panel/60 p-3 transition hover:border-cyan-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                  {thumb?.webPath && (
+                    <img src={thumb.webPath} alt="" className="aspect-video w-16 shrink-0 rounded border border-white/10 bg-obsidian object-cover object-top" loading="lazy" />
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{title}</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-slate-400">{summary}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-cyan-300" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-8 border-t border-white/10 pt-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={onOpenWorkbench} className="landing-primary-action">All projects <ArrowRight className="h-4 w-4" /></button>
+            <button onClick={onOpenTopology} className="landing-secondary-action"><Network className="h-4 w-4" /> View system topology</button>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label="Filter projects by area">
+            {areas.map((key) => (
+              <button key={key} onClick={() => setArea(key)} className={`rounded-md border border-white/10 px-3 py-2 text-xs transition ${area === key ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`} aria-pressed={area === key}>
+                {key === 'all' ? 'All areas' : AREA_LABELS[key]}
+              </button>
+            ))}
+          </div>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Matching projects" aria-live="polite">
+            {visibleProjects.map((project) => <li key={project.id}>{projectLink(project.id, project.title)}</li>)}
+          </ul>
         </div>
       </section>
+
+      <div className="mx-auto grid max-w-7xl gap-4 px-5 pb-12 sm:px-8 md:grid-cols-2 lg:px-12">
+        <section id="experience" className={pathPanel} aria-labelledby="experience-heading">
+          <h2 id="experience-heading" className={pathHeading}>Experience &amp; résumé</h2>
+          <p className={pathCopy}>I work on website monitoring at Saral Infosoft and am getting familiar with the existing CRM at Soryouth Renewable Energy. I also take on freelance development work.</p>
+          <ul className="mt-4 space-y-2 text-sm text-slate-300">
+            {profile.experience.map(({ organization, role, dates }) => (
+              <li key={organization + dates}><strong className="text-slate-100">{organization}</strong> · {role} · {dates}</li>
+            ))}
+          </ul>
+          <p className={pathCopy}>{profile.education}</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href={profile.resume.href} download={profile.resume.filename} className={pathLink}>Download résumé</a>
+            {projectLink('kayas-watch', 'See Saral Watch')}
+          </div>
+        </section>
+        <section id="engineering" className={pathPanel} aria-labelledby="engineering-heading">
+          <h2 id="engineering-heading" className={pathHeading}>Read the code</h2>
+          <p className={pathCopy}>Start with a failed website check, a membership save, or a Windows control the assistant has to find.</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>{projectLink('kayas-watch', 'Saral Watch diagnosis and retention')}</li>
+            <li>{projectLink('gymnos', 'Gymnos member-save workflow')}</li>
+            <li>{projectLink('kayas-assistant', 'Kayas Assistant’s Windows perception')}</li>
+          </ul>
+        </section>
+        <section id="experiments" className={pathPanel} aria-labelledby="experiments-heading">
+          <h2 id="experiments-heading" className={pathHeading}>Explore experiments</h2>
+          <p className={pathCopy}>What did the model try, and what can I inspect when it gets things wrong?</p>
+          <ul className="mt-4 space-y-3 text-sm text-slate-300">
+            <li>{projectLink('kayas-assistant', 'Kayas Assistant')} · Follow a spoken instruction through the tools.</li>
+            <li><a className={pathLink} href="https://github.com/kayas881/RAG-Eval-Agent-Trace-Dashboard" target="_blank" rel="noreferrer">Trace dashboard</a> · Inspect passages, prompts and runtime metrics. Retrieval uses mock embeddings. The model gateway can return a mock response on error.</li>
+            <li>{projectLink('wangp-kaggle', 'WanGP on Kaggle')} · See how a T4 notebook handles temporary checkpoints.</li>
+          </ul>
+        </section>
+        <section id="client-work" className={pathPanel} aria-labelledby="client-heading">
+          <h2 id="client-heading" className={pathHeading}>See client work</h2>
+          <p className={pathCopy}>I worked with a dental lab to turn work orders, technician slips and invoices into one application.</p>
+          <div className="mt-4 text-sm">{projectLink('dental-system-management', 'Completed dental lab project')}</div>
+        </section>
+      </div>
+      <footer id="contact" className="scroll-mt-20 border-hairline-t">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-6 text-sm sm:px-8 lg:px-12">
+          <a href={profile.contactHref} className="landing-secondary-action"><Mail className="h-4 w-4" /> Tell me about your workflow</a>
+          <a href="https://www.linkedin.com/in/ayan-salmani-aa8a9a27b" target="_blank" rel="noreferrer" className={pathLink}>LinkedIn <ExternalLink className="inline h-3.5 w-3.5" aria-hidden="true" /></a>
+        </div>
+      </footer>
     </main>
   );
 }

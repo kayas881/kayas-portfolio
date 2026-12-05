@@ -72,16 +72,12 @@ runTest('College Chatbot: backend specifies Stateless Client History Tuples', ()
   );
 });
 
-runTest('Wangp-new-kaggle: 0 occurrences of wangpp.ipynb typo in project.json', () => {
-  const matches = wangpJson.match(/wangpp\.ipynb/gi);
-  assert.strictEqual(matches, null, `Found wangpp.ipynb typo in Wangp-new-kaggle: ${matches}`);
-});
-
-runTest('Wangp-new-kaggle: architecture highlights point to wangp.ipynb', () => {
-  const parsed = JSON.parse(wangpJson);
-  assert.ok(parsed.architectureHighlights?.length >= 3, 'Expected at least 3 highlights');
-  for (const hl of parsed.architectureHighlights) {
-    assert.strictEqual(hl.codeReference, 'wangp.ipynb', `Expected codeReference to be wangp.ipynb, got ${hl.codeReference}`);
+runTest('WanGP direct file references point to the published notebook', () => {
+  const refs = JSON.parse(wangpJson).architectureHighlights.map(hl => hl.codeReference);
+  const notebooks = refs.filter(ref => ref.endsWith('.ipynb'));
+  assert.ok(notebooks.length > 0);
+  for (const notebook of notebooks) {
+    assert.strictEqual(notebook, 'https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb');
   }
 });
 
@@ -127,22 +123,22 @@ function getCodeRefUrl(repoUrl, codeReference, secondaryRepoUrl) {
   return `${cleanRepo}/blob/main/${cleanRef}`;
 }
 
-runTest('All 21 architecture highlight code references resolve to valid URLs', () => {
-  let count = 0;
+runTest('Technical case evidence resolves to GitHub without adding client project links', () => {
   for (const p of projects) {
-    assert.ok(p.architectureHighlights?.length > 0, `Project ${p.id} has highlights`);
+    if (p.id === 'dental-system-management') {
+      assert.deepEqual(p.architectureHighlights, []);
+      continue;
+    }
+    assert.ok(p.architectureHighlights.some(hl => hl.codeReference), `Project ${p.id} has an evidence link`);
     for (const hl of p.architectureHighlights) {
       if (hl.codeReference) {
-        count++;
         const url = getCodeRefUrl(p.repoUrl, hl.codeReference, p.secondaryRepoUrl);
         assert.ok(url.startsWith('https://github.com/'), `Invalid URL for ${p.id}: ${url}`);
         assert.ok(!url.includes('undefined'), `URL contains undefined: ${url}`);
         assert.ok(!url.includes('//blob/'), `URL has double slash before blob: ${url}`);
-        assert.ok(!url.includes('wangpp.ipynb'), `URL contains typo: ${url}`);
       }
     }
   }
-  assert.ok(count >= 21, `Expected at least 21 highlights checked, got ${count}`);
 });
 
 runTest('Jupyter notebooks and directories route to repository root', () => {
@@ -313,7 +309,7 @@ runTest('URL Deep-Link: Non-existent project falls back safely to projects[0]', 
 
 runTest('App.tsx contains redundant replaceState guard', () => {
   assert.ok(
-    appTsx.includes('if (window.location.search !== newQuery)'),
+    appTsx.includes('if (window.location.search !== newQuery || window.location.hash !== hash)'),
     'Missing redundant replaceState guard'
   );
   assert.ok(

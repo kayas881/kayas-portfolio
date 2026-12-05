@@ -3,7 +3,9 @@
 Developer portfolio for [Ayan Salmani](https://github.com/kayas881) (`kayas881`).  
 Vite + React site with a recruiter overview, an engineering workbench, and a system topology view.
 
-Live project data is compiled from each project folder’s `project.json`.
+Project cards are compiled from each project folder’s `project.json`. The generated catalog supplies the same project records to the landing page, workbench and topology views.
+
+The landing page selects its lead projects by ID. The compiler still uses `featuredPriority` for the shared catalog. Share a project with `?project=<slug>`. When editing a project record, run the compiler and check the direct URL, its media and its source links in the workbench.
 
 ## Stack
 
@@ -46,8 +48,7 @@ raceos/
 Wangp-new-kaggle/
 ```
 
-Each project folder holds `project.json` plus that project’s screenshots or walkthrough media.  
-`npm run compile` copies referenced media into `public/projects/` and writes `src/data/projects.generated.json`.
+Each project folder holds `project.json` plus that project’s screenshots or walkthrough media. Edit those inputs and use [the schema](project-schema.json) when adding fields. [The compiler](scripts/compile-projects.mjs) checks the records, copies referenced media into `public/projects/` and writes [the generated catalog](src/data/projects.generated.json). Regenerate the catalog after editing the inputs, then open the case’s direct link and check its media in the landing page and workbench.
 
 ## Deploy
 

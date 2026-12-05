@@ -113,10 +113,11 @@ export function App() {
     }
 
     const newQuery = params.toString() ? `?${params.toString()}` : '';
-    const newUrl = `${window.location.pathname}${newQuery}${window.location.hash}`;
+    const hash = currentView === 'home' ? window.location.hash : '';
+    const newUrl = `${window.location.pathname}${newQuery}${hash}`;
 
     // Guard against redundant replaceState calls
-    if (window.location.search !== newQuery) {
+    if (window.location.search !== newQuery || window.location.hash !== hash) {
       window.history.replaceState(null, '', newUrl);
     }
   }, [currentView, selectedProject.id, selectedProject.slug]);

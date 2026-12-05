@@ -53,7 +53,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
               <span className="text-xs font-mono font-medium text-slate-300">kayas881</span>
             </div>
             <div className="text-[11px] text-slate-400 font-mono tracking-wide hidden sm:block">
-              Full-stack developer · AI-powered systems
+              Software Engineer · Full-Stack &amp; Applied AI
             </div>
           </div>
         </button>

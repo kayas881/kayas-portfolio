@@ -4,13 +4,18 @@
   "title": "Race-OS",
   "slug": "race-os",
   "category": "Full-Stack Platforms",
-  "tagline": "Full-stack financial operating system unifying Plaid banking feeds, YouTube ad revenue, and automated quarterly tax forecasting.",
-  "description": "A financial hub for creators and independent digital workers that brings income, expenses, invoicing, and tax-planning workflows into one interface. It integrates banking synchronization, income reconciliation, assisted expense classification, quarterly tax estimates, and invoice generation.",
+  "tagline": "Following a sample invoice.",
+  "description": "The React dashboard and Express backend bring transactions, invoices and tax estimates into one workspace. Banking and revenue data depend on how the optional integrations are configured.",
   "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
   "contribution": "Implemented the full-stack product experience, including authenticated data flows, financial dashboards, classification assistance, tax-planning interfaces, and PDF invoice generation.",
-  "areas": ["full-stack"],
-  "limitations": ["Private application routes require the visitor to authenticate.", "Financial calculations are product features, not tax advice; configured integrations determine which external data is available."],
-  "evidenceNote": "The portfolio provides interface screenshots and links to the source repository and authenticated deployment. No independent production SLA or accuracy study is included here.",
+  "areas": [
+    "full-stack"
+  ],
+  "limitations": [
+    "Private routes require authentication.",
+    "Tax figures are estimates. Banking and revenue data depend on configured integrations."
+  ],
+  "evidenceNote": "Recorded application views · integration mode unverified. The source includes the invoice, tax estimate and integration paths.",
   "featuredPriority": 1,
   "presentationMode": "LIVE_EMBED",
   "liveUrl": "https://raceos.me",

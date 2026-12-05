@@ -4,13 +4,19 @@
   "title": "WanGP Kaggle GPU Orchestrator",
   "slug": "wangp-kaggle-orchestrator",
   "category": "Data Science & ML Infrastructure",
-  "tagline": "GPU orchestration notebook virtualizing checkpoint storage to run Wan 2.1 video diffusion and multimodal models on free 16GB Kaggle T4 runtimes.",
-  "description": "An applied machine learning workflow notebook designed to run cutting-edge video, image, audio, and TTS models on resource-constrained Kaggle NVIDIA T4 GPUs. Overcomes ephemeral disk quotas by symlinking checkpoints to scratch space and configures low-bit quantization (FP8, GGUF) and SDPA/SageAttention for maximum VRAM efficiency.",
-  "problem": "I've always been interested in AI, and media generation was no exception. I started with Stable Diffusion using Fooocus, but my old laptop with a GeForce 930MX could take hours to generate a single image. I nearly gave up on it until I discovered cloud GPUs through Google Colab and Kaggle.",
-  "contribution": "I adapted the WanGP workflow to run in Kaggle notebooks, working around storage and GPU memory constraints by redirecting model checkpoints, configuring memory-saving options, and exposing the interface through a temporary Gradio link. This let me experiment with large generative-media models without relying on a powerful local GPU.",
-  "areas": ["ai", "infrastructure"],
-  "limitations": ["The notebook relies on ephemeral Kaggle sessions and temporary public links.", "Model compatibility and output quality vary by checkpoint and quantization choice; this portfolio does not claim parity with full-precision evaluation."],
-  "evidenceNote": "Why I built this\n\nDiscovering cloud GPUs made AI experimentation possible for me when my own hardware couldn't keep up. I wanted to share that experience with other students and people who didn't have access to powerful GPUs of their own.\n\nKaggle's T4 GPU gave me a way to experiment with WanGP, but fitting a large generative-media workflow into a notebook environment came with its own challenges. I explored ways to manage checkpoint storage and memory so I could make better use of the available resources.\n\nThis project grew out of that experimentation. It wasn't about building new hardware; it was about seeing how far I could get with the hardware and resources already available.",
+  "tagline": "Making room for checkpoints on a T4.",
+  "description": "An adaptation of upstream WanGP for Kaggle T4 sessions. The new notebook puts large checkpoints in temporary storage and opens a Gradio interface.",
+  "problem": "My old laptop took hours to generate an image. I wanted to try the same sort of workflows on a cloud GPU and make the setup easier to repeat.",
+  "contribution": "I adapted the original Kaggle notebook for my T4 experiments and later reduced setup to three cells. The interface, generation code and models come from their upstream projects.",
+  "areas": [
+    "ai",
+    "infrastructure"
+  ],
+  "limitations": [
+    "Kaggle storage and the Gradio link are temporary.",
+    "Available checkpoints and model behavior depend on the session and configuration."
+  ],
+  "evidenceNote": "Recorded session · model options shown. The original WanGP-Kaggle repository had 21 GitHub stars on 4 December 2026. The updated adaptation is a separate repository.",
   "featuredPriority": 7,
   "presentationMode": "SCREENSHOT_GALLERY",
   "liveUrl": null,
@@ -50,22 +56,22 @@
   },
   "architectureHighlights": [
     {
-      "title": "Filesystem Virtualization via Symlink Redirection",
-      "mechanism": "I redirected model checkpoint storage to Kaggle's available storage so large model files wouldn't fill up the notebook's working directory as quickly.",
-      "impact": "Moves large checkpoint storage away from the working directory so the notebook can use Kaggle scratch space.",
-      "codeReference": "wangp.ipynb"
+      "title": "Making room for checkpoints",
+      "mechanism": "The notebook redirects large checkpoint files into Kaggle temporary storage.",
+      "impact": "Storage lasts for the session.",
+      "codeReference": "https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb"
     },
     {
-      "title": "Hardware-Aware VRAM Budget Optimization",
-      "mechanism": "My laptop couldn't handle these models locally, so I experimented with memory-saving settings to make better use of the available T4 GPU memory.",
-      "impact": "Makes larger generative-media workflows more practical within the memory limits of a Kaggle T4 session.",
-      "codeReference": "wangp.ipynb"
+      "title": "Original Kaggle adaptation",
+      "mechanism": "The first version captures the T4 setup and troubleshooting I worked through.",
+      "impact": "The original repository had 21 GitHub stars as of 4 December 2026.",
+      "codeReference": "https://github.com/kayas881/WanGP-Kaggle"
     },
     {
-      "title": "Headless Self-Healing Public Tunnel Daemon",
-      "mechanism": "I wanted to access the generation interface through a browser without running the entire workflow on my own machine, so I worked on exposing the notebook's interface through a temporary Gradio link.",
-      "impact": "Provides immediate, secure browser access to the generation WebUI without local GPU hardware.",
-      "codeReference": "wangp.ipynb"
+      "title": "Three-cell update",
+      "mechanism": "The updated notebook installs and launches upstream WanGP with a Gradio interface.",
+      "impact": "The link is temporary and depends on the notebook session.",
+      "codeReference": "https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb"
     }
   ],
   "media": {
@@ -86,7 +92,7 @@
       {
         "path": "Wangp-new-kaggle/screenshots/model-selection.png",
         "filename": "model-selection.png",
-        "caption": "Model Family Selector showing Wan 2.1, LTX-2, Flux, Hunyuan Video, and Qwen Image choices.",
+        "caption": "Recorded session · model options shown.",
         "width": 1920,
         "height": 1026,
         "aspectRatio": "16:9",

@@ -86,14 +86,10 @@ runTest('techStack.backend in college chatbot includes "Stateless Client History
     'Expected techStack.backend to contain "Stateless Client History Tuples"');
 });
 
-runTest('Phase 03 architecture highlight mechanism specifies stateless client context with zero database overhead', () => {
-  const hl = collegeChatbotObj.architectureHighlights?.find(h =>
-    h.title?.includes('Conversational Anaphora') || h.codeReference === 'utils/makechain.ts'
-  );
-  assert(hl, 'Highlight for Conversational Anaphora Resolution Window not found');
-  assert(hl.mechanism.includes('statelessly'), 'Highlight mechanism missing "statelessly"');
-  assert(hl.mechanism.includes('ChatPromptTemplate'), 'Highlight mechanism missing "ChatPromptTemplate"');
-  assert(hl.mechanism.includes('zero database overhead'), 'Highlight mechanism missing "zero database overhead"');
+runTest('College Chatbot credits the historical starter and links its retrieval integration', () => {
+  const highlights = collegeChatbotObj.architectureHighlights;
+  assert(highlights.some(h => h.codeReference === 'https://github.com/mayooear/ai-pdf-chatbot-langchain/tree/138bba4f0782e5667f75df104743b11fc1308541'));
+  assert(highlights.some(h => h.codeReference === 'utils/makechain.ts' && h.mechanism.includes('Pinecone')));
 });
 
 runTest('Other projects (e.g. gymnos) that legitimately require Supabase still preserve it', () => {
@@ -103,47 +99,24 @@ runTest('Other projects (e.g. gymnos) that legitimately require Supabase still p
 });
 
 // ----------------------------------------------------------------------
-// Test Suite 2: WanGP Typo Correction & Code References
+// Test Suite 2: WanGP provenance and direct notebook links
 // ----------------------------------------------------------------------
-console.log('\n--- Test Suite 2: WanGP Typo Correction & Code References ---');
+console.log('\n--- Test Suite 2: WanGP provenance and direct notebook links ---');
 
-const wangpJsonPath = path.join(rootDir, 'Wangp-new-kaggle', 'project.json');
-const rawWangp = fs.readFileSync(wangpJsonPath, 'utf8');
-const wangpObj = JSON.parse(rawWangp);
+const wangpObj = JSON.parse(fs.readFileSync(path.join(rootDir, 'Wangp-new-kaggle', 'project.json'), 'utf8'));
 const generatedWangp = generatedProjects.find(p => p.id === 'wangp-kaggle');
+const originalWanGP = 'https://github.com/kayas881/WanGP-Kaggle';
+const updatedNotebook = 'https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb';
 
-runTest('Wangp-new-kaggle/project.json contains strictly 0 occurrences of "wangpp.ipynb" (case-insensitive)', () => {
-  const matches = (rawWangp.match(/wangpp\.ipynb/gi) || []).length;
-  assert.strictEqual(matches, 0, `Found ${matches} occurrences of 'wangpp.ipynb' in Wangp-new-kaggle/project.json`);
+runTest('WanGP distinguishes the original repository from the updated notebook', () => {
+  const refs = wangpObj.architectureHighlights.map(h => h.codeReference);
+  assert(refs.includes(originalWanGP));
+  assert(refs.includes(updatedNotebook));
+  assert(wangpObj.evidenceNote.includes('21 GitHub stars on 4 December 2026'));
 });
 
-runTest('All architectureHighlights in Wangp-new-kaggle/project.json have codeReference === "wangp.ipynb"', () => {
-  assert(wangpObj.architectureHighlights && wangpObj.architectureHighlights.length === 3, 'Expected 3 highlights');
-  wangpObj.architectureHighlights.forEach((h, idx) => {
-    assert.strictEqual(h.codeReference, 'wangp.ipynb', `Highlight ${idx} codeReference is "${h.codeReference}", expected "wangp.ipynb"`);
-  });
-});
-
-runTest('All architectureHighlights for wangp-kaggle in projects.generated.json have codeReference === "wangp.ipynb"', () => {
-  assert(generatedWangp, 'wangp-kaggle not found in projects.generated.json');
-  assert(generatedWangp.architectureHighlights && generatedWangp.architectureHighlights.length === 3, 'Expected 3 highlights');
-  generatedWangp.architectureHighlights.forEach((h, idx) => {
-    assert.strictEqual(h.codeReference, 'wangp.ipynb', `Generated Highlight ${idx} codeReference is "${h.codeReference}"`);
-  });
-});
-
-runTest('No file in src/ or project definitions contains the typo "wangpp.ipynb"', () => {
-  const checkFiles = [
-    generatedJsonPath,
-    path.join(rootDir, 'src', 'components', 'ProjectStage.tsx'),
-    path.join(rootDir, 'src', 'components', 'SystemTopology.tsx')
-  ];
-  for (const f of checkFiles) {
-    if (fs.existsSync(f)) {
-      const content = fs.readFileSync(f, 'utf8');
-      assert(!content.includes('wangpp.ipynb'), `Found 'wangpp.ipynb' in ${f}`);
-    }
-  }
+runTest('Generated WanGP architecture links match the source record', () => {
+  assert.deepEqual(generatedWangp?.architectureHighlights, wangpObj.architectureHighlights);
 });
 
 // ----------------------------------------------------------------------
@@ -188,8 +161,10 @@ runTest('Every codeReference badge across all 7 projects resolves to a valid Git
       const pathPart = url.replace(/^https?:\/\//, '');
       assert(!pathPart.includes('//'), `URL path contains double slashes: ${url}`);
 
-      // If notebook or directory, must route to repo root (not /blob/main/)
-      if (hl.codeReference.endsWith('.ipynb') || !hl.codeReference.includes('.')) {
+      // Direct evidence links keep their exact commit, branch or file target.
+      if (hl.codeReference.startsWith('https://')) {
+        assert.strictEqual(url, hl.codeReference);
+      } else if (hl.codeReference.endsWith('.ipynb') || !hl.codeReference.includes('.')) {
         assert(!url.includes('/blob/main/'), `Notebook or directory "${hl.codeReference}" should route to repo root, got: ${url}`);
       } else {
         // Normal file should route to blob/main/

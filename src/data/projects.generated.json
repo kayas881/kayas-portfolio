@@ -5,18 +5,18 @@
     "title": "Race-OS",
     "slug": "race-os",
     "category": "Full-Stack Platforms",
-    "tagline": "Full-stack financial operating system unifying Plaid banking feeds, YouTube ad revenue, and automated quarterly tax forecasting.",
-    "description": "A financial hub for creators and independent digital workers that brings income, expenses, invoicing, and tax-planning workflows into one interface. It integrates banking synchronization, income reconciliation, assisted expense classification, quarterly tax estimates, and invoice generation.",
+    "tagline": "Following a sample invoice.",
+    "description": "The React dashboard and Express backend bring transactions, invoices and tax estimates into one workspace. Banking and revenue data depend on how the optional integrations are configured.",
     "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
     "contribution": "Implemented the full-stack product experience, including authenticated data flows, financial dashboards, classification assistance, tax-planning interfaces, and PDF invoice generation.",
     "areas": [
       "full-stack"
     ],
     "limitations": [
-      "Private application routes require the visitor to authenticate.",
-      "Financial calculations are product features, not tax advice; configured integrations determine which external data is available."
+      "Private routes require authentication.",
+      "Tax figures are estimates. Banking and revenue data depend on configured integrations."
     ],
-    "evidenceNote": "The portfolio provides interface screenshots and links to the source repository and authenticated deployment. No independent production SLA or accuracy study is included here.",
+    "evidenceNote": "Recorded application views · integration mode unverified. The source includes the invoice, tax estimate and integration paths.",
     "featuredPriority": 1,
     "presentationMode": "LIVE_EMBED",
     "liveUrl": "https://raceos.me",
@@ -219,10 +219,10 @@
     "title": "Gymnos",
     "slug": "gymnos",
     "category": "Mobile Systems & Tools",
-    "tagline": "Mobile-first gym operating platform handling QR door check-ins, UPI fee collection, and batch announcements without app store friction.",
+    "tagline": "Memberships, attendance and payment records for a small gym.",
     "description": "Built specifically for Indian fitness centre owners who manage memberships and front desks directly from their smartphones. Combines a public product landing page with a cross-platform React Native/Expo mobile app, PostgreSQL RPC concurrency safeguards, automated receipt generators, and direct APK delivery.",
     "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
-    "contribution": "Built the React Native/Expo application and its supporting data workflows, QR attendance flow, payment records, receipts, segmented announcements, and direct Android distribution path.",
+    "contribution": "I developed the owner and member workflows. Staff can save the member record first, then attach the photo separately. The app records payments and installments in a ledger.",
     "areas": [
       "full-stack"
     ],
@@ -230,7 +230,7 @@
       "The embedded public site is the product landing experience; mobile operations are demonstrated through screenshots and repository evidence.",
       "Direct APK distribution trades app-store discovery for a shorter release path."
     ],
-    "evidenceNote": "What I wanted to solve\n\nI wanted the gym owner to know who his members were, when their memberships expired, and who still had outstanding fees, without relying on handwritten records or memory.\n\nMembers needed their own space, too — somewhere to check their membership status, register, receive announcements, and raise complaints. I also wanted notifications to respect when different members usually trained, rather than treating everyone as if they followed the same schedule.",
+    "evidenceNote": "What changed for the hackathon? A member speaks a workout set, checks the editable draft and confirms before it is saved. The voice logger is implemented on the hackathon branch.",
     "featuredPriority": 2,
     "presentationMode": "LIVE_EMBED",
     "liveUrl": "https://gymnos.tech",
@@ -268,22 +268,22 @@
     },
     "architectureHighlights": [
       {
-        "title": "Atomic Member Photo & Profile Mutation RPC",
-        "mechanism": "I wanted member details and profile photos to stay consistent when someone updated their profile, rather than risking partially saved changes.",
-        "impact": "Keeps related profile changes together and reduces the risk of overlapping front-desk updates overwriting member data.",
+        "title": "Saving a member record before the photo",
+        "mechanism": "Staff can save the member record and attach a photo separately.",
+        "impact": "A failed photo upload can be retried without recreating the member.",
         "codeReference": "app/manage-member.tsx"
       },
       {
-        "title": "Zero-Friction GitHub Releases Distribution",
-        "mechanism": "I wanted a practical way to get the app onto Android phones without making installation another obstacle for a small gym.",
-        "impact": "Bypasses Google Play Store review delays, mandatory subscriptions, and 15–30% platform billing commissions.",
+        "title": "Android distribution",
+        "mechanism": "The app is packaged for Android and the landing page links to the available APK.",
+        "impact": "The landing page and installed mobile app show different parts of the project.",
         "codeReference": "eas.json"
       },
       {
-        "title": "Time-Slot Partitioned Attendance & Broadcasts",
-        "mechanism": "Members train at different times. An announcement sent at night shouldn't unnecessarily disturb someone who only visits the gym in the morning.",
-        "impact": "Reduces off-shift notification noise and keeps attendance queries scoped to the relevant operating window.",
-        "codeReference": "supabase/migrations/attendance_slots.sql"
+        "title": "What changed for the hackathon?",
+        "mechanism": "A member speaks a set, checks the editable draft and confirms the result.",
+        "impact": "The workout logger is on the hackathon branch.",
+        "codeReference": "https://github.com/kayas881/gym-app/tree/hackathon/gymnos-in-session-copilot#how-a-set-is-logged"
       }
     ],
     "media": {
@@ -367,19 +367,19 @@
     "title": "Kayas AI Assistant",
     "slug": "kayas-assistant",
     "category": "Autonomous & AI Systems",
-    "tagline": "Autonomous local desktop assistant combining Qwen3-32B reasoning with multi-layer computer vision, neural voice, and native Windows automation.",
-    "description": "A deep-reasoning desktop agent running locally on Windows. Integrates remote 32B AWQ inference hosted on Kaggle GPUs via secure tunnels, triple-layer desktop UI perception (pywinauto + OpenCV + Tesseract), accent-tolerant neural voice activation via faster-whisper and Edge TTS, and multi-tier memory (SQLite + ChromaDB vector search).",
-    "problem": "I have always been interested in automation systems and was really inspired by JARVIS-type technology. GPT launched while I was in diploma, which gave me hope that I could build something like that. I started experimenting with the GPT API, and that became my diploma final-year project — a [[college-chatbot|college chatbot]]. After graduating and starting B.Tech, I began this in 2024: a personal JARVIS-like system that automates Windows workflows.",
-    "contribution": "Built the agent loop, remote model connection, layered desktop perception and automation, voice pipeline, memory system, and local control surfaces.",
+    "tagline": "How does the assistant find a Windows control?",
+    "description": "Kayas Assistant combines voice input with desktop and browser tools. Windows perception can use UI Automation, app-specific handlers, OpenCV image matching and Tesseract OCR.",
+    "problem": "I’ve always been interested in JARVIS-style automation. I wanted to speak an instruction and see my Windows computer carry it out.",
+    "contribution": "The ReAct loop can use tool results to decide what to try next. Configured backends can emit structured tool calls. Playwright handles browser actions. The assistant uses SQLite for history and can use Chroma for vector search.",
     "areas": [
       "ai",
       "infrastructure"
     ],
     "limitations": [
-      "This is active development and depends on an external GPU runtime for the configured large model.",
-      "Desktop automation reliability varies with application markup, visual state, and operating-system permissions."
+      "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
+      "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."
     ],
-    "evidenceNote": "A video walkthrough, repository, and file-level implementation references are available. Latency and wake-word quality are not stated as formal benchmarks because test conditions are not included here.",
+    "evidenceNote": "Recorded walkthrough · Selected Windows tasks. Use the tool loop and perception code in the architecture view to inspect the implemented paths.",
     "featuredPriority": 3,
     "presentationMode": "VIDEO_DEMO",
     "liveUrl": null,
@@ -418,21 +418,21 @@
     },
     "architectureHighlights": [
       {
-        "title": "Three-Tier Multi-Layer Desktop Perception",
-        "mechanism": "Chains Windows UI Automation (Layer A), computer vision template matching (Layer B), and OCR text parsing (Layer C) in sequence.",
-        "impact": "Provides fallback perception strategies when a Windows interface is not exposed reliably through a single automation method.",
-        "codeReference": "src/executors/desktop_exec.py"
+        "title": "Finding Windows controls",
+        "mechanism": "The perception code can use UI Automation, app-specific handlers, image matching or OCR.",
+        "impact": "The available methods depend on how the app exposes or draws its controls.",
+        "codeReference": "src/executors/perception_engine.py"
       },
       {
-        "title": "Remote 32B AWQ Inference with Structured Tool-Routing",
-        "mechanism": "Streams prompt contexts to a remote Qwen3-32B-AWQ vLLM instance over encrypted ngrok tunnels, isolating <think> blocks from JSON tool calls.",
-        "impact": "Enables complex multi-step reasoning and reliable tool execution on commodity client hardware without a local 24GB+ GPU.",
-        "codeReference": "src/agent/http_llm.py"
+        "title": "ReAct tool loop",
+        "mechanism": "An observation from a tool call can inform the next step in the ReAct loop.",
+        "impact": "Configured inference paths can also return structured tool calls.",
+        "codeReference": "src/agent/react.py"
       },
       {
-        "title": "Phonetic Accent-Tolerant Ambient Wake-Word Pipeline",
-        "mechanism": "Runs lightweight Whisper Tiny continuously in memory, phonetically mapping dialect variations ('Hey Guys', 'Hey Chaos') to the primary wake event.",
-        "impact": "Makes wake-word matching more tolerant of common phonetic variations before commands enter the agent pipeline.",
+        "title": "Wake word and speech input",
+        "mechanism": "The voice path can wait for a wake word and pass recognized speech to the agent.",
+        "impact": "Speech processing and inference depend on the configured components.",
         "codeReference": "src/voice/wake_word.py"
       }
     ],
@@ -456,19 +456,19 @@
     "title": "Saral Watch (Kayas-Watch)",
     "slug": "saral-watch",
     "category": "OS & Monitoring Interfaces",
-    "tagline": "Self-hosted website telemetry and uptime monitoring platform diagnosing SNI TLS certificate failures, latency degradation, and HTTP incidents.",
-    "description": "An on-premise monitoring platform built for development agencies and infrastructure teams to oversee multi-client website fleets. Runs non-blocking asynchronous socket sweeps, detects TLS handshake failures and certificate mismatches, maintains automated 7-day rolling telemetry, and serves a unified React 19 / Express 5 monorepo.",
-    "problem": "where i am currently doing internship as a web developer, after realising that i can do full stack work my senior had let me know that he had a problem with managing his websites for his clients, his client used to call him and say that \"Sir, the website is down\" so he wanted a system where he would know beforehand which website is down and why, to be more professional about his many websites that are running for his clients",
-    "contribution": "Implemented the monitoring scheduler, HTTP and TLS diagnostics, rolling check history, website inventory workflows, and the React/Express deployment shape.",
+    "tagline": "Why did this website check fail?",
+    "description": "Saral Watch is a self-hosted website monitor with a React dashboard, a Node.js and Express API, and a Prisma/MySQL data store.",
+    "problem": "A customer used to be the first person to tell the team that a site was down. I worked on Saral Watch at Saral Infosoft so the team could see the failed check and where to investigate.",
+    "contribution": "I worked on scheduled HTTP checks, response-time tracking, DNS and TLS diagnostics, and seven-day history retention. Manual refreshes and scheduled checks use the same background job.",
     "areas": [
       "infrastructure",
       "full-stack"
     ],
     "limitations": [
-      "The showcased monitor counts and status values are snapshots from the application UI, not live portfolio telemetry.",
-      "Observed availability depends on where the self-hosted monitor is deployed and what it can reach."
+      "The dashboard counts are snapshots.",
+      "What the monitor can reach depends on where it runs."
     ],
-    "evidenceNote": "Repository code, screenshots, and configured probe behavior support the implementation description. No independently measured availability or memory benchmark is claimed.",
+    "evidenceNote": "The dashboard and monitor screenshots show recorded states. The failed-refresh test covers release of the shared job after an error.",
     "featuredPriority": 4,
     "presentationMode": "SCREENSHOT_GALLERY",
     "liveUrl": null,
@@ -509,22 +509,22 @@
     },
     "architectureHighlights": [
       {
-        "title": "Non-Blocking Asynchronous Socket & SNI TLS Probes",
-        "mechanism": "Dispatches concurrent HTTP/HTTPS checks with hard 8-second socket timeouts, inspecting TLS handshakes, certificate hostnames, and redirect chains.",
-        "impact": "Allows multiple domain checks to run concurrently without serially blocking the Express event loop.",
-        "codeReference": "server/src/scheduler/monitorRunner.ts"
+        "title": "Read the checker",
+        "mechanism": "The checker times HTTP requests and separates DNS lookup errors, TLS failures and timeouts.",
+        "impact": "An operator can start investigating the failed part of the check.",
+        "codeReference": "server/src/services/healthChecker.ts"
       },
       {
-        "title": "Automated Rolling 7-Day Metric Pruning",
-        "mechanism": "Executes automated cron-driven SQL batch cleanup queries via Prisma to prune raw latency check data older than seven days.",
-        "impact": "Prevents unbounded database growth while preserving 50-point diagnostic sparklines for active dashboards.",
-        "codeReference": "server/src/services/monitorService.ts"
+        "title": "One scheduled and manual refresh job",
+        "mechanism": "Scheduled checks and manual refreshes use the same job. It prunes history older than seven days.",
+        "impact": "The dashboard can show refresh status while the job runs.",
+        "codeReference": "server/src/services/monitorRefreshJob.ts"
       },
       {
-        "title": "Unified Dual-Target Monorepo Compilation",
-        "mechanism": "Vite compiles the React 19 client into server/public, allowing Express to host both REST API endpoints and dashboard UI from a single PM2 worker.",
-        "impact": "Keeps the client and API in one deployable service and simplifies on-premise operation.",
-        "codeReference": "server/src/index.ts"
+        "title": "See the failed-refresh test",
+        "mechanism": "The test exercises a refresh that fails while updating a monitor.",
+        "impact": "The shared job can release its running state after an error.",
+        "codeReference": "server/src/services/monitorRefreshJob.test.ts"
       }
     ],
     "media": {
@@ -547,7 +547,7 @@
         {
           "path": "kayas-watch/Monitors.png",
           "filename": "Monitors.png",
-          "caption": "Detailed Monitor Diagnostic View: TLS certificate hostname mismatch findings and 50-check audit log.",
+          "caption": "Recorded example · TLS hostname mismatch.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -575,18 +575,17 @@
     "title": "Dental Lab Management System",
     "slug": "dental-lab-management",
     "category": "Full-Stack Platforms",
-    "tagline": "Specialized ERP and billing application for commercial dental laboratories featuring role-based pricing redaction and odontogram charting.",
-    "description": "Engineered to modernize operations in commercial dental laboratories. Features strict dual-role authentication (Admin vs. Staff), database-enforced Row Level Security to prevent unauthorized price viewing, interactive dental arch odontogram mapping, and dual print formatting for unpriced internal work slips and priced client invoices.",
-    "problem": "This project started when my uncle recommended me to a dental lab client who was managing work orders and billing through handwritten records. After meeting with the client and understanding their workflow from the moment a doctor placed an order to the moment the finished work was billed, I proposed a web application to bring the entire process into one place.",
-    "contribution": "I built a React and Supabase application with separate staff and admin access. Staff can record incoming orders, update trial and completion dates, and prepare bill entries. Admins can review completed work, set prices that remain hidden from staff, generate printable bills, and track billing activity by date. The system also helps identify work that remains unfinished past its expected completion date.",
+    "tagline": "Completed freelance project for a dental lab.",
+    "description": "I built and deployed a React and Supabase application for dental lab work orders, tooth charting, technician slips and clinic invoices, then handed it over to the client.",
+    "problem": "My uncle introduced me to a dental lab that managed work orders and billing by hand. I talked through the workflow with the lab and proposed one application for the work and the paperwork.",
+    "contribution": "I gathered requirements, built the application and deployed it on Vercel before handing it over to the client.",
     "areas": [
       "full-stack"
     ],
     "limitations": [
-      "The portfolio contains a recorded walkthrough and screenshots rather than a public live deployment.",
-      "Access-control behavior is represented by implementation references; no independent penetration test is claimed."
+      "Completed client engagement. The application was handed over to the lab."
     ],
-    "evidenceNote": "Understanding the workflow\n\nDuring my first meeting with the client, I asked questions about every step of the existing process.\n\nWhen a dentist placed an order, the staff recorded details such as the doctor and patient names, product specifications, shade, serial number, and any required trial dates. Once the work was completed, they updated the original record and prepared a separate bill entry.\n\nThe admin would then review the bills, enter the prices, print them, and send them with the completed work. Since multiple bills could be created on the same day, the client also needed a way to review and search billing records by date.\n\nOne requirement that stood out was pricing confidentiality. Staff needed to prepare the work and bill entries, but the admin had to retain control over the actual prices.\n\nI designed the application around these separate responsibilities, with order tracking, completion reminders, date-based billing records, and role-based access. The goal was to replace a notebook-dependent workflow with a process where work could be tracked from the initial order through completion and billing.",
+    "evidenceNote": "A technician needs the work instructions and tooth chart. The clinic needs the invoice. The existing portfolio media shows selected application screens.",
     "featuredPriority": 5,
     "presentationMode": "VIDEO_DEMO",
     "liveUrl": null,
@@ -620,26 +619,7 @@
         "React Testing Library"
       ]
     },
-    "architectureHighlights": [
-      {
-        "title": "Database-Level Row Level Security (RLS) Redaction",
-        "mechanism": "Pricing was sensitive information for the client. Staff needed to record and update orders without being able to view the admin's pricing and billing details, so access restrictions had to be enforced at the database level rather than relying only on the interface.",
-        "impact": "Database policies restrict staff queries from reading pricing fields and revenue summaries while retaining work-order access.",
-        "codeReference": "supabase/fix_bill_items_rls.sql"
-      },
-      {
-        "title": "Interactive FDI Odontogram State Serialization",
-        "mechanism": "I also worked on representing tooth-related information in a structured format, so dental records could capture more detail than a basic text entry. The odontogram needed to preserve the selected tooth and its associated state.",
-        "impact": "Ensures precise clinical communication between ordering dentists and lab technicians without manual transcription errors.",
-        "codeReference": "src/components/dental/Odontogram.js"
-      },
-      {
-        "title": "Thermal & Laser Dual-Bill Print Engine",
-        "mechanism": "The client's workflow ended with a printed bill accompanying the completed dental work. I built the printing functionality around that final step, with formatted documents suitable for the lab's billing process.",
-        "impact": "Provides separate print-ready documentation for workshop benches and clinic deliveries.",
-        "codeReference": "src/utils/BillPrintUtils.js"
-      }
-    ],
+    "architectureHighlights": [],
     "media": {
       "youtubeUrl": null,
       "videoWalkthroughUrl": "https://github.com/user-attachments/assets/32b640ce-aa08-4ff1-8b6d-4cbfb58ed4d6",
@@ -732,19 +712,19 @@
     "title": "St. Xavier's College Assistant Chatbot",
     "slug": "college-assistant-chatbot",
     "category": "Autonomous & AI Systems",
-    "tagline": "Semantic RAG assistant for St. Xavier’s Technical Institute streaming answers from college syllabi, faculty directories, and admissions policies.",
-    "description": "A retrieval-augmented generation (RAG) assistant developed for St. Xavier's Technical Institute. It ingests academic PDFs and faculty data into Pinecone vector indexes and streams answers to student queries over Server-Sent Events with conversational context retention.",
-    "problem": "Students need a faster way to find answers spread across academic documents, faculty information, and admissions material.",
-    "contribution": "Implemented document ingestion and chunking, vector retrieval, conversational query handling, streamed responses, and the student-facing chat interface.",
+    "tagline": "From a college document to an answer.",
+    "description": "For our final-year diploma project, we adapted Mayooear’s LangChain PDF chatbot starter and integrated it into the college website. The project used TypeScript, LangChain and Pinecone.",
+    "problem": "Students needed a way to look up answers across academic material and college resources.",
+    "contribution": "We used Pinecone to retrieve passages from academic material and integrated conversational question-answering into the website.",
     "areas": [
       "ai",
       "full-stack"
     ],
     "limitations": [
-      "Answer quality depends on the indexed institutional material and retrieval coverage.",
-      "The available evidence does not include a formal hallucination or latency benchmark."
+      "Answer quality depends on the indexed material and retrieval coverage.",
+      "This case has no formal evaluation of answer accuracy or latency."
     ],
-    "evidenceNote": "A recorded interface demonstration and source repository are linked. Performance and answer quality are described qualitatively because no reproducible evaluation report is stored with this portfolio.",
+    "evidenceNote": "The existing interface demonstration shows the academic project. The historical starter is linked in the architecture view for provenance.",
     "featuredPriority": 6,
     "presentationMode": "VIDEO_DEMO",
     "liveUrl": null,
@@ -785,21 +765,15 @@
     },
     "architectureHighlights": [
       {
-        "title": "Automated Vector Ingestion & Chunking Pipeline",
-        "mechanism": "Processes institutional PDFs using LangChain RecursiveCharacterTextSplitter (1000-char chunks, 200-char overlap) and OpenAI embeddings.",
-        "impact": "Transforms complex academic documents into semantically searchable vectors indexed across isolated Pinecone namespaces.",
-        "codeReference": "scripts/ingest-data.ts"
+        "title": "Credit for the existing starter",
+        "mechanism": "Mayooear’s LangChain PDF chatbot starter supplied the base retrieval and chat flow.",
+        "impact": "The diploma work adapted and integrated it into the college website.",
+        "codeReference": "https://github.com/mayooear/ai-pdf-chatbot-langchain/tree/138bba4f0782e5667f75df104743b11fc1308541"
       },
       {
-        "title": "Server-Sent Events (SSE) Token Streaming",
-        "mechanism": "Hooks @microsoft/fetch-event-source on the client to Next.js streaming API routes, updating markdown and typewriter state token-by-token.",
-        "impact": "Shows partial responses as they arrive, making the chat interaction feel responsive without waiting for a complete answer.",
-        "codeReference": "pages/api/chat.ts"
-      },
-      {
-        "title": "Conversational Anaphora Resolution Window",
-        "mechanism": "Conversation context is passed statelessly from client request payloads into LangChain's ChatPromptTemplate condense step before querying Pinecone, with zero database overhead.",
-        "impact": "Enables natural multi-turn inquiry (e.g. 'what are the prerequisites for that course?') without losing retrieval grounding.",
+        "title": "Academic document retrieval",
+        "mechanism": "The project used LangChain with Pinecone to retrieve document passages.",
+        "impact": "The answer can draw on retrieved academic material.",
         "codeReference": "utils/makechain.ts"
       }
     ],
@@ -829,19 +803,19 @@
     "title": "WanGP Kaggle GPU Orchestrator",
     "slug": "wangp-kaggle-orchestrator",
     "category": "Data Science & ML Infrastructure",
-    "tagline": "GPU orchestration notebook virtualizing checkpoint storage to run Wan 2.1 video diffusion and multimodal models on free 16GB Kaggle T4 runtimes.",
-    "description": "An applied machine learning workflow notebook designed to run cutting-edge video, image, audio, and TTS models on resource-constrained Kaggle NVIDIA T4 GPUs. Overcomes ephemeral disk quotas by symlinking checkpoints to scratch space and configures low-bit quantization (FP8, GGUF) and SDPA/SageAttention for maximum VRAM efficiency.",
-    "problem": "I've always been interested in AI, and media generation was no exception. I started with Stable Diffusion using Fooocus, but my old laptop with a GeForce 930MX could take hours to generate a single image. I nearly gave up on it until I discovered cloud GPUs through Google Colab and Kaggle.",
-    "contribution": "I adapted the WanGP workflow to run in Kaggle notebooks, working around storage and GPU memory constraints by redirecting model checkpoints, configuring memory-saving options, and exposing the interface through a temporary Gradio link. This let me experiment with large generative-media models without relying on a powerful local GPU.",
+    "tagline": "Making room for checkpoints on a T4.",
+    "description": "An adaptation of upstream WanGP for Kaggle T4 sessions. The new notebook puts large checkpoints in temporary storage and opens a Gradio interface.",
+    "problem": "My old laptop took hours to generate an image. I wanted to try the same sort of workflows on a cloud GPU and make the setup easier to repeat.",
+    "contribution": "I adapted the original Kaggle notebook for my T4 experiments and later reduced setup to three cells. The interface, generation code and models come from their upstream projects.",
     "areas": [
       "ai",
       "infrastructure"
     ],
     "limitations": [
-      "The notebook relies on ephemeral Kaggle sessions and temporary public links.",
-      "Model compatibility and output quality vary by checkpoint and quantization choice; this portfolio does not claim parity with full-precision evaluation."
+      "Kaggle storage and the Gradio link are temporary.",
+      "Available checkpoints and model behavior depend on the session and configuration."
     ],
-    "evidenceNote": "Why I built this\n\nDiscovering cloud GPUs made AI experimentation possible for me when my own hardware couldn't keep up. I wanted to share that experience with other students and people who didn't have access to powerful GPUs of their own.\n\nKaggle's T4 GPU gave me a way to experiment with WanGP, but fitting a large generative-media workflow into a notebook environment came with its own challenges. I explored ways to manage checkpoint storage and memory so I could make better use of the available resources.\n\nThis project grew out of that experimentation. It wasn't about building new hardware; it was about seeing how far I could get with the hardware and resources already available.",
+    "evidenceNote": "Recorded session · model options shown. The original WanGP-Kaggle repository had 21 GitHub stars on 4 December 2026. The updated adaptation is a separate repository.",
     "featuredPriority": 7,
     "presentationMode": "SCREENSHOT_GALLERY",
     "liveUrl": null,
@@ -881,22 +855,22 @@
     },
     "architectureHighlights": [
       {
-        "title": "Filesystem Virtualization via Symlink Redirection",
-        "mechanism": "I redirected model checkpoint storage to Kaggle's available storage so large model files wouldn't fill up the notebook's working directory as quickly.",
-        "impact": "Moves large checkpoint storage away from the working directory so the notebook can use Kaggle scratch space.",
-        "codeReference": "wangp.ipynb"
+        "title": "Making room for checkpoints",
+        "mechanism": "The notebook redirects large checkpoint files into Kaggle temporary storage.",
+        "impact": "Storage lasts for the session.",
+        "codeReference": "https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb"
       },
       {
-        "title": "Hardware-Aware VRAM Budget Optimization",
-        "mechanism": "My laptop couldn't handle these models locally, so I experimented with memory-saving settings to make better use of the available T4 GPU memory.",
-        "impact": "Makes larger generative-media workflows more practical within the memory limits of a Kaggle T4 session.",
-        "codeReference": "wangp.ipynb"
+        "title": "Original Kaggle adaptation",
+        "mechanism": "The first version captures the T4 setup and troubleshooting I worked through.",
+        "impact": "The original repository had 21 GitHub stars as of 4 December 2026.",
+        "codeReference": "https://github.com/kayas881/WanGP-Kaggle"
       },
       {
-        "title": "Headless Self-Healing Public Tunnel Daemon",
-        "mechanism": "I wanted to access the generation interface through a browser without running the entire workflow on my own machine, so I worked on exposing the notebook's interface through a temporary Gradio link.",
-        "impact": "Provides immediate, secure browser access to the generation WebUI without local GPU hardware.",
-        "codeReference": "wangp.ipynb"
+        "title": "Three-cell update",
+        "mechanism": "The updated notebook installs and launches upstream WanGP with a Gradio interface.",
+        "impact": "The link is temporary and depends on the notebook session.",
+        "codeReference": "https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb"
       }
     ],
     "media": {
@@ -919,7 +893,7 @@
         {
           "path": "Wangp-new-kaggle/screenshots/model-selection.png",
           "filename": "model-selection.png",
-          "caption": "Model Family Selector showing Wan 2.1, LTX-2, Flux, Hunyuan Video, and Qwen Image choices.",
+          "caption": "Recorded session · model options shown.",
           "width": 1920,
           "height": 1026,
           "aspectRatio": "16:9",

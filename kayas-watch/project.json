@@ -4,13 +4,19 @@
   "title": "Saral Watch (Kayas-Watch)",
   "slug": "saral-watch",
   "category": "OS & Monitoring Interfaces",
-  "tagline": "Self-hosted website telemetry and uptime monitoring platform diagnosing SNI TLS certificate failures, latency degradation, and HTTP incidents.",
-  "description": "An on-premise monitoring platform built for development agencies and infrastructure teams to oversee multi-client website fleets. Runs non-blocking asynchronous socket sweeps, detects TLS handshake failures and certificate mismatches, maintains automated 7-day rolling telemetry, and serves a unified React 19 / Express 5 monorepo.",
-  "problem": "where i am currently doing internship as a web developer, after realising that i can do full stack work my senior had let me know that he had a problem with managing his websites for his clients, his client used to call him and say that \"Sir, the website is down\" so he wanted a system where he would know beforehand which website is down and why, to be more professional about his many websites that are running for his clients",
-  "contribution": "Implemented the monitoring scheduler, HTTP and TLS diagnostics, rolling check history, website inventory workflows, and the React/Express deployment shape.",
-  "areas": ["infrastructure", "full-stack"],
-  "limitations": ["The showcased monitor counts and status values are snapshots from the application UI, not live portfolio telemetry.", "Observed availability depends on where the self-hosted monitor is deployed and what it can reach."],
-  "evidenceNote": "Repository code, screenshots, and configured probe behavior support the implementation description. No independently measured availability or memory benchmark is claimed.",
+  "tagline": "Why did this website check fail?",
+  "description": "Saral Watch is a self-hosted website monitor with a React dashboard, a Node.js and Express API, and a Prisma/MySQL data store.",
+  "problem": "A customer used to be the first person to tell the team that a site was down. I worked on Saral Watch at Saral Infosoft so the team could see the failed check and where to investigate.",
+  "contribution": "I worked on scheduled HTTP checks, response-time tracking, DNS and TLS diagnostics, and seven-day history retention. Manual refreshes and scheduled checks use the same background job.",
+  "areas": [
+    "infrastructure",
+    "full-stack"
+  ],
+  "limitations": [
+    "The dashboard counts are snapshots.",
+    "What the monitor can reach depends on where it runs."
+  ],
+  "evidenceNote": "The dashboard and monitor screenshots show recorded states. The failed-refresh test covers release of the shared job after an error.",
   "featuredPriority": 4,
   "presentationMode": "SCREENSHOT_GALLERY",
   "liveUrl": null,
@@ -51,22 +57,22 @@
   },
   "architectureHighlights": [
     {
-      "title": "Non-Blocking Asynchronous Socket & SNI TLS Probes",
-      "mechanism": "Dispatches concurrent HTTP/HTTPS checks with hard 8-second socket timeouts, inspecting TLS handshakes, certificate hostnames, and redirect chains.",
-      "impact": "Allows multiple domain checks to run concurrently without serially blocking the Express event loop.",
-      "codeReference": "server/src/scheduler/monitorRunner.ts"
+      "title": "Read the checker",
+      "mechanism": "The checker times HTTP requests and separates DNS lookup errors, TLS failures and timeouts.",
+      "impact": "An operator can start investigating the failed part of the check.",
+      "codeReference": "server/src/services/healthChecker.ts"
     },
     {
-      "title": "Automated Rolling 7-Day Metric Pruning",
-      "mechanism": "Executes automated cron-driven SQL batch cleanup queries via Prisma to prune raw latency check data older than seven days.",
-      "impact": "Prevents unbounded database growth while preserving 50-point diagnostic sparklines for active dashboards.",
-      "codeReference": "server/src/services/monitorService.ts"
+      "title": "One scheduled and manual refresh job",
+      "mechanism": "Scheduled checks and manual refreshes use the same job. It prunes history older than seven days.",
+      "impact": "The dashboard can show refresh status while the job runs.",
+      "codeReference": "server/src/services/monitorRefreshJob.ts"
     },
     {
-      "title": "Unified Dual-Target Monorepo Compilation",
-      "mechanism": "Vite compiles the React 19 client into server/public, allowing Express to host both REST API endpoints and dashboard UI from a single PM2 worker.",
-      "impact": "Keeps the client and API in one deployable service and simplifies on-premise operation.",
-      "codeReference": "server/src/index.ts"
+      "title": "See the failed-refresh test",
+      "mechanism": "The test exercises a refresh that fails while updating a monitor.",
+      "impact": "The shared job can release its running state after an error.",
+      "codeReference": "server/src/services/monitorRefreshJob.test.ts"
     }
   ],
   "media": {
@@ -87,7 +93,7 @@
       {
         "path": "kayas-watch/Monitors.png",
         "filename": "Monitors.png",
-        "caption": "Detailed Monitor Diagnostic View: TLS certificate hostname mismatch findings and 50-check audit log.",
+        "caption": "Recorded example · TLS hostname mismatch.",
         "width": 1920,
         "height": 1080,
         "aspectRatio": "16:9",
