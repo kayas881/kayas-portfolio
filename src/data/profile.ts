@@ -8,6 +8,7 @@ export const profile = {
   name: 'Ayan Salmani',
   alias: 'Kayas',
   contactHref: 'mailto:kayas881@gmail.com',
+  huggingFace: 'https://huggingface.co/kayas',
   experience: [
     { organization: 'Saral Infosoft', role: 'Web development internship', dates: 'June 2026–present' },
     { organization: 'Soryouth Renewable Energy', role: 'CRM internship', dates: 'June 2026–present' },

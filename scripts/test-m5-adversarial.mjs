@@ -81,8 +81,8 @@ runTest('WanGP direct file references point to the published notebook', () => {
   }
 });
 
-runTest('Generated project database contains exactly 7 valid projects', () => {
-  assert.strictEqual(projects.length, 7, `Expected 7 projects, got ${projects.length}`);
+runTest('Generated project database contains exactly 8 valid projects', () => {
+  assert.strictEqual(projects.length, 8, `Expected 8 projects, got ${projects.length}`);
 });
 
 // -------------------------------------------------------------
@@ -175,7 +175,7 @@ runTest('SVG cubic Bézier C routing is used exclusively (0 <line elements)', ()
   assert.ok(topologyTsx.includes('data-flow-active'), 'Missing data-flow-active class');
 });
 
-runTest('Pairwise bounding box overlap across all 18 nodes is strictly 0', () => {
+runTest('Pairwise bounding box overlap across all 19 nodes is strictly 0', () => {
   // Reconstruct nodes coordinates
   const domainNodes = [
     { id: 'Full-Stack Platforms', x: 150, y: 80, width: 240, height: 36 },
@@ -185,15 +185,9 @@ runTest('Pairwise bounding box overlap across all 18 nodes is strictly 0', () =>
     { id: 'Data Science & ML Infrastructure', x: 150, y: 680, width: 250, height: 36 },
   ];
 
-  const projectNodes = [
-    { id: 'college-chatbot', x: 600, y: 65, width: 260, height: 56 },
-    { id: 'dental-system-management', x: 600, y: 170, width: 260, height: 56 },
-    { id: 'gymnos', x: 600, y: 275, width: 260, height: 56 },
-    { id: 'kayas-assistant', x: 600, y: 380, width: 260, height: 56 },
-    { id: 'kayas-watch', x: 600, y: 485, width: 260, height: 56 },
-    { id: 'raceos', x: 600, y: 590, width: 260, height: 56 },
-    { id: 'wangp-kaggle', x: 600, y: 695, width: 260, height: 56 },
-  ];
+  const projectNodes = projects.map(({ id }, index) => ({
+    id, x: 600, y: 65 + 90 * index, width: 260, height: 56,
+  }));
 
   const techNodes = [
     { id: 'tech-react', x: 1050, y: 75, width: 200, height: 32 },
@@ -205,7 +199,7 @@ runTest('Pairwise bounding box overlap across all 18 nodes is strictly 0', () =>
   ];
 
   const allNodes = [...domainNodes, ...projectNodes, ...techNodes];
-  assert.strictEqual(allNodes.length, 18);
+  assert.strictEqual(allNodes.length, 19);
 
   for (let i = 0; i < allNodes.length; i++) {
     for (let j = i + 1; j < allNodes.length; j++) {
@@ -291,7 +285,7 @@ runTest('URL Deep-Link: Case-insensitivity support (?view=TOPOLOGY, ?project=RAC
   assert.strictEqual(parsed2.project.id, 'raceos');
 });
 
-runTest('URL Deep-Link: All 7 projects resolve via both id and slug', () => {
+runTest('URL Deep-Link: All 8 projects resolve via both id and slug', () => {
   for (const p of projects) {
     const byId = parseUrlStateSim(`?project=${p.id}`, projects);
     assert.strictEqual(byId.project.id, p.id, `Failed resolving by id: ${p.id}`);

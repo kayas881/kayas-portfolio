@@ -35,11 +35,12 @@ npm run preview   # serve dist/
 src/                 App, views, and UI
 public/              Favicon, résumé PDF, compiled project media
 scripts/             Project compiler and regression tests
-resume/              Source résumé PDF
+resume/              Editable Markdown, PDF renderer and reviewed PDF
 assets/              Portrait source files
 project-schema.json  Shared project metadata schema
 
 college chatbot/
+cpi-research/
 dental system management/
 gymnos/
 Kayas-assistant/
@@ -49,6 +50,12 @@ Wangp-new-kaggle/
 ```
 
 Each project folder holds `project.json` plus that project’s screenshots or walkthrough media. Edit those inputs and use [the schema](project-schema.json) when adding fields. [The compiler](scripts/compile-projects.mjs) checks the records, copies referenced media into `public/projects/` and writes [the generated catalog](src/data/projects.generated.json). Regenerate the catalog after editing the inputs, then open the case’s direct link and check its media in the landing page and workbench.
+
+## Résumé and research materials
+
+Edit [the résumé source](resume/Ayan-Salmani-Resume.md) and run `python resume/render.py` with Python 3.11 and PyMuPDF installed. Review the one-page PDF in `resume/` before copying it to `public/Ayan-Salmani-Resume.pdf`. The build serves the public copy directly.
+
+The [CPI project](cpi-research/project.json) uses the optional `artifacts` array for HTTPS links to the technical report and datasets. Its gallery contains the published figures, first report page and collection preview. The human speech dataset contains 48 primary recordings from one speaker across 12 problem groups and four reserved retakes. Only the 48 primary recordings entered the evaluation. The retakes have no independent listening judgments. Keep audio, annotations and experiment files outside the portfolio.
 
 ## Deploy
 

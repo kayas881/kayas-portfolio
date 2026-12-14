@@ -107,34 +107,28 @@ runTest('1.5 Tech node naming and Supabase membership alignment', () => {
 console.log('\n--- Test Suite 2: Deterministic 3-Tier Collision Oracle ---');
 
 const domainNodes = {
-  'Full-Stack Platforms': { x: 150, y: 80, width: 220, height: 36, tier: 1 },
-  'Mobile Systems & Tools': { x: 150, y: 230, width: 220, height: 36, tier: 1 },
-  'OS & Monitoring Interfaces': { x: 150, y: 380, width: 230, height: 36, tier: 1 },
-  'Autonomous & AI Systems': { x: 150, y: 530, width: 220, height: 36, tier: 1 },
-  'Data Science & ML Infrastructure': { x: 150, y: 680, width: 250, height: 36, tier: 1 },
+  'Full-Stack Platforms': { x: 150, y: 80, width: 250, height: 36, tier: 1 },
+  'Mobile Systems & Tools': { x: 150, y: 235, width: 250, height: 36, tier: 1 },
+  'Autonomous & AI Systems': { x: 150, y: 390, width: 250, height: 36, tier: 1 },
+  'OS & Monitoring Interfaces': { x: 150, y: 545, width: 250, height: 36, tier: 1 },
+  'Data Science & ML Infrastructure': { x: 150, y: 700, width: 250, height: 36, tier: 1 },
 };
 
 const cardWidth = 260;
 const cardHeight = 56;
-const projectCoordinates = {
-  'raceos': { x: 600, y: 65, width: cardWidth, height: cardHeight, tier: 2 },
-  'dental-system-management': { x: 600, y: 170, width: cardWidth, height: cardHeight, tier: 2 },
-  'gymnos': { x: 600, y: 275, width: cardWidth, height: cardHeight, tier: 2 },
-  'kayas-watch': { x: 600, y: 380, width: cardWidth, height: cardHeight, tier: 2 },
-  'kayas-assistant': { x: 600, y: 485, width: cardWidth, height: cardHeight, tier: 2 },
-  'college-chatbot': { x: 600, y: 590, width: cardWidth, height: cardHeight, tier: 2 },
-  'wangp-kaggle': { x: 600, y: 695, width: cardWidth, height: cardHeight, tier: 2 },
-};
+const projectCoordinates = Object.fromEntries(projectsData.map(({ id }, index) => [
+  id, { x: 600, y: 65 + 90 * index, width: cardWidth, height: cardHeight, tier: 2 },
+]));
 
 const techWidth = 200;
 const techHeight = 32;
 const sharedTechNodes = [
-  { id: 'tech-docker', name: 'Telemetry & Infra', x: 1050, y: 75, width: techWidth, height: techHeight, tier: 3 },
-  { id: 'tech-react', name: 'React / Next.js Ecosystem', x: 1050, y: 197, width: techWidth, height: techHeight, tier: 3 },
-  { id: 'tech-supabase', name: 'Supabase (PostgreSQL)', x: 1050, y: 319, width: techWidth, height: techHeight, tier: 3 },
-  { id: 'tech-ts', name: 'TypeScript', x: 1050, y: 441, width: techWidth, height: techHeight, tier: 3 },
-  { id: 'tech-python', name: 'Python AI Runtime', x: 1050, y: 563, width: techWidth, height: techHeight, tier: 3 },
-  { id: 'tech-llm', name: 'Qwen / Diffusion Models', x: 1050, y: 685, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-react', name: 'React ecosystem', x: 1050, y: 75, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-postgres', name: 'PostgreSQL / Supabase', x: 1050, y: 197, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-typescript', name: 'TypeScript', x: 1050, y: 319, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-python', name: 'Python runtime', x: 1050, y: 441, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-ai', name: 'Models & vector workflows', x: 1050, y: 563, width: techWidth, height: techHeight, tier: 3 },
+  { id: 'tech-infra', name: 'Deployment & infrastructure', x: 1050, y: 685, width: techWidth, height: techHeight, tier: 3 },
 ];
 
 // Helper to get Axis-Aligned Bounding Box (AABB)
@@ -155,11 +149,11 @@ const allNodes = [
   ...sharedTechNodes.map((n) => ({ id: n.id, ...n, label: n.name })),
 ];
 
-runTest('2.1 Total node count is exactly 18 (5 Domains + 7 Projects + 6 Shared Tech)', () => {
-  assert.strictEqual(allNodes.length, 18, `Expected 18 nodes, found ${allNodes.length}`);
+runTest('2.1 Total node count is exactly 18 (5 Domains + 8 Projects + 6 Shared Tech)', () => {
+  assert.strictEqual(allNodes.length, 19, `Expected 19 nodes, found ${allNodes.length}`);
 });
 
-runTest('2.2 Zero bounding box collisions between all 18 nodes (153 unique pairwise tests)', () => {
+runTest('2.2 Zero bounding box collisions between all 19 nodes (171 unique pairwise tests)', () => {
   let collisions = 0;
   for (let i = 0; i < allNodes.length; i++) {
     for (let j = i + 1; j < allNodes.length; j++) {
@@ -189,7 +183,7 @@ runTest('2.3 Center tier project cards vertical clearance >= 20px (min-gap requi
       verticalGap >= 20,
       `Project card gap between index ${i} and ${i+1} is ${verticalGap}px (below 20px min threshold)`
     );
-    assert.strictEqual(verticalGap, 49, `Expected deterministic 49px gap, got ${verticalGap}px`);
+    assert.strictEqual(verticalGap, 34, `Expected deterministic 34px gap, got ${verticalGap}px`);
   }
 });
 
@@ -200,7 +194,7 @@ runTest('2.4 Left tier domain nodes vertical clearance >= 50px', () => {
     const b2 = getAABB(domainList[i + 1]);
     const verticalGap = b2.top - b1.bottom;
     assert(verticalGap >= 50, `Domain gap between ${i} and ${i+1} is ${verticalGap}px`);
-    assert.strictEqual(verticalGap, 114, `Expected 114px clearance, got ${verticalGap}px`);
+    assert.strictEqual(verticalGap, 119, `Expected 119px clearance, got ${verticalGap}px`);
   }
 });
 
@@ -230,7 +224,7 @@ runTest('2.6 Inter-tier horizontal separation >= 150px clearance', () => {
   assert.strictEqual(gap23, 220, `Expected 220px, got ${gap23}px`);
 });
 
-runTest('2.7 All 18 nodes are safely within viewBox="0 0 1200 800" bounds with padding', () => {
+runTest('2.7 All 19 nodes are safely within viewBox="0 0 1200 800" bounds with padding', () => {
   for (const node of allNodes) {
     const box = getAABB(node);
     assert(box.left >= 10, `Node ${node.label} left edge ${box.left} < 10px margin`);
@@ -294,12 +288,12 @@ for (const proj of projectsData) {
 
 // 2. Project to shared tech edges
 const sharedTechMapping = [
-  { id: 'tech-docker', projectIds: ['raceos', 'kayas-watch'] },
-  { id: 'tech-react', projectIds: ['raceos', 'dental-system-management', 'kayas-watch', 'college-chatbot'] },
-  { id: 'tech-supabase', projectIds: ['gymnos', 'dental-system-management'] },
-  { id: 'tech-ts', projectIds: ['gymnos', 'kayas-watch', 'college-chatbot'] },
-  { id: 'tech-python', projectIds: ['kayas-assistant', 'wangp-kaggle'] },
-  { id: 'tech-llm', projectIds: ['kayas-assistant', 'wangp-kaggle'] },
+  { id: 'tech-react', projectIds: ['raceos', 'gymnos', 'kayas-watch', 'dental-system-management', 'college-chatbot'] },
+  { id: 'tech-postgres', projectIds: ['gymnos', 'kayas-watch', 'dental-system-management'] },
+  { id: 'tech-typescript', projectIds: ['gymnos', 'kayas-watch', 'college-chatbot'] },
+  { id: 'tech-python', projectIds: ['kayas-assistant', 'wangp-kaggle', 'cpi-research'] },
+  { id: 'tech-ai', projectIds: ['raceos', 'gymnos', 'kayas-assistant', 'kayas-watch', 'dental-system-management', 'college-chatbot', 'wangp-kaggle', 'cpi-research'] },
+  { id: 'tech-infra', projectIds: ['raceos', 'gymnos', 'kayas-assistant', 'kayas-watch', 'dental-system-management', 'college-chatbot', 'wangp-kaggle', 'cpi-research'] },
 ];
 
 for (const tech of sharedTechMapping) {
@@ -327,11 +321,11 @@ for (const tech of sharedTechMapping) {
   }
 }
 
-runTest('3.1 Total edge count is exactly 22 (7 Domain->Project + 15 Project->Tech)', () => {
-  assert.strictEqual(edges.length, 22, `Expected 22 edges, got ${edges.length}`);
+runTest('3.1 Total edge count is exactly 38 (8 Domain->Project + 30 Project->Tech)', () => {
+  assert.strictEqual(edges.length, 38, `Expected 38 edges, got ${edges.length}`);
 });
 
-runTest('3.2 All 22 edges strictly follow SVG cubic Bézier command syntax "M x1 y1 C cx1 cy1, cx2 cy2, x2 y2"', () => {
+runTest('3.2 All 38 edges strictly follow SVG cubic Bézier command syntax "M x1 y1 C cx1 cy1, cx2 cy2, x2 y2"', () => {
   const cubicBezierRegex = /^M\s+([0-9.]+)\s+([0-9.]+)\s+C\s+([0-9.]+)\s+([0-9.]+),\s+([0-9.]+)\s+([0-9.]+),\s+([0-9.]+)\s+([0-9.]+)$/;
   for (const edge of edges) {
     const match = edge.pathD.match(cubicBezierRegex);

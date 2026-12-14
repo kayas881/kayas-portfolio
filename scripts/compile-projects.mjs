@@ -53,7 +53,7 @@ const entries = fs.readdirSync(rootDir, { withFileTypes: true });
 const validProjects = [];
 const seenIds = new Set();
 const seenSlugs = new Set();
-const validRecruiterAreas = new Set(['full-stack', 'ai', 'infrastructure']);
+const validRecruiterAreas = new Set(['full-stack', 'ai', 'research', 'infrastructure']);
 
 for (const entry of entries) {
   if (!entry.isDirectory() || IGNORED_DIRS.has(entry.name)) {
@@ -102,6 +102,14 @@ for (const entry of entries) {
 
     if (project.areas && (!Array.isArray(project.areas) || project.areas.some((area) => !validRecruiterAreas.has(area)))) {
       console.error(`[compile-projects] Invalid recruiter area in "${entry.name}"`);
+      continue;
+    }
+
+    if (project.artifacts !== undefined && (!Array.isArray(project.artifacts) || project.artifacts.some((item) =>
+      typeof item?.label !== 'string' || !item.label.trim() ||
+      typeof item.url !== 'string' || !item.url.startsWith('https://') || !URL.canParse(item.url)
+    ))) {
+      console.error('[compile-projects] Expected a descriptive label and HTTPS URL for each artifact in ' + entry.name);
       continue;
     }
 

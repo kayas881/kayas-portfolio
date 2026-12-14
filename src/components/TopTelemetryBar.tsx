@@ -39,14 +39,14 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
   }, []);
 
   return (
-    <header className="min-h-14 bg-workbench-panel/90 glass-panel border-hairline-b sticky top-0 z-50 px-3 sm:px-4 flex items-center justify-between gap-3 select-none">
+    <header className="min-h-14 bg-workbench-panel/90 glass-panel border-hairline-b sticky top-0 z-50 px-2 sm:px-4 flex flex-wrap items-center justify-between gap-1 py-1 sm:gap-3 select-none">
       {/* Left: Identity & Status Telemetry */}
       <div className="flex items-center space-x-4">
-        <button onClick={() => onViewChange('home')} className="flex items-center space-x-2.5 text-left" title="Return to portfolio overview">
+        <button onClick={() => onViewChange('home')} aria-label="Return to portfolio overview" className="flex items-center space-x-2.5 text-left" title="Return to portfolio overview">
           <div className="w-8 h-8 rounded bg-gradient-to-br from-slate-800 to-obsidian border border-white/10 flex items-center justify-center font-mono font-bold text-accent-emerald text-sm shadow-inner">
             K
           </div>
-          <div className="hidden sm:block">
+          <div className="hidden md:block">
             <div className="flex items-center space-x-2">
               <span className="font-semibold text-sm text-white tracking-tight">Ayan Salmani</span>
               <span className="text-xs text-slate-500 font-mono">/</span>
@@ -58,7 +58,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
           </div>
         </button>
 
-        <div className="hidden lg:flex items-center space-x-2 pl-4 border-l border-white/10 text-xs font-mono text-slate-400">
+        <div className="hidden min-[1450px]:flex items-center space-x-2 pl-4 border-l border-white/10 text-xs font-mono text-slate-400">
           <span className="flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 text-accent-cyan" />
             <strong className="text-slate-200">{projectCount}</strong> Documented Projects
@@ -113,27 +113,27 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
       </div>
 
       {/* Right: Quick Search, Dossier & Social Links */}
-      <div className="flex items-center space-x-1.5 sm:space-x-2.5">
+      <div className="flex items-center space-x-1 sm:space-x-2">
         {/* Mobile Drawer Trigger Buttons (< 1024px) */}
         {currentView === 'workbench' && (
-          <div className="flex lg:hidden items-center space-x-1.5 mr-1">
+          <div className="flex lg:hidden items-center space-x-1">
             {onOpenMobileSidebar && (
               <button
                 onClick={onOpenMobileSidebar}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-xs font-mono text-slate-300 hover:text-white hover:border-accent-cyan/40 transition-all"
+                className="flex items-center gap-1 px-1.5 min-[420px]:px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-xs font-mono text-slate-300 hover:text-white hover:border-accent-cyan/40 transition-all"
                 title="Open Projects Sidebar"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-accent-cyan" />
+                <SlidersHorizontal className="hidden min-[420px]:block w-3.5 h-3.5 text-accent-cyan" />
                 <span className="text-[11px] font-medium">Projects</span>
               </button>
             )}
             {onOpenMobileInspector && (
               <button
                 onClick={onOpenMobileInspector}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-xs font-mono text-slate-300 hover:text-white hover:border-accent-indigo/40 transition-all"
+                className="flex items-center gap-1 px-1.5 min-[420px]:px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-xs font-mono text-slate-300 hover:text-white hover:border-accent-indigo/40 transition-all"
                 title="Open Under-The-Hood Specs"
               >
-                <Code2 className="w-3.5 h-3.5 text-accent-indigo" />
+                <Code2 className="hidden min-[420px]:block w-3.5 h-3.5 text-accent-indigo" />
                 <span className="text-[11px] font-medium">Specs</span>
               </button>
             )}
@@ -146,11 +146,11 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
               href={profile.resume.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 text-emerald-300 hover:bg-accent-emerald/20 transition-all text-xs font-mono font-medium"
+              className="flex items-center gap-2 px-2 sm:px-3 py-1.5 text-emerald-300 hover:bg-accent-emerald/20 transition-all text-xs font-mono font-medium"
               title="Open résumé PDF in a new tab"
             >
               <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden xl:inline">Engineer Dossier</span>
+              <span className="hidden xl:inline">Résumé PDF</span>
             </a>
             <a
               href={profile.resume.href}
@@ -174,12 +174,13 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         )}
 
         <button
+          aria-label="Open command palette"
           onClick={onOpenCommandPalette}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-obsidian border border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20 transition-all text-xs font-mono"
+          className="flex items-center gap-2.5 px-2 sm:px-3 py-1.5 rounded-md bg-obsidian border border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20 transition-all text-xs font-mono"
         >
           <Search className="w-3.5 h-3.5 text-slate-400" />
-          <span className="hidden md:inline">Command Palette</span>
-          <kbd className="hidden lg:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-400 font-semibold">
+          <span className="hidden xl:inline">Command Palette</span>
+          <kbd className="hidden min-[1450px]:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-400 font-semibold">
             {shortcutKey}
           </kbd>
         </button>

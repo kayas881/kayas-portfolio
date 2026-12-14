@@ -15,6 +15,7 @@ import {
   Sparkles,
   Briefcase
 } from 'lucide-react';
+import { profile } from '../data/profile';
 import { Project, ProjectCategory } from '../types/project';
 
 interface EngineerDossierModalProps {
@@ -60,23 +61,23 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
 
   const pillars = [
     {
-      title: 'Constrained Hardware & Local AI Inference',
+      title: 'Applied AI & Speech Evaluation',
       icon: Cpu,
       color: 'text-accent-amber',
       borderColor: 'border-amber-500/20',
       bgColor: 'bg-amber-500/10',
       description:
-        'Engineering multi-tier agents with local tools, remote model runtimes, speech processing, and explicit resource constraints.',
-      projects: ['Kayas AI Assistant', 'WanGP Kaggle GPU Orchestrator'],
+        'I build voice tools and test what they can infer from partial speech. For CPI, I compared streaming transcripts with human judgments of when an interruption would help.',
+      projects: ['CPI Research', 'Kayas AI Assistant', 'WanGP Kaggle GPU Orchestrator'],
     },
     {
-      title: 'Database-Enforced Financial & Security Compliance',
+      title: 'Database Constraints & Access Control',
       icon: ShieldCheck,
       color: 'text-accent-emerald',
       borderColor: 'border-emerald-500/20',
       bgColor: 'bg-emerald-500/10',
       description:
-        'Keeping security and business rules close to the data with PostgreSQL Row-Level Security policies, RPC transactions, and database constraints.',
+        'I use database constraints to enforce business rules and PostgreSQL row-level security to control which records users can access.',
       projects: ['Race-OS', 'Dental Lab Management System', 'Gymnos'],
     },
     {
@@ -120,7 +121,7 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
               K
             </div>
             <div className="space-y-1">
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h2 id="dossier-title" className="text-xl font-bold text-white tracking-tight">Ayan Salmani</h2>
                 <span className="text-xs font-mono text-slate-400">/</span>
                 <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-medium">
@@ -133,7 +134,7 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
               </div>
 
               <div className="text-sm text-slate-200 font-medium">
-                Full-stack developer building practical applications and AI-powered systems
+                Software engineer · Full-stack development, backend services and applied AI
               </div>
             </div>
           </div>
@@ -164,6 +165,9 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
               <ExternalLink className="w-3 h-3 text-slate-500 group-hover:text-white" />
             </a>
 
+            <a href={profile.huggingFace} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg border border-white/10 bg-obsidian px-3.5 py-2 font-mono text-xs text-white hover:border-white/30">
+              huggingface.co/kayas <ExternalLink aria-hidden="true" className="h-3 w-3" />
+            </a>
             <button
               onClick={handleCopyEmail}
               className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-slate-200 hover:text-white font-mono text-xs transition-all"
@@ -211,7 +215,7 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
                     className="p-4 rounded-xl bg-obsidian border border-white/10 space-y-2 hover:border-white/20 transition-all"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <div className={`p-1.5 rounded-md ${pillar.bgColor} ${pillar.borderColor} border`}>
                           <Icon className={`w-4 h-4 ${pillar.color}`} />
                         </div>

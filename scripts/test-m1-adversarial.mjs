@@ -120,17 +120,17 @@ runTest('Generated WanGP architecture links match the source record', () => {
 });
 
 // ----------------------------------------------------------------------
-// Test Suite 3: Global Code Reference GitHub Linking Across All 7 Projects
+// Test Suite 3: Global Code Reference GitHub Linking Across All 8 Projects
 // ----------------------------------------------------------------------
-console.log('\n--- Test Suite 3: Global Code Reference GitHub Linking across All 7 Projects ---');
+console.log('\n--- Test Suite 3: Global Code Reference GitHub Linking across All 8 Projects ---');
 
-runTest('Generated project database contains exactly 7 projects', () => {
-  assert.strictEqual(generatedProjects.length, 7, `Expected 7 projects, found ${generatedProjects.length}`);
+runTest('Generated project database contains exactly 8 projects', () => {
+  assert.strictEqual(generatedProjects.length, 8, `Expected 8 projects, found ${generatedProjects.length}`);
 });
 
 let totalBadgesTested = 0;
 
-runTest('Every codeReference badge across all 7 projects resolves to a valid GitHub URL', () => {
+runTest('Every codeReference badge across all 8 projects resolves to a valid GitHub URL', () => {
   for (const proj of generatedProjects) {
     assert(proj.repoUrl, `Project ${proj.id} missing repoUrl`);
     assert(proj.repoUrl.startsWith('https://github.com/'), `Project ${proj.id} repoUrl must be GitHub URL: ${proj.repoUrl}`);
@@ -172,7 +172,7 @@ runTest('Every codeReference badge across all 7 projects resolves to a valid Git
       }
     }
   }
-  console.log(`    (Verified ${totalBadgesTested} architecture highlight code reference badges across 7 projects)`);
+  console.log(`    (Verified ${totalBadgesTested} architecture highlight code reference badges across 8 projects)`);
 });
 
 runTest('Gymnos code references link to mobile repo (gym-app) and not landing page', () => {

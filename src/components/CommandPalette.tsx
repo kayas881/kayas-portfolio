@@ -123,7 +123,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
   });
 
-  // 2. PROJECT ITEMS (All 7 projects)
+  // 2. PROJECT ITEMS
   projects.forEach((p) => {
     allItems.push({
       id: `proj-${p.id}`,

@@ -73,7 +73,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "enum": ["full-stack", "ai", "infrastructure"]
+        "enum": ["full-stack", "ai", "research", "infrastructure"]
       }
     },
     "limitations": {
@@ -321,6 +321,19 @@
         }
       },
       "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Public supporting material such as reports and datasets.",
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        },
+        "additionalProperties": false
+      }
     },
     "results": {
       "type": "array",

@@ -103,7 +103,7 @@ runTest('parseUrlState resolves combined ?project=raceos&view=topology correctly
   assert.strictEqual(res.project.id, 'raceos');
 });
 
-runTest('parseUrlState supports case-insensitive project ID matching across all 7 projects', () => {
+runTest('parseUrlState supports case-insensitive project ID matching across all 8 projects', () => {
   for (const proj of projects) {
     const uppercaseId = proj.id.toUpperCase();
     const mockWindow = { location: { search: `?project=${uppercaseId}` } };
@@ -116,7 +116,7 @@ runTest('parseUrlState supports case-insensitive project ID matching across all 
   }
 });
 
-runTest('parseUrlState supports case-insensitive slug matching across all 7 projects', () => {
+runTest('parseUrlState supports case-insensitive slug matching across all 8 projects', () => {
   for (const proj of projects) {
     const mixedCaseSlug = proj.slug
       .split('')
@@ -519,7 +519,7 @@ runTest('Stage container expands to full width on mobile/tablet without a nested
     'Missing stage full width expansion classes in App.tsx'
   );
   assert(
-    stageCode.includes('w-full min-w-0 max-w-full overflow-x-hidden bg-obsidian'),
+    stageCode.includes('w-full min-w-0 max-w-full overflow-x-clip bg-obsidian'),
     'Missing horizontally constrained full-width stage in ProjectStage.tsx'
   );
 });

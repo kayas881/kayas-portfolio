@@ -7,7 +7,7 @@ export type ProjectCategory =
   | 'Data Science & ML Infrastructure'
   | 'Mobile Systems & Tools';
 
-export type RecruiterArea = 'full-stack' | 'ai' | 'infrastructure';
+export type RecruiterArea = 'full-stack' | 'ai' | 'research' | 'infrastructure';
 
 export interface TechStack {
   primaryLanguage: string;
@@ -87,5 +87,6 @@ export interface Project {
   techStack: TechStack;
   architectureHighlights: ArchitectureHighlight[];
   media: ProjectMedia;
+  artifacts?: { label: string; url: string }[];
   results?: ProjectResult[];
 }

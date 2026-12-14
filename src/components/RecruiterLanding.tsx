@@ -23,10 +23,11 @@ interface RecruiterLandingProps {
 const AREA_LABELS: Record<RecruiterArea, string> = {
   'full-stack': 'Full-stack',
   ai: 'AI systems',
+  research: 'Research',
   infrastructure: 'Infrastructure & tools',
 };
 
-const areas = ['all', 'full-stack', 'ai', 'infrastructure'] as const;
+const areas = ['all', 'full-stack', 'ai', 'research', 'infrastructure'] as const;
 const quickLinks = [
   { label: 'Experience & résumé', href: '#experience', icon: Briefcase },
   { label: 'Read the code', href: '#engineering', icon: Code2 },
@@ -36,6 +37,14 @@ const quickLinks = [
 
 const selectedCards = [
   {
+    id: 'cpi-research',
+    title: 'CPI · When should a voice assistant interrupt?',
+    summary: 'I tested 48 recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3 to 4 of 11 opportunities. The assistant still couldn’t verify a mistake in time.',
+    action: 'Explore the timing experiment',
+    label: 'Independent research · Completed',
+    wide: true,
+  },
+  {
     id: 'kayas-assistant',
     title: 'Kayas Assistant',
     summary: 'What happens after I ask my computer to do something? Follow a spoken instruction through the model, the tools and the Windows controls the assistant tries to use.',
@@ -44,6 +53,7 @@ const selectedCards = [
   {
     id: 'dental-system-management',
     title: 'Dental Lab Management',
+    label: 'Completed freelance project',
     summary: 'A dental lab showed me how an order moves from clinic to technician and back. I built and deployed an app around that process.',
     action: 'Read the project summary',
   },
@@ -107,10 +117,10 @@ export function RecruiterLanding({
               Ayan Salmani · Kayas
             </div>
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4rem]">
-              I build software and experiment with what computers can do.
+              I build full-stack software and test voice AI.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
-              I work across interfaces, backend services and applied AI. Some of my work starts with a person who needs something built, like a dental lab managing its work orders. Some starts with a question I can’t leave alone, like whether I can give my Windows computer a spoken instruction and get it to find the right control.
+              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. My independent research started with a question about timing. Can a voice assistant catch a mistake before I correct myself?
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
               Pick a project below for the short version, or open the workbench to see how the pieces fit together.
@@ -124,6 +134,7 @@ export function RecruiterLanding({
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a href="#experience" className={pathLink}>Experience &amp; résumé</a>
               <a href="https://github.com/kayas881" target="_blank" rel="noreferrer" className={pathLink}>GitHub</a>
+              <a href={profile.huggingFace} target="_blank" rel="noreferrer" className={pathLink}>Hugging Face</a>
               <a href="#contact" className={pathLink}>Contact</a>
             </div>
           </div>
@@ -164,15 +175,15 @@ export function RecruiterLanding({
             const hero = card.id === 'dental-system-management' ? undefined
               : project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
             return (
-              <article key={card.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30">
-                <button onClick={() => onSelectProject(project)} className="flex h-full w-full flex-col text-left">
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-obsidian-subtle">
-                    {hero?.webPath ? <img src={hero.webPath} alt="" className="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100" loading="lazy" />
+              <article key={card.id} className={`group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30 ${card.wide ? 'lg:col-span-3' : ''}`}>
+                <button onClick={() => onSelectProject(project)} className={`flex h-full w-full flex-col text-left ${card.wide ? 'md:flex-row md:items-center' : ''}`}>
+                  <div className={card.wide ? 'w-full bg-obsidian md:w-[56%]' : 'aspect-[16/9] w-full overflow-hidden bg-obsidian-subtle'}>
+                    {hero?.webPath ? <img src={hero.webPath} alt="" className={card.wide ? 'h-auto w-full' : 'h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100'} loading="lazy" />
                       : <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-9 w-9 text-cyan-400/70" aria-hidden="true" /></div>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
-                      {card.id === 'dental-system-management' ? 'Completed freelance project' : project.category}
+                      {card.label ?? project.category}
                     </span>
                     <h3 className="mt-2 text-xl font-semibold text-white">{card.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-400">{card.summary}</p>
@@ -251,6 +262,7 @@ export function RecruiterLanding({
           <h2 id="experiments-heading" className={pathHeading}>Explore experiments</h2>
           <p className={pathCopy}>What did the model try, and what can I inspect when it gets things wrong?</p>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
+            <li>{projectLink('cpi-research', 'CPI Research')} · Compare when a number appears with when a listener would intervene.</li>
             <li>{projectLink('kayas-assistant', 'Kayas Assistant')} · Follow a spoken instruction through the tools.</li>
             <li><a className={pathLink} href="https://github.com/kayas881/RAG-Eval-Agent-Trace-Dashboard" target="_blank" rel="noreferrer">Trace dashboard</a> · Inspect passages, prompts and runtime metrics. Retrieval uses mock embeddings. The model gateway can return a mock response on error.</li>
             <li>{projectLink('wangp-kaggle', 'WanGP on Kaggle')} · See how a T4 notebook handles temporary checkpoints.</li>

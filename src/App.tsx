@@ -124,7 +124,7 @@ export function App() {
 
   useEffect(() => {
     if (currentView === 'home') {
-      document.title = 'Ayan Salmani (Kayas) · Full-stack Developer & AI Systems';
+      document.title = 'Ayan Salmani (Kayas) · Software Engineer · Full-stack & Applied AI';
     } else if (currentView === 'topology') {
       document.title = 'System Topology · Ayan Salmani';
     } else {

@@ -348,6 +348,11 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
             </div>
             <div className="flex flex-wrap gap-2 xl:max-w-sm xl:justify-end">
               <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 bg-obsidian px-3 text-xs font-medium text-slate-200 hover:border-indigo-400/40"><GitBranch className="h-3.5 w-3.5 text-indigo-300" />Source repository</a>
+              {project.artifacts?.map(({ label, url }) => (
+                <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 px-1 text-xs font-medium text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-100">
+                  {label} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              ))}
               {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 text-xs font-medium text-emerald-200 hover:border-emerald-400/50">Open live site <ExternalLink className="h-3.5 w-3.5" /></a>}
             </div>
           </div>
@@ -623,7 +628,8 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
                 </span>
                 <span className="text-slate-200 leading-snug break-words">{currentScreenshot?.caption}</span>
               </div>
-              <div className="text-[11px] text-slate-500 whitespace-nowrap hidden sm:block flex-shrink-0">
+              <a className="text-cyan-300 underline underline-offset-4" href={currentScreenshot?.webPath || currentScreenshot?.path} target="_blank" rel="noreferrer">Full size</a>
+              <div className="text-[11px] text-slate-500 whitespace-nowrap hidden lg:block flex-shrink-0">
                 Resolution: {currentScreenshot?.width}x{currentScreenshot?.height} ({currentScreenshot?.aspectRatio})
               </div>
             </div>
@@ -752,7 +758,7 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
           <div className="flex items-center gap-2">
             <Code2 className="w-4 h-4 text-accent-cyan" />
             <span className="text-xs font-mono font-semibold text-slate-200 tracking-wide uppercase">
-              Architectural Mechanisms & Implementation Depth
+              {project.artifacts?.length ? 'Methods and findings' : 'Architectural Mechanisms & Implementation Depth'}
             </span>
           </div>
           <span className="text-[11px] font-mono text-slate-400">
@@ -760,30 +766,38 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className={project.artifacts?.length ? 'mx-auto grid max-w-3xl gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-3'}>
           {project.architectureHighlights.map((hl, i) => (
             <div
               key={i}
               className="p-3 rounded-lg bg-obsidian border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all space-y-2.5"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono text-accent-cyan font-semibold flex-shrink-0">
-                    PHASE 0{i + 1}
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono text-right font-medium">
-                    {hl.impact}
-                  </span>
+              {project.artifacts?.length ? (
+                <div className="space-y-2 p-1 text-sm leading-6 text-slate-300">
+                  <h3 className="text-base font-semibold text-white">{hl.title}</h3>
+                  <p>{hl.mechanism}</p>
+                  <p className="border-l-2 border-cyan-400/40 pl-3 text-slate-200">{hl.impact}</p>
                 </div>
+              ) : (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono text-accent-cyan font-semibold flex-shrink-0">
+                      PHASE 0{i + 1}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono text-right font-medium">
+                      {hl.impact}
+                    </span>
+                  </div>
 
-                <h4 className="text-xs font-semibold text-white tracking-tight leading-snug">
-                  {hl.title}
-                </h4>
+                  <h4 className="text-xs font-semibold text-white tracking-tight leading-snug">
+                    {hl.title}
+                  </h4>
 
-                <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
-                  {hl.mechanism}
-                </p>
-              </div>
+                  <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
+                    {hl.mechanism}
+                  </p>
+                </div>
+              )}
 
               {hl.codeReference && (
                 <div className="pt-2 border-t border-white/5">

@@ -925,5 +925,171 @@
         }
       ]
     }
+  },
+  {
+    "id": "cpi-research",
+    "slug": "cpi-research",
+    "title": "CPI Research",
+    "category": "Autonomous & AI Systems",
+    "status": "completed",
+    "year": 2026,
+    "featuredPriority": 8,
+    "presentationMode": "SCREENSHOT_GALLERY",
+    "repoUrl": "https://github.com/kayas881/cpi-research",
+    "areas": [
+      "ai",
+      "research"
+    ],
+    "tagline": "Can a voice assistant catch a spoken arithmetic mistake before the moment to help has passed?",
+    "problem": "If I say the wrong number and start correcting myself, when should an assistant speak up? I started Causal Proactive Intervention (CPI) to test whether it could verify a mistake while there was still time to help.",
+    "contribution": "I built a replay harness and tested 48 primary recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3/11 to 4/11. I closed this design because it needed at least 7.",
+    "description": "Independent voice AI research. I compared the time a number first appeared in a streaming transcript with the time a listener judged it appropriate to intervene.",
+    "evidenceNote": "Human listeners identified 26 errors in 48 primary scripted recordings. They found no suitable interruption moment for 14, left one timing unknown and marked 11 bounded windows across 10 groups. Two windows lacked a supported numerical reference and stayed in the denominator. I reserved 200 ms to start speaking.",
+    "limitations": [
+      "All 52 recordings came from one speaker. Only the 48 primary recordings entered the evaluation. The four reserved retakes had no independent review.",
+      "The replay held recognition outputs fixed. It cannot predict how another recognizer would behave. No live deployment or false-interruption guarantee followed.",
+      "I used AI tools for planning, implementation, literature review, checks and drafting. Human listeners supplied the judgments. I made the research decisions."
+    ],
+    "artifacts": [
+      {
+        "label": "Technical report (PDF)",
+        "url": "https://github.com/kayas881/cpi-research/blob/v0.1.0/paper/report.pdf"
+      },
+      {
+        "label": "Hugging Face collection",
+        "url": "https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi"
+      },
+      {
+        "label": "Synthetic Reasoning",
+        "url": "https://huggingface.co/datasets/kayas/cpi-synthetic-reasoning"
+      },
+      {
+        "label": "Causal Semantic Evaluation",
+        "url": "https://huggingface.co/datasets/kayas/cpi-causal-semantic-evaluation"
+      },
+      {
+        "label": "Human Speech",
+        "url": "https://huggingface.co/datasets/kayas/cpi-human-speech"
+      }
+    ],
+    "techStack": {
+      "primaryLanguage": "Python",
+      "frontend": [],
+      "backend": [
+        "Python"
+      ],
+      "aiData": [
+        "PyTorch",
+        "sherpa-onnx",
+        "Zipformer",
+        "Qwen"
+      ],
+      "infrastructure": [
+        "Hugging Face"
+      ]
+    },
+    "results": [
+      {
+        "label": "Timely number matches",
+        "value": "3/11 to 4/11",
+        "method": "I replayed the same streaming updates with queued processing and again with processing time set to zero.",
+        "conditions": "200 ms reserved to start speaking. A match anywhere in the transcript counted."
+      },
+      {
+        "label": "Verified errors accepted in time",
+        "value": "0/11",
+        "method": "I checked whether the system accepted a matching mathematical error before each deadline.",
+        "conditions": "One speaker, 10 problem groups."
+      },
+      {
+        "label": "Semantic fallback requests",
+        "value": "196/197 to 1/197",
+        "method": "I compared routing policies on previously inspected human transcript updates before the recordings ended.",
+        "conditions": "Requests only. Most updates lacked a supported numerical target."
+      }
+    ],
+    "architectureHighlights": [
+      {
+        "title": "Replay what the assistant could hear",
+        "mechanism": "I recorded 48 primary takes across 12 problem groups and reserved four retakes separately. Listeners judged progressively longer audio segments before reviewing the whole recording. I kept those first impressions separate from later corrections.",
+        "impact": "The system received only the audio available at each cutoff. The evaluator kept the references and distinguished evidence of a mistake from a good moment to intervene.",
+        "codeReference": "src/cpi/replay.py"
+      },
+      {
+        "title": "Build controlled tests for changing claims",
+        "mechanism": "I generated 1,240 mechanically verified scripts in 124 groups with 17,129 token-level reference states. A separate text dataset contains 1,440 prefixes in 80 groups, including quotations and corrections.",
+        "impact": "On 60 controlled evaluation groups, a hybrid parser recovered all 448 active values. Yet 17 of its 449 outputs included an unsupported result or expression. Getting the number right could still leave the arithmetic wrong."
+      },
+      {
+        "title": "Test what audio adds",
+        "mechanism": "I compared acoustic probes with transcript history, combined features and simple controls. Only two synthetic groups supported both classes for the comparison.",
+        "impact": "The combined probe trailed transcript history. Human speech supplied too few scorable examples to establish a benefit from audio."
+      },
+      {
+        "title": "Decide when to call a language model",
+        "mechanism": "I tracked partial arithmetic and deferred incomplete claims. On 197 previously inspected human transcript updates, this cut semantic fallback requests from 196 to one.",
+        "impact": "Only ten updates supported a numerical target. The system accepted nine values and held one. The count measures requests. It says nothing about whether the system detected an error."
+      },
+      {
+        "title": "Check the deadline against native streaming ASR",
+        "mechanism": "Zipformer used about 51 ms of CPU processing per second of audio. With 200 ms reserved to start speaking, a matching number arrived in 3/11 windows. Removing recognition processing time from replay raised that to 4/11 without changing the transcript updates.",
+        "impact": "Of the three timely matches, one number was unfinished, one was quoted and one lacked arithmetic context. The system verified and accepted 0/11 matching errors in time. Faster processing alone could not supply a missing number."
+      }
+    ],
+    "media": {
+      "screenshots": [
+        {
+          "path": "cpi-research/deadlines-dark.png",
+          "filename": "deadlines-dark.png",
+          "width": 1968,
+          "height": 830,
+          "caption": "Timely matches in 11 opportunities. At a 200 ms speaking reserve, removing recognition processing time from replay added one match.",
+          "isHero": true,
+          "webPath": "/projects/cpi-research/deadlines-dark.png",
+          "sourcePath": "cpi-research/deadlines-dark.png"
+        },
+        {
+          "path": "cpi-research/architecture.png",
+          "filename": "architecture.png",
+          "width": 2050,
+          "height": 779,
+          "caption": "Causal replay feeds only the audio heard so far to the system. Reference judgments stay with the evaluator.",
+          "isHero": false,
+          "webPath": "/projects/cpi-research/architecture.png",
+          "sourcePath": "cpi-research/architecture.png"
+        },
+        {
+          "path": "cpi-research/semantics.png",
+          "filename": "semantics.png",
+          "width": 1968,
+          "height": 721,
+          "caption": "Controlled text evaluation across 60 groups. Recovering a value and correctly identifying the whole claim are separate tests.",
+          "isHero": false,
+          "webPath": "/projects/cpi-research/semantics.png",
+          "sourcePath": "cpi-research/semantics.png"
+        },
+        {
+          "path": "cpi-research/report-page-1.png",
+          "filename": "report-page-1.png",
+          "width": 1598,
+          "height": 2260,
+          "caption": "First page of the five-page independent technical report. The linked PDF contains the full methods and results.",
+          "isHero": false,
+          "webPath": "/projects/cpi-research/report-page-1.png",
+          "sourcePath": "cpi-research/report-page-1.png"
+        },
+        {
+          "path": "cpi-research/collection.jpg",
+          "filename": "collection.jpg",
+          "width": 664,
+          "height": 270,
+          "caption": "Published collection on Hugging Face. Two controlled text datasets and one human speech dataset.",
+          "isHero": false,
+          "webPath": "/projects/cpi-research/collection.jpg",
+          "sourcePath": "cpi-research/collection.jpg"
+        }
+      ]
+    },
+    "localDirectory": "cpi-research"
   }
 ]
