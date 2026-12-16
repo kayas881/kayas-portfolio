@@ -47,7 +47,7 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
   if (!isOpen) return null;
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('kayas881@gmail.com');
+    navigator.clipboard.writeText(profile.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -173,7 +173,7 @@ export const EngineerDossierModal: React.FC<EngineerDossierModalProps> = ({
               className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-slate-200 hover:text-white font-mono text-xs transition-all"
             >
               <Mail className="w-4 h-4 text-accent-cyan" />
-              <span>{copiedEmail ? 'Copied to Clipboard!' : 'kayas881@gmail.com'}</span>
+              <span>{copiedEmail ? 'Copied to Clipboard!' : profile.email}</span>
               {copiedEmail ? (
                 <Check className="w-3 h-3 text-emerald-400" />
               ) : (

@@ -1,5 +1,7 @@
 import portraitWithoutBackground from '../../assets/me_without_backround.png';
 
+const email = 'ayan.salmani.dev@gmail.com';
+
 /**
  * Optional personal presentation assets. Keep this separate from project data
  * so a portrait can be swapped or omitted without touching the landing layout.
@@ -7,7 +9,8 @@ import portraitWithoutBackground from '../../assets/me_without_backround.png';
 export const profile = {
   name: 'Ayan Salmani',
   alias: 'Kayas',
-  contactHref: 'mailto:kayas881@gmail.com',
+  email,
+  contactHref: `mailto:${email}`,
   huggingFace: 'https://huggingface.co/kayas',
   experience: [
     { organization: 'Saral Infosoft', role: 'Web development internship', dates: 'June 2026–present' },
