@@ -31,7 +31,7 @@ const experience: ExperienceEntry[] = [
     role: 'CRM internship',
     dates: 'June 2026–present',
     current: true,
-    summary: 'I am getting familiar with the existing CRM.',
+    summary: 'I compared the old and new CRM screen by screen and wrote a review for the sales team. I am now working on fixes from that review.',
   },
   {
     organization: 'Dental lab',
