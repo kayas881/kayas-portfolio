@@ -1,6 +1,6 @@
 # Ayan Salmani
 **Software Engineer | Full-Stack Development & Applied AI**
-Thane, Maharashtra, India | [kayas881@gmail.com](mailto:kayas881@gmail.com)
+Thane, Maharashtra, India | [ayan.salmani.dev@gmail.com](mailto:ayan.salmani.dev@gmail.com)
 [github.com/kayas881](https://github.com/kayas881) | [kayas-portfolio.vercel.app](https://kayas-portfolio.vercel.app/) | [linkedin.com/in/ayan-salmani-aa8a9a27b](https://www.linkedin.com/in/ayan-salmani-aa8a9a27b/) | [huggingface.co/kayas](https://huggingface.co/kayas)
 
 ## Summary
