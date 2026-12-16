@@ -1,0 +1,990 @@
+[
+  {
+    "slug": "cpi-research",
+    "projectId": "cpi-research",
+    "title": "Why I closed the CPI design after two weeks",
+    "summary": "I tested whether a voice assistant could verify a spoken arithmetic mistake in time to say something. The design failed the test I had set for it, and I stopped there. These are the results that led to that decision.",
+    "words": 1358,
+    "minutes": 6,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The question",
+        "id": "the-question"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I wanted to understand how a voice assistant can make a decision while it is still listening: speak now, or wait for more. Waiting for the whole sentence can be too late to help. Speaking at the first number that looks wrong can interrupt someone who is quoting another person, or who is about to correct themselves."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I narrowed that to one case I could measure. Someone says an arithmetic mistake aloud. Can the system verify the mistake while there is still time to say something?"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The work ran from 29 November to 14 December 2026. I called it Causal Proactive Intervention, CPI for short."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Who did what",
+        "id": "who-did-what"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I set the question, chose what to test, approved each protocol and made every decision to continue or stop. I recorded all the speech myself: 48 primary recordings, and four retakes that were held in reserve."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI assistants wrote the code. Codex did the implementation from my prompts, ran the experiments and tests, and wrote documentation. ChatGPT helped me form hypotheses, argued against conclusions and reviewed what Codex reported. Claude helped with research and analysis."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "People did the listening. At fixed points in each recording, listeners wrote down what they had understood so far. Afterwards they reviewed the whole recording and marked whether there had been a mistake and whether there was a suitable moment to speak. Replaying short clips again and again was tedious and unnatural. I pushed for a workflow people could finish, on one condition: a judgment made in the moment stays separate from anything noticed afterwards."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " the contributions and AI assistance statements at the end of the "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/v0.1.0/paper/report.pdf",
+                "text": "technical report"
+              },
+              {
+                "type": "text",
+                "text": ", and the listening procedure in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/docs/protocol.md",
+                "text": "protocol.md"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Audio features: no conclusion either way",
+        "id": "audio-features-no-conclusion-either-way"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The first idea was that the sound of the speech might reveal something the transcript alone would miss. A probe on synthetic speech tested whether audio features could flag the cases where the recognizer wrote down a different number from the one spoken."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mean group average precision was 0.643 for the current text, 0.700 for transcript history, 0.783 for audio alone and 0.667 for audio and text combined. Those are the observed scores. They do not establish a reliable ranking of the approaches. Only two groups contained both kinds of example, and the 90% interval for combined minus current text ran from 0 to 0.048."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I kept the audio comparison as exploratory and moved to human speech and to what the words meant. The result does not show that audio is useless. It shows that this test could not tell."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " \"Earlier negative results\" in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/docs/results.md",
+                "text": "results.md"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The right number was not the right claim",
+        "id": "the-right-number-was-not-the-right-claim"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "On controlled text, an extractor that falls back to a language model produced the right result on all 448 active targets. Of the 449 values it emitted, 17 had an unsupported result or expression. Sixteen kept the number while losing the correct expression. One endorsed a quotation as if the speaker had claimed it."
+          }
+        ]
+      },
+      {
+        "type": "figure",
+        "src": "/projects/cpi-research/semantics.png",
+        "alt": "Bar chart of four text methods on 60 controlled groups. Value recall out of 448: prior grammar 188, revised rules 360, guarded model 444, hybrid 448. Exact state out of 1,080: revised rules 960, guarded model 598, hybrid 1,021.",
+        "caption": "Four text methods on 60 controlled groups. Left: values recovered, out of 448. Right: rows where every reference field was right, out of 1,080.",
+        "width": 1968,
+        "height": 721
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "So a system can report the right number and still be wrong about what was said. The evaluation already asked whether the whole claim was supported by what the speaker had said so far. These 17 showed why that test mattered more than recovering the number."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Human speech showed a second problem. On 197 checkpoints from the recordings, each taken before the recording ended, the same extractor asked the language model for help 196 times. I had already inspected these recordings, so this was a check and not a blind test. A routing change that tracked unfinished arithmetic and waited for enough evidence cut the requests to one."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "That saving exposed what was underneath. Only ten of the 197 checkpoints supported a numerical value at all. Nine were accepted and one was held. The other 187 did not support a numerical target. That is a statement about targets, and it does not show that those moments held no useful evidence."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " \"Why controlled extraction did not settle the question\" in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/docs/results.md",
+                "text": "results.md"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Removing the processing time barely helped",
+        "id": "removing-the-processing-time-barely-helped"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If the information arrives too late, the first thing to rule out is computing time. Listeners found a mistake in 26 of the 48 recordings. For 14 of those they found no suitable moment to interrupt, and for one the timing was unknown. That left 11 opportunities with a clear window."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A streaming recognizer on a CPU used about 51 ms of processing for each second of audio. With 200 ms reserved to start speaking, a number matching the listener's reference had appeared in the transcript in time for 3 of the 11. I then replayed the same transcript updates with the processing time set to zero. That raised it to 4 of 11."
+          }
+        ]
+      },
+      {
+        "type": "figure",
+        "src": "/projects/cpi-research/deadlines-dark.png",
+        "alt": "Line chart of opportunities meeting the deadline, out of 11, at 0, 100, 200, 300 and 500 ms reserved. Continuous reference: 9, 9, 8, 8, 6. Zero service cost: 7, 5, 4, 3, 2. Queued service: 7, 5, 3, 3, 2. Accepted error: 0 throughout.",
+        "caption": "Opportunities met, out of 11, as more time is reserved to start speaking. The dashed line is the replay with processing time set to zero.",
+        "width": 1968,
+        "height": 830
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The transcript updates were identical in both runs. Removing computing time only helps where the number has already been recognized. It cannot make a number appear in an earlier update. For the same reason I did not go on to benchmark smaller language models or a different scheduler."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This was a replay of one recognizer's output with its cost removed. It does not test every way of making recognition faster, and a different recognizer could produce different updates."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " the deadline table in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/docs/results.md",
+                "text": "results.md"
+              },
+              {
+                "type": "text",
+                "text": ", from "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/results/deadlines.csv",
+                "text": "deadlines.csv"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The decision to stop",
+        "id": "the-decision-to-stop"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Before the streaming run I set a bar: a matching number in time for at least 8 of the 11 opportunities with no time reserved, and at least 7 of 11 with 200 ms reserved. This was the lenient test, where a matching number anywhere in the transcript counts. The result was 7 and 3. On the strict test, where the system must also accept the value and verify that the arithmetic is false, it was 0 of 11."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "That bar has two weaknesses, and the protocol states both. I set it after I had already looked at the recordings, and it was not registered publicly. It is a feasibility bar that I chose, and nothing calibrates it."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I closed the design because even the lenient test failed. I could have kept adjusting it against the same 48 recordings until something passed, and a pass found that way would have meant little. The result is about this design, tested on one speaker. It does not show that intervening in time is impossible."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " \"Timing gate\" in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/cpi-research/blob/main/docs/protocol.md",
+                "text": "protocol.md"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What is still useful",
+        "id": "what-is-still-useful"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "text",
+              "text": "A replay framework that gives a system only the audio available at a given moment, and measures when each piece of information appears."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Listening tools that keep in-the-moment judgments separate from later corrections."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Three datasets on Hugging Face: "
+            },
+            {
+              "type": "link",
+              "href": "https://huggingface.co/datasets/kayas/cpi-synthetic-reasoning",
+              "text": "Synthetic Reasoning"
+            },
+            {
+              "type": "text",
+              "text": " (1,240 scripts in 124 groups), "
+            },
+            {
+              "type": "link",
+              "href": "https://huggingface.co/datasets/kayas/cpi-causal-semantic-evaluation",
+              "text": "Causal Semantic Evaluation"
+            },
+            {
+              "type": "text",
+              "text": " (1,440 prefixes in 80 groups) and "
+            },
+            {
+              "type": "link",
+              "href": "https://huggingface.co/datasets/kayas/cpi-human-speech",
+              "text": "Human Speech"
+            },
+            {
+              "type": "text",
+              "text": " (the 48 recordings, the four retakes and the listener judgments)."
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Someone testing a different recognizer or a different interruption policy can start from these."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What I would do differently",
+        "id": "what-i-would-do-differently"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "text",
+              "text": "Test whether the evidence arrives in time before anything else. I built extraction and routing first, and the timing result made much of that work beside the point."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Settle the listening procedure before collecting recordings, and find out whether the study needs ethics review. I did not assess that, and the report says so."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Record more than one speaker. With one voice I cannot say how far any of this generalizes."
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The next question I want to investigate is whether mathematical context changes what a speech recognizer hears. If the exact same recording of an incorrect answer is placed after two different arithmetic questions, does the recognizer preserve the spoken number, or does its output shift towards the expected answer?"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I would also measure when the number first appears, when it becomes stable and whether subsequent recognition updates change it. This is a separate hypothesis that CPI did not test."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "project",
+            "project": "cpi-research",
+            "text": "The project page"
+          },
+          {
+            "type": "text",
+            "text": " has the figures, the report and the code."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dental-lab",
+    "projectId": "dental-system-management",
+    "title": "What a year of daily use found in a dental lab's app",
+    "summary": "I built a work-order and billing app for a dental lab in 2025. This is what broke once the lab had used it every day for a year, and how each problem was fixed.",
+    "words": 1051,
+    "minutes": 5,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The lab before the app",
+        "id": "the-lab-before-the-app"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lab makes dental work to order for dentists. Before the app, staff wrote every order in a notebook: the date, the doctor, the patient, the product and its shade, a serial number, and the trial dates when a case needed a fitting first. When the work was finished, someone typed a bill into Excel from the notebook. The owner added the price, printed the bill and sent it to the doctor with the product."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The owner asked for four things when we first talked:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "text",
+              "text": "Two logins, one for staff and one for him."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Prices that only he enters. Staff create the bill, and he prices it afterwards."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "A list of work that has passed the date staff expected to finish it."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Bills he can search by date, with a count of how many were made each day."
+            }
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What I built",
+        "id": "what-i-built"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "I wrote the first version by hand between July and October 2025, and used GitHub Copilot when I was stuck on an error."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Staff record an order when it arrives, including which teeth it is for on a tooth chart. When the work is done they add the completion date and open a bill. The owner enters the amount and prints the invoice. Staff can print a slip for the bench, and that slip carries no amount. An order past its expected date is marked overdue. One with no expected date is marked after seven days."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The problems below all appeared in 2026, after the lab had used the app for about a year. Codex wrote those fixes from my prompts. My part was to report what was failing and to decide what to do about it."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " the "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commits/main",
+                "text": "commit history"
+              },
+              {
+                "type": "text",
+                "text": " starts on 8 July 2025. The two core tables are in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/blob/main/supabase/sql/schema/dental_lab_schema.sql",
+                "text": "dental_lab_schema.sql"
+              },
+              {
+                "type": "text",
+                "text": ", and the overdue rule is in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/blob/main/src/components/WorkOrdersTable.js",
+                "text": "WorkOrdersTable.js"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The total that stopped at 1,000",
+        "id": "the-total-that-stopped-at-1-000"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Supabase returns at most 1,000 rows for a single request. In September 2025 I changed three functions to ask for 1,000 rows at a time until a short page came back, so the lists would keep growing with the lab's records."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In August 2026 the dashboard's order total was wrong. It was counting the rows the browser had received, and another function was still making a single request, so it never saw more than the first 1,000 orders. The fix was the same loop in that function."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "It was the same bug twice. I had fixed the limit in three places instead of in one shared helper, so nothing protected the next function that read the table."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/b89b3b7",
+                "text": "b89b3b7"
+              },
+              {
+                "type": "text",
+                "text": ", 15 September 2025, adds the loop to three functions. "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/5920d47",
+                "text": "5920d47"
+              },
+              {
+                "type": "text",
+                "text": ", 10 August 2026, adds it to "
+              },
+              {
+                "type": "code",
+                "text": "getWorkOrdersWithBatchInfo"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "The fix that used up the data allowance",
+        "id": "the-fix-that-used-up-the-data-allowance"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fetching every row solved the count and created the next problem. Each visit to a dashboard now downloaded the complete work-order and bill tables, only to count them in the browser. The project runs on Supabase's free plan, which limits how much data it can send in a month. As the tables grew, the lab used that allowance up, and when it ran out nobody could sign in."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two changes in October 2026 cut the traffic. The dashboards stopped downloading rows and now call two database functions that return the totals. The work-orders screen had been asking for each order's billing status one order at a time. It now asks for all of them in two requests."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "It ran out again in December. The work-orders screen was still downloading the full list on every visit. I asked for search and paging to run in the database, so the screen receives one page of orders at a time and search still reaches the oldest order. That change is not in the public repository, so I cannot link to it here."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The December outage also forced a decision. The allowance resets each month, and the lab needed the site back before then. I had moved the database to a second Supabase account during the earlier outage, so the older project was out of date. I chose to take a fresh backup, restore it into the older project, and check the restored data before switching the site over. Pointing the site straight at the older database would have been faster, and it would have dropped the newest orders."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/64f972a",
+                "text": "64f972a"
+              },
+              {
+                "type": "text",
+                "text": " replaces the downloads with two summary functions, and "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/f134f60",
+                "text": "f134f60"
+              },
+              {
+                "type": "text",
+                "text": " batches the billing-status requests. Both are from 6 October 2026."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Android printed the app instead of the bill",
+        "id": "android-printed-the-app-instead-of-the-bill"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Bills are also printed from Android phones. On Android Chrome the print preview showed the whole app page instead of the bill. There were three attempts on 10 August 2026:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          [
+            {
+              "type": "text",
+              "text": "Stop closing the print view automatically. Android fires the \"finished printing\" event at once, which removed the preview before anyone could use it. A close button replaced the event."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Print the bill from a hidden frame. That isolates the bill, but some phones answered \"Failed to generate preview\"."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Open the bill as its own document in a new tab and print from there. The print dialog has nothing else to draw. If the browser blocks the new tab, the code falls back to the frame."
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The third version is the one that stayed in the code."
+          }
+        ]
+      },
+      {
+        "type": "evidence",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "strong",
+                "text": "Evidence:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/5c16f06",
+                "text": "5c16f06"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/594465a",
+                "text": "594465a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/commit/3d2114f",
+                "text": "3d2114f"
+              },
+              {
+                "type": "text",
+                "text": ", in that order. The reason for each is written as a comment in "
+              },
+              {
+                "type": "link",
+                "href": "https://github.com/kayas881/Dental-system-management/blob/main/src/components/bills/BillPrintUtils.js",
+                "text": "BillPrintUtils.js"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What I would do differently",
+        "id": "what-i-would-do-differently"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "text",
+              "text": "Write the page-by-page loop once, as a helper every query goes through. The second count bug was the first one, in a function I had missed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Count in the database from the start. Downloading rows to count them worked with a few hundred orders and failed with a year of them."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Before handover, load more rows than the request limit and measure how much data an ordinary staff session transfers."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Keep the SQL for the two summary functions in the repository. The app calls them, but their definitions are not in the tracked files, so the repository alone cannot rebuild the database."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "Test printing on the lab's own Android phones before calling printing finished."
+            }
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Where it stands",
+        "id": "where-it-stands"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lab uses the app every day, and the project now belongs to the client. "
+          },
+          {
+            "type": "project",
+            "project": "dental-lab-management",
+            "text": "The project page"
+          },
+          {
+            "type": "text",
+            "text": " has the video, the screenshots and the stack."
+          }
+        ]
+      }
+    ]
+  }
+]

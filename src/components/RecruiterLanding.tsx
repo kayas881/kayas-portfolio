@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Briefcase, Check, Copy, Download, ExternalLink } from 'lucide-react';
+import { ArrowRight, BookOpen, Briefcase, Check, Copy, Download, ExternalLink } from 'lucide-react';
 import { Project } from '../types/project';
+import type { CaseStudy } from '../types/caseStudy';
 import { profile } from '../data/profile';
 import { overviewSections, workGroups, WorkEntry, WorkGroup } from '../data/overview';
 import { listedDatasets, PublishedDataset } from '../data/datasets';
@@ -9,7 +10,9 @@ import { entryBadge, formatAsOf } from '../lib/labels';
 
 interface RecruiterLandingProps {
   projects: Project[];
+  caseStudies: CaseStudy[];
   onSelectProject: (project: Project) => void;
+  onOpenCaseStudy: (slug: string) => void;
 }
 
 const textLink = 'text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100';
@@ -122,7 +125,7 @@ function CopyEmailButton() {
   );
 }
 
-export function RecruiterLanding({ projects, onSelectProject }: RecruiterLandingProps) {
+export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpenCaseStudy }: RecruiterLandingProps) {
   const navRef = useRef<HTMLElement>(null);
   const currentSection = useCurrentSection(navRef);
   const byId = new Map(projects.map((project) => [project.id, project]));
@@ -366,6 +369,48 @@ export function RecruiterLanding({ projects, onSelectProject }: RecruiterLanding
           </div>
         </div>
       </section>
+
+      {caseStudies.length > 0 && (
+        <section id="case-studies" className={section} aria-labelledby="case-studies-heading">
+          <div className={splitInner}>
+            <div>
+              <h2 id="case-studies-heading" className={sectionHeading}>Case studies</h2>
+              <p className={sectionIntro}>Two longer accounts of what went wrong in a project, and what I did about it.</p>
+            </div>
+            <ul className="grid min-w-0 gap-5 md:grid-cols-2">
+              {caseStudies.map((study) => {
+                const about = byId.get(study.projectId);
+                return (
+                  <li key={study.slug} className={`${cardFrame} flex flex-col p-5 sm:p-6`}>
+                    <p className="flex items-center gap-2 text-xs text-slate-400">
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      {study.minutes} minute read{about ? ` · ${about.title}` : ''}
+                    </p>
+                    <h3 className="mt-3 text-xl font-semibold leading-snug text-white">
+                      <a
+                        href={`/?case=${encodeURIComponent(study.slug)}`}
+                        onClick={(event) => {
+                          if (event.defaultPrevented || event.button !== 0) return;
+                          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          onOpenCaseStudy(study.slug);
+                        }}
+                        className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-cyan-100"
+                      >
+                        {study.title}
+                      </a>
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-300">{study.summary}</p>
+                    <p className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-medium text-cyan-300">
+                      Read the case study <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {listedDatasets.length > 0 && (
         <section id="published-data" className={section} aria-labelledby="data-heading">

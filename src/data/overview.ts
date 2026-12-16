@@ -124,6 +124,7 @@ export const workGroups: WorkGroup[] = [
 /** The Overview's sections, in reading order. Ids are also the URL hashes. */
 export const overviewSections = [
   { id: 'featured-work', label: 'Work' },
+  { id: 'case-studies', label: 'Case studies' },
   { id: 'published-data', label: 'Data' },
   { id: 'experience', label: 'Experience' },
   { id: 'journey', label: 'Journey' },

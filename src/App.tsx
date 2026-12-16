@@ -1,23 +1,30 @@
 import React, { useState, useEffect, useRef } from 'react';
 import rawProjectsData from './data/projects.generated.json';
+import rawCaseStudies from './data/caseStudies.generated.json';
 import { Project } from './types/project';
+import type { CaseStudy } from './types/caseStudy';
 import { TopTelemetryBar } from './components/TopTelemetryBar';
 import { DomainTreeSidebar } from './components/DomainTreeSidebar';
 import { ProjectPage } from './components/ProjectPage';
+import { CaseStudyPage } from './components/CaseStudyPage';
 import { SystemTopology } from './components/SystemTopology';
 import { CommandPalette } from './components/CommandPalette';
 import { RecruiterLanding } from './components/RecruiterLanding';
 import { projectsInListOrder } from './lib/projectOrder';
 
-export type PortfolioView = 'home' | 'workbench' | 'topology';
+export type PortfolioView = 'home' | 'workbench' | 'topology' | 'case';
+
+const caseStudies = rawCaseStudies as CaseStudy[];
 
 export interface ParsedUrlState {
   view: PortfolioView;
   project: Project;
+  /** Set when the URL names a case study (?case=<slug>). */
+  caseSlug: string | null;
 }
 
 /**
- * Parse URL query parameters (?project=<val>, ?view=<val>) on load or popstate.
+ * Parse URL query parameters (?project=<val>, ?view=<val>, ?case=<val>) on load or popstate.
  * Matches project case-insensitively against both slug and id across all projects.
  * Falls back safely to projects[0] and 'workbench'.
  */
@@ -26,6 +33,7 @@ export function parseUrlState(projects: Project[]): ParsedUrlState {
     return {
       view: 'home',
       project: projects[0] || ({} as Project),
+      caseSlug: null,
     };
   }
 
@@ -34,11 +42,16 @@ export function parseUrlState(projects: Project[]): ParsedUrlState {
   const projectParam = params.get('project')?.toLowerCase().trim();
 
   // 1. Resolve View (?view=topology -> 'topology', fallback -> 'workbench')
+  const caseParam = params.get('case')?.toLowerCase().trim();
+  const caseSlug = caseStudies.find((study) => study.slug === caseParam)?.slug ?? null;
+
   const view: PortfolioView = viewParam === 'topology'
     ? 'topology'
-    : viewParam === 'workbench' || Boolean(projectParam)
-      ? 'workbench'
-      : 'home';
+    : caseSlug
+      ? 'case'
+      : viewParam === 'workbench' || Boolean(projectParam)
+        ? 'workbench'
+        : 'home';
 
   // 2. Resolve Project: match against slug OR id (case-insensitively)
   let matchedProject: Project | undefined;
@@ -53,7 +66,7 @@ export function parseUrlState(projects: Project[]): ParsedUrlState {
 
   const project = matchedProject || projects[0] || ({} as Project);
 
-  return { view, project };
+  return { view, project, caseSlug };
 }
 
 /** Jump without animation, even though in-page links scroll smoothly. */
@@ -96,6 +109,7 @@ export function App() {
   const [currentView, setCurrentView] = useState<PortfolioView>(() => {
     return parseUrlState(projects).view;
   });
+  const [caseSlug, setCaseSlug] = useState<string | null>(() => parseUrlState(projects).caseSlug);
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -135,6 +149,8 @@ export function App() {
       // The recruiter landing page is the clean canonical URL.
     } else if (currentView === 'topology') {
       params.set('view', 'topology');
+    } else if (currentView === 'case') {
+      if (caseSlug) params.set('case', caseSlug);
     } else {
       // Determine project query value: preserve existing param if already matching id/slug
       const currentParams = new URLSearchParams(window.location.search);
@@ -171,17 +187,20 @@ export function App() {
       }
     }
     replaceNextUrlRef.current = false;
-  }, [currentView, selectedProject.id, selectedProject.slug]);
+  }, [currentView, selectedProject.id, selectedProject.slug, caseSlug]);
 
   useEffect(() => {
     if (currentView === 'home') {
       document.title = 'Ayan Salmani (Kayas) · Software Engineer · Full-stack & Applied AI';
     } else if (currentView === 'topology') {
       document.title = 'Stack map · Ayan Salmani';
+    } else if (currentView === 'case') {
+      const study = caseStudies.find((item) => item.slug === caseSlug);
+      document.title = `${study?.title ?? 'Case study'} · Ayan Salmani`;
     } else {
       document.title = `${selectedProject.title} · Ayan Salmani`;
     }
-  }, [currentView, selectedProject.title]);
+  }, [currentView, selectedProject.title, caseSlug]);
 
   // Each primary view is a document-level destination, so a new view opens at
   // the top. Two exceptions: a section link such as /#experience opens at that
@@ -200,7 +219,7 @@ export function App() {
     } else {
       jumpTo(0);
     }
-  }, [currentView, selectedProject.id]);
+  }, [currentView, selectedProject.id, caseSlug]);
 
   // Browser Back/Forward
   useEffect(() => {
@@ -216,6 +235,7 @@ export function App() {
       // Only a project URL names a project. Keep the last one otherwise, so
       // reopening the workbench shows what the visitor was reading.
       if (parsed.view === 'workbench') setSelectedProject(parsed.project);
+      if (parsed.view === 'case') setCaseSlug(parsed.caseSlug);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -241,12 +261,24 @@ export function App() {
     setMobileSidebarOpen(false); // auto-close mobile left drawer on selection
   };
 
+  const handleOpenCaseStudy = (slug: string) => {
+    beginNavigation();
+    setCaseSlug(slug);
+    setCurrentView('case');
+  };
+
+  const openProjectByKey = (projectKey: string) => {
+    const linked = projects.find((item) => item.id === projectKey || item.slug === projectKey);
+    if (linked) handleSelectProject(linked);
+  };
+
   const handleSelectFromTopology = (project: Project) => {
     beginNavigation();
     setSelectedProject(project);
     setCurrentView('workbench');
   };
 
+  const openStudy = caseStudies.find((study) => study.slug === caseSlug);
   const listOrder = projectsInListOrder(projects);
   const selectedIndex = listOrder.findIndex((item) => item.id === selectedProject.id);
 
@@ -273,7 +305,18 @@ export function App() {
         {currentView === 'home' ? (
           <RecruiterLanding
             projects={projects}
+            caseStudies={caseStudies}
             onSelectProject={handleSelectProject}
+            onOpenCaseStudy={handleOpenCaseStudy}
+          />
+        ) : currentView === 'case' && openStudy ? (
+          <CaseStudyPage
+            study={openStudy}
+            project={projects.find((item) => item.id === openStudy.projectId)}
+            otherStudy={caseStudies.find((study) => study.slug !== openStudy.slug)}
+            onOpenProject={openProjectByKey}
+            onOpenCaseStudy={handleOpenCaseStudy}
+            onBackToOverview={() => changeView('home')}
           />
         ) : currentView === 'workbench' ? (
           <>
@@ -301,13 +344,10 @@ export function App() {
                 project={selectedProject}
                 previous={listOrder[selectedIndex - 1]}
                 next={selectedIndex >= 0 ? listOrder[selectedIndex + 1] : undefined}
+                caseStudy={caseStudies.find((study) => study.projectId === selectedProject.id)}
                 onSelectProject={handleSelectProject}
-                onSelectLinkedProject={(projectKey) => {
-                  const linked = projects.find(
-                    (item) => item.id === projectKey || item.slug === projectKey
-                  );
-                  if (linked) handleSelectProject(linked);
-                }}
+                onSelectLinkedProject={openProjectByKey}
+                onOpenCaseStudy={handleOpenCaseStudy}
               />
             </div>
           </>
@@ -325,7 +365,9 @@ export function App() {
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
         projects={projects}
+        caseStudies={caseStudies}
         onSelectProject={handleSelectProject}
+        onOpenCaseStudy={handleOpenCaseStudy}
         onSwitchView={changeView}
       />
     </div>

@@ -12,6 +12,7 @@ const publicDir = path.join(rootDir, 'public');
 const publicProjectsDir = path.join(publicDir, 'projects');
 const dataDir = path.join(rootDir, 'src', 'data');
 const outputFile = path.join(dataDir, 'projects.generated.json');
+const caseStudiesFile = path.join(dataDir, 'caseStudies.generated.json');
 
 // Ensure target directories exist
 if (!fs.existsSync(publicProjectsDir)) {
@@ -220,14 +221,178 @@ for (const entry of entries) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Case studies
+//
+// A project folder may hold a case-study.md: front matter (title, summary and
+// an optional slug) followed by prose in a small subset of Markdown. The prose
+// is parsed here so the site renders data and ships no Markdown parser.
+//
+// Supported: "## " and "### " headings, paragraphs, "- " and "1. " lists,
+// "> " blocks (shown as an evidence box), a figure on its own line written as
+// ![alt text](file.png "Caption") where the file is one of the project's
+// screenshots, and inline **bold**, *italic*, `code`, [text](https://...) and
+// [[project-slug|text]] links. Anything else stops the build, so a study
+// cannot be published half-rendered.
+// ---------------------------------------------------------------------------
+
+const INLINE_PATTERN =
+  /\[\[([a-z0-9-]+)\|([^\]]+)\]\]|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*/g;
+
+function parseInline(text, context) {
+  const nodes = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(INLINE_PATTERN)) {
+    if (match.index > lastIndex) nodes.push({ type: 'text', text: text.slice(lastIndex, match.index) });
+    const [, projectKey, projectLabel, linkLabel, linkHref, strong, code, em] = match;
+    if (projectKey) {
+      if (!context.projectKeys.has(projectKey)) throw new Error(`links to an unknown project "${projectKey}"`);
+      nodes.push({ type: 'project', project: projectKey, text: projectLabel });
+    } else if (linkLabel) {
+      if (!isHttpsUrl(linkHref)) throw new Error(`link "${linkLabel}" needs an https address, got "${linkHref}"`);
+      nodes.push({ type: 'link', href: linkHref, text: linkLabel });
+    } else if (strong) nodes.push({ type: 'strong', text: strong });
+    else if (code) nodes.push({ type: 'code', text: code });
+    else nodes.push({ type: 'em', text: em });
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) nodes.push({ type: 'text', text: text.slice(lastIndex) });
+  return nodes;
+}
+
+const headingId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function parseBlocks(lines, context) {
+  const blocks = [];
+  let index = 0;
+  const listItem = /^(-|\d+\.)\s+(.*)$/;
+
+  while (index < lines.length) {
+    const line = lines[index];
+
+    if (!line.trim()) {
+      index += 1;
+    } else if (/^#{2,3}\s/.test(line)) {
+      const level = line.startsWith('### ') ? 3 : 2;
+      const text = line.replace(/^#{2,3}\s+/, '').trim();
+      blocks.push({ type: 'heading', level, text, id: headingId(text) });
+      index += 1;
+    } else if (line.startsWith('![')) {
+      const figure = line.trim().match(/^!\[([^\]]+)\]\(([^\s)]+)(?:\s+"([^"]+)")?\)$/);
+      if (!figure) throw new Error(`cannot read the figure "${line.slice(0, 40)}"`);
+      const [, alt, filename, caption] = figure;
+      const shot = context.project.media?.screenshots?.find((item) => item.filename === filename);
+      if (!shot) throw new Error(`figure "${filename}" is not one of the project's screenshots`);
+      blocks.push({
+        type: 'figure',
+        src: `/projects/${context.project.id}/${filename}`,
+        alt,
+        caption: caption || '',
+        width: shot.width,
+        height: shot.height,
+      });
+      index += 1;
+    } else if (/^(#|\||```)/.test(line)) {
+      throw new Error(`unsupported Markdown: "${line.slice(0, 40)}"`);
+    } else if (line.startsWith('>')) {
+      const inner = [];
+      while (index < lines.length && lines[index].startsWith('>')) {
+        inner.push(lines[index].replace(/^>\s?/, ''));
+        index += 1;
+      }
+      blocks.push({ type: 'evidence', blocks: parseBlocks(inner, context) });
+    } else if (listItem.test(line)) {
+      const ordered = /^\d/.test(line);
+      const items = [];
+      while (index < lines.length && (listItem.test(lines[index]) || /^\s{2,}\S/.test(lines[index]))) {
+        const item = lines[index].match(listItem);
+        if (item) items.push(item[2]);
+        else items[items.length - 1] += ` ${lines[index].trim()}`;
+        index += 1;
+      }
+      blocks.push({ type: 'list', ordered, items: items.map((item) => parseInline(item, context)) });
+    } else {
+      const paragraph = [];
+      while (
+        index < lines.length && lines[index].trim() &&
+        !/^(#|>|!\[|\||```)/.test(lines[index]) && !listItem.test(lines[index])
+      ) {
+        paragraph.push(lines[index].trim());
+        index += 1;
+      }
+      blocks.push({ type: 'paragraph', content: parseInline(paragraph.join(' '), context) });
+    }
+  }
+  return blocks;
+}
+
+const countWords = (blocks) =>
+  blocks.reduce((total, block) => {
+    if (block.type === 'heading') return total + block.text.split(/\s+/).length;
+    if (block.type === 'evidence') return total + countWords(block.blocks);
+    if (block.type === 'figure') return total + block.caption.split(/\s+/).filter(Boolean).length;
+    const runs = block.type === 'list' ? block.items.flat() : block.content;
+    return total + runs.reduce((sum, node) => sum + node.text.split(/\s+/).filter(Boolean).length, 0);
+  }, 0);
+
+function parseCaseStudy(source, project, context) {
+  const match = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) throw new Error('needs front matter between two "---" lines');
+
+  const meta = {};
+  for (const line of match[1].split('\n')) {
+    if (!line.trim()) continue;
+    const field = line.match(/^([a-z]+):\s*(.+)$/i);
+    if (!field) throw new Error(`cannot read front matter line "${line}"`);
+    meta[field[1]] = field[2].trim();
+  }
+  for (const field of ['title', 'summary']) {
+    if (!meta[field]) throw new Error(`front matter is missing "${field}"`);
+  }
+
+  const blocks = parseBlocks(match[2].split('\n'), context);
+  if (!blocks.some((block) => block.type === 'heading')) throw new Error('has no "## " sections');
+  const words = countWords(blocks);
+
+  return {
+    slug: meta.slug || project.slug,
+    projectId: project.id,
+    title: meta.title,
+    summary: meta.summary,
+    words,
+    // About 220 words a minute, which is ordinary reading speed for prose like this.
+    minutes: Math.max(1, Math.round(words / 220)),
+    blocks,
+  };
+}
+
+const caseStudies = [];
+const caseContext = { projectKeys: new Set(validProjects.flatMap((project) => [project.id, project.slug])) };
+
+for (const project of validProjects) {
+  const studyPath = path.join(rootDir, project.localDirectory, 'case-study.md');
+  if (!fs.existsSync(studyPath)) continue;
+  try {
+    const study = parseCaseStudy(fs.readFileSync(studyPath, 'utf-8'), project, { ...caseContext, project });
+    if (caseStudies.some((other) => other.slug === study.slug)) throw new Error(`reuses the slug "${study.slug}"`);
+    caseStudies.push(study);
+    console.log(`[compile-projects] ✓ Case study "${study.title}" - ${study.words} words, ${study.minutes} min`);
+  } catch (err) {
+    console.error(`[compile-projects] ❌ Case study in "${project.localDirectory}" ${err.message}`);
+    process.exitCode = 1;
+  }
+}
+
 // Sort by featuredPriority (1 = highest priority)
 validProjects.sort((a, b) => (a.featuredPriority || 99) - (b.featuredPriority || 99));
 
 // Output master generated JSON
 fs.writeFileSync(outputFile, JSON.stringify(validProjects, null, 2), 'utf-8');
+fs.writeFileSync(caseStudiesFile, JSON.stringify(caseStudies, null, 2), 'utf-8');
 
 console.log('\n======================================================');
 console.log(`[compile-projects] Success! Ingested ${validProjects.length} projects into:`);
 console.log(`  -> ${path.relative(rootDir, outputFile)}`);
+console.log(`  -> ${path.relative(rootDir, caseStudiesFile)} (${caseStudies.length} case studies)`);
 console.log(`  -> Media synchronized into: ${path.relative(rootDir, publicProjectsDir)}`);
 console.log('======================================================\n');

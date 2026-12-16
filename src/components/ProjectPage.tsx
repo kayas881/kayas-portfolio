@@ -1,16 +1,20 @@
 import React from 'react';
 import { Project } from '../types/project';
+import type { CaseStudy } from '../types/caseStudy';
 import { formatAsOf, STACK_GROUPS, STATUS_LABEL } from '../lib/labels';
 import { ProjectMedia } from './ProjectMedia';
-import { ArrowLeft, ArrowRight, ExternalLink, FileCode, GitBranch } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FileCode, GitBranch } from 'lucide-react';
 
 interface ProjectPageProps {
   project: Project;
   /** The neighbours in the project list, for the links at the end of the page. */
   previous?: Project;
   next?: Project;
+  /** The case study about this project, where one exists. */
+  caseStudy?: CaseStudy;
   onSelectProject: (project: Project) => void;
   onSelectLinkedProject: (projectKey: string) => void;
+  onOpenCaseStudy: (slug: string) => void;
 }
 
 const PROJECT_LINK_PATTERN = /\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g;
@@ -81,8 +85,10 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({
   project,
   previous,
   next,
+  caseStudy,
   onSelectProject,
   onSelectLinkedProject,
+  onOpenCaseStudy,
 }) => {
   const isContribution = project.kind === 'contribution';
   const artifacts = project.artifacts ?? [];
@@ -163,6 +169,21 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({
               <GitBranch className="h-4 w-4" aria-hidden="true" />
               {isContribution ? 'Upstream repository' : 'Source repository'}
             </a>
+            {caseStudy && (
+              <a
+                href={`/?case=${encodeURIComponent(caseStudy.slug)}`}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                  event.preventDefault();
+                  onOpenCaseStudy(caseStudy.slug);
+                }}
+                className="landing-secondary-action"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                Read the case study
+                <span className="font-normal text-slate-400">{caseStudy.minutes} min</span>
+              </a>
+            )}
           </div>
         </header>
 

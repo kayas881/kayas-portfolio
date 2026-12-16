@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Project } from '../types/project';
+import type { CaseStudy } from '../types/caseStudy';
 import type { PortfolioView } from '../App';
 import { profile } from '../data/profile';
 import { entryBadge, NEUTRAL_BADGE, STACK_GROUPS } from '../lib/labels';
@@ -16,13 +17,16 @@ import {
   FileText,
   Mail,
   GitPullRequest,
+  BookOpen,
 } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
   projects: Project[];
+  caseStudies: CaseStudy[];
   onSelectProject: (project: Project) => void;
+  onOpenCaseStudy: (slug: string) => void;
   onSwitchView: (view: PortfolioView) => void;
 }
 
@@ -43,7 +47,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   isOpen,
   onClose,
   projects,
+  caseStudies,
   onSelectProject,
+  onOpenCaseStudy,
   onSwitchView,
 }) => {
   const [query, setQuery] = useState('');
@@ -118,6 +124,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     };
   });
 
+  // Case studies, listed after the projects
+  const caseItems: ActionItem[] = caseStudies.map((study) => ({
+    id: `case-${study.slug}`,
+    title: study.title,
+    subtitle: `Case study · ${study.minutes} minute read`,
+    badge: 'Case study',
+    icon: BookOpen,
+    onSelect: run(() => onOpenCaseStudy(study.slug)),
+  }));
+
   // 3. Technologies, one entry per project that uses each (shown only while searching)
   const techItems: ActionItem[] = projects.flatMap((p) =>
     STACK_GROUPS.flatMap(({ key, label }) =>
@@ -136,8 +152,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const matches = (item: ActionItem) =>
     item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q);
   const filteredItems = q
-    ? [...pageItems, ...projectItems, ...techItems].filter(matches)
-    : [...pageItems, ...projectItems];
+    ? [...pageItems, ...projectItems, ...caseItems, ...techItems].filter(matches)
+    : [...pageItems, ...projectItems, ...caseItems];
 
   // Keyboard navigation
   useEffect(() => {
