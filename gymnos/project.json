@@ -5,7 +5,7 @@
   "slug": "gymnos",
   "category": "Mobile Systems & Tools",
   "tagline": "Memberships, attendance and payment records for a small gym.",
-  "description": "Built specifically for Indian fitness centre owners who manage memberships and front desks directly from their smartphones. Combines a public product landing page with a cross-platform React Native/Expo mobile app, PostgreSQL RPC concurrency safeguards, automated receipt generators, and direct APK delivery.",
+  "description": "A mobile app for owners of small gyms in India, who run memberships, attendance and payments from a phone, with a public site that introduces it. The app is built with React Native and Expo on Supabase.",
   "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
   "contribution": "I developed the owner and member workflows. Staff can save the member record first, then attach the photo separately. The app records payments and installments in a ledger.",
   "areas": [

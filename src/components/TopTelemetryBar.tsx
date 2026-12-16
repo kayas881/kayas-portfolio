@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Terminal, Network, Search, FileText, List, Info, Home, Download, Mail } from 'lucide-react';
+import { Terminal, Network, Search, FileText, List, Home, Download, Mail } from 'lucide-react';
 import type { PortfolioView } from '../App';
 import { isResumeAvailable, profile } from '../data/profile';
 
@@ -8,7 +8,6 @@ interface TopTelemetryBarProps {
   onViewChange: (view: PortfolioView) => void;
   onOpenCommandPalette: () => void;
   onOpenMobileSidebar?: () => void;
-  onOpenMobileInspector?: () => void;
 }
 
 const VIEWS: { id: PortfolioView; label: string; icon: React.ElementType }[] = [
@@ -18,14 +17,13 @@ const VIEWS: { id: PortfolioView; label: string; icon: React.ElementType }[] = [
 ];
 
 const drawerButton =
-  'flex items-center gap-1 px-1.5 min-[420px]:px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-[11px] font-medium text-slate-300 hover:text-white hover:border-white/25 transition-all';
+  'flex items-center gap-1 px-1.5 min-[420px]:px-2.5 py-1.5 rounded-md bg-obsidian border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-white/25 transition-all';
 
 export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
   currentView,
   onViewChange,
   onOpenCommandPalette,
   onOpenMobileSidebar,
-  onOpenMobileInspector,
 }) => {
   const isMac = typeof window !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
   const shortcutKey = isMac ? '⌘K' : 'Ctrl+K';
@@ -33,7 +31,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
   const headerRef = useRef<HTMLElement>(null);
 
   // The header wraps to two rows on narrow screens. Publish its real height so
-  // bars that stick beneath it (the project media tabs) are never covered.
+  // anything that sticks beneath it is never covered.
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -97,23 +95,13 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         })}
       </nav>
 
-      {/* Right: panel toggles on small screens, résumé, search, GitHub */}
+      {/* Right: the project list on small screens, résumé, search, GitHub */}
       <div className="flex items-center space-x-1 sm:space-x-2">
-        {currentView === 'workbench' && (
-          <div className="flex lg:hidden items-center space-x-1">
-            {onOpenMobileSidebar && (
-              <button onClick={onOpenMobileSidebar} className={drawerButton}>
-                <List className="hidden min-[420px]:block w-3.5 h-3.5" aria-hidden="true" />
-                <span>Projects</span>
-              </button>
-            )}
-            {onOpenMobileInspector && (
-              <button onClick={onOpenMobileInspector} className={drawerButton}>
-                <Info className="hidden min-[420px]:block w-3.5 h-3.5" aria-hidden="true" />
-                <span>Details</span>
-              </button>
-            )}
-          </div>
+        {currentView === 'workbench' && onOpenMobileSidebar && (
+          <button onClick={onOpenMobileSidebar} className={`lg:hidden ${drawerButton}`}>
+            <List className="hidden min-[420px]:block w-3.5 h-3.5" aria-hidden="true" />
+            <span>Projects</span>
+          </button>
         )}
 
         {resumeAvailable ? (

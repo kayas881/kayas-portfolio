@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Project, ProjectCategory } from '../types/project';
 import { entryBadge } from '../lib/labels';
+import { DOMAIN_ORDER, projectsInDomain } from '../lib/projectOrder';
 import { 
   Folder, 
   ChevronRight, 
@@ -32,15 +33,6 @@ const DOMAIN_ICONS: Record<ProjectCategory, React.ElementType> = {
   'Data Science & ML Infrastructure': Database,
   'Open Source': GitPullRequest,
 };
-
-const DOMAIN_ORDER: ProjectCategory[] = [
-  'Full-Stack Platforms',
-  'Mobile Systems & Tools',
-  'Autonomous & AI Systems',
-  'OS & Monitoring Interfaces',
-  'Data Science & ML Infrastructure',
-  'Open Source',
-];
 
 export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
   projects,
@@ -78,13 +70,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
   // Group projects by category
   const groupedProjects = DOMAIN_ORDER.reduce<Record<ProjectCategory, Project[]>>(
     (acc, domain) => {
-      acc[domain] = projects
-        .filter((p) => p.category === domain && matchesFilter(p))
-        .sort((a, b) => {
-          if (a.id === 'dental-system-management' && b.id === 'raceos') return -1;
-          if (a.id === 'raceos' && b.id === 'dental-system-management') return 1;
-          return 0;
-        });
+      acc[domain] = projectsInDomain(projects, domain).filter(matchesFilter);
       return acc;
     },
     {} as Record<ProjectCategory, Project[]>
@@ -130,7 +116,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
       {/* Sidebar Header & Quick Filter */}
       <div className="p-3 border-hairline-b">
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xs font-semibold text-slate-200">Projects</h2>
+          <h2 className="text-sm font-semibold text-slate-200">Projects</h2>
           <div className="flex items-center gap-1">
             <button
               onClick={onToggleCollapse}
@@ -159,7 +145,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
           onChange={(e) => setFilterQuery(e.target.value)}
           placeholder="Filter by name or tech, e.g. React"
           aria-label="Filter projects by name or technology"
-          className="w-full px-2.5 py-1.5 rounded bg-obsidian border border-white/10 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-cyan/50"
+          className="w-full px-2.5 py-2 rounded bg-obsidian border border-white/10 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-cyan/50"
         />
       </div>
 
@@ -176,7 +162,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
             <div key={domain} className="space-y-1">
               <button
                 onClick={() => toggleDomain(domain)}
-                className="w-full flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/5 text-xs text-slate-300 font-medium transition-all group"
+                className="w-full flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/5 text-sm text-slate-300 font-medium transition-all group"
               >
                 <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
                   <span className="text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0">
@@ -187,9 +173,9 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                     )}
                   </span>
                   <Icon className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                  <span className="tracking-tight font-sans text-xs text-left leading-tight">{domain}</span>
+                  <span className="tracking-tight font-sans text-left leading-tight">{domain}</span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-500 px-1.5 py-0.5 rounded bg-white/5 flex-shrink-0">
+                <span className="font-mono text-xs text-slate-500 px-1.5 py-0.5 rounded bg-white/5 flex-shrink-0">
                   {domainProjects.length}
                 </span>
               </button>
@@ -210,10 +196,10 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                         }`}
                       >
                         <div className="flex-1 min-w-0 pr-2">
-                          <div className="text-xs font-medium tracking-tight leading-snug break-words text-slate-200">
+                          <div className="text-sm font-medium tracking-tight leading-snug break-words text-slate-200">
                             {project.title}
                           </div>
-                          <div className="text-[10px] font-mono text-slate-500 flex items-center gap-1.5 mt-0.5">
+                          <div className="text-xs font-mono text-slate-500 flex items-center gap-1.5 mt-0.5">
                             <span>{project.techStack.primaryLanguage}</span>
                             <span>•</span>
                             <span>{project.year}</span>
@@ -221,7 +207,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                         </div>
 
                         <span
-                          className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] border ${badge.className}`}
+                          className={`flex-shrink-0 px-1.5 py-0.5 rounded text-xs border ${badge.className}`}
                         >
                           {badge.label}
                         </span>

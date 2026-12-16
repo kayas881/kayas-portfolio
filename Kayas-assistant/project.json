@@ -16,7 +16,7 @@
     "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
     "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."
   ],
-  "evidenceNote": "Recorded walkthrough · Selected Windows tasks. Use the tool loop and perception code in the architecture view to inspect the implemented paths.",
+  "evidenceNote": "The video is a recorded walkthrough of selected Windows tasks. The tool loop and the perception code are linked under How it works.",
   "featuredPriority": 3,
   "presentationMode": "VIDEO_DEMO",
   "liveUrl": null,

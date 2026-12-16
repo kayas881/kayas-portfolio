@@ -6,17 +6,18 @@
     "slug": "race-os",
     "category": "Full-Stack Platforms",
     "tagline": "Following a sample invoice.",
-    "description": "The React dashboard and Express backend bring transactions, invoices and tax estimates into one workspace. Banking and revenue data depend on how the optional integrations are configured.",
+    "description": "A finance workspace for independent creators and freelancers. Transactions, invoices and quarterly tax estimates sit in one signed-in app, with a React front end and an Express and MongoDB back end.",
     "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
-    "contribution": "Implemented the full-stack product experience, including authenticated data flows, financial dashboards, classification assistance, tax-planning interfaces, and PDF invoice generation.",
+    "contribution": "I built the React dashboard and the Express API: sign-in, transaction views with suggested categories, client invoices with PDF export, and the tax estimate pages.",
     "areas": [
       "full-stack"
     ],
     "limitations": [
-      "Private routes require authentication.",
-      "Tax figures are estimates. Banking and revenue data depend on configured integrations."
+      "Private pages need an account, so the embedded site stops at the sign-in page. The screenshots show the signed-in screens.",
+      "Tax figures are estimates for planning, not tax advice. The summary card on the Reports page still uses a flat 25% figure, while the Tax Center and the forecast use the bracket-based calculation.",
+      "The repository has no automated tests. Continuous integration only builds the front end."
     ],
-    "evidenceNote": "Recorded application views · integration mode unverified. The source includes the invoice, tax estimate and integration paths.",
+    "evidenceNote": "The site and its API are deployed at raceos.me. I am the only user so far. Bank auto-connect is not available yet: the Plaid connection defaults to sandbox mode and sits behind a waitlist, so importing a CSV statement is the way to bring in bank data today. The YouTube connection is not running on live credentials.",
     "featuredPriority": 1,
     "presentationMode": "LIVE_EMBED",
     "liveUrl": "https://raceos.me",
@@ -65,22 +66,28 @@
     },
     "architectureHighlights": [
       {
-        "title": "Hybrid NLP & Heuristic Expense Classification",
-        "mechanism": "Tokenizes unstructured transaction strings with natural and compromise while evaluating deduction heuristics to flag business write-offs.",
-        "impact": "Provides suggested transaction categories with a manual correction path instead of treating automated labels as final.",
-        "codeReference": "financial-hub/backend/server.js"
+        "title": "One tax calculation behind the Dashboard, Tax Center and forecast",
+        "mechanism": "These pages used to disagree. A quarter's income was fed straight into the annual tax brackets, and the Dashboard read the tax-jar figure as an object when it is stored as a number, so it always showed $0. The quarterly path now multiplies the income by four, applies the brackets and divides the result back down.",
+        "impact": "Quarters with the same income now produce the same tax figure, and the three views read it from one service.",
+        "codeReference": "financial-hub/backend/services/taxCalculation.js"
       },
       {
-        "title": "Dynamic Quarterly Tax Calculation Matrix",
-        "mechanism": "Evaluates progressive federal and state tax algorithms against YTD net income and deductible write-offs in real-time.",
-        "impact": "Automates IRS quarterly filing countdowns (Q1-Q4) and dynamically isolates an automated 'Tax Jar' reserve.",
-        "codeReference": "financial-hub/frontend/src/pages/Tax.js"
+        "title": "Sign-in that does not wait for a webhook",
+        "mechanism": "Clerk handles sign-in. On the first authenticated request, the API looks up the Clerk user and creates the matching MongoDB record itself.",
+        "impact": "A new account works on its first request, even if Clerk's user-created webhook has not arrived yet. The webhook then keeps the record in step with later profile edits.",
+        "codeReference": "financial-hub/backend/middleware/auth.js"
       },
       {
-        "title": "Clerk Auth Bridge & Headless Invoice Engine",
-        "mechanism": "Deploys a custom ClerkTokenBridge for JWT propagation across shared fetch utilities and spins up headless Puppeteer instances for PDF compilation.",
-        "impact": "Decouples authentication from React component hierarchies and supports consistently formatted PDF invoices.",
-        "codeReference": "financial-hub/frontend/src/utils/api.js"
+        "title": "Bank data: CSV first, Plaid behind a waitlist",
+        "mechanism": "One Plaid request returns at most 500 transactions, so the sync asks for page after page until it has them all. The connection defaults to Plaid's sandbox, and the bank-connect button records a waitlist request instead of connecting.",
+        "impact": "The app does not present sandbox sync as ready for real bank accounts. CSV import is the route that works.",
+        "codeReference": "financial-hub/backend/services/plaidService.js"
+      },
+      {
+        "title": "Suggested categories that stay editable",
+        "mechanism": "Transaction descriptions are tokenised with the natural and compromise libraries and matched against rules for common creator income and expenses.",
+        "impact": "Each transaction gets a suggested category, and the table lets the user change it.",
+        "codeReference": "financial-hub/backend/services/categorization.js"
       }
     ],
     "media": {
@@ -92,7 +99,7 @@
         {
           "path": "raceos/Screenshot (12).png",
           "filename": "Screenshot (12).png",
-          "caption": "Primary Financial Dashboard with balance, overdue quarterly tax banner, and Tax Jar allocation.",
+          "caption": "Dashboard: cash position, a banner for an overdue quarterly tax payment, and the tax-jar reserve.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -103,7 +110,7 @@
         {
           "path": "raceos/Screenshot (13).png",
           "filename": "Screenshot (13).png",
-          "caption": "Recent transactions view with assisted categorization and summary indicators shown in the application UI.",
+          "caption": "Recent transactions with their suggested categories.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -114,7 +121,7 @@
         {
           "path": "raceos/Screenshot (14).png",
           "filename": "Screenshot (14).png",
-          "caption": "Searchable Transactions Table with deductibility flags and Plaid bank badges.",
+          "caption": "The transactions table, with search, deductible flags and the bank each row came from.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -125,7 +132,7 @@
         {
           "path": "raceos/Screenshot (15).png",
           "filename": "Screenshot (15).png",
-          "caption": "Granular Transaction Category Dropdown (Ad Revenue, Sponsorships, Equipment, Travel, Meals).",
+          "caption": "Changing a transaction's category by hand.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -136,7 +143,7 @@
         {
           "path": "raceos/Screenshot (16).png",
           "filename": "Screenshot (16).png",
-          "caption": "Connected Accounts view supporting CSV bank statement imports and Plaid Sandbox sync.",
+          "caption": "Accounts: CSV statement import, and Plaid in sandbox mode.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -147,7 +154,7 @@
         {
           "path": "raceos/Screenshot (17).png",
           "filename": "Screenshot (17).png",
-          "caption": "Invoices Ledger with PDF generation, direct email dispatch, and payment tracking.",
+          "caption": "Invoices, with PDF export, email sending and payment tracking.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -158,7 +165,7 @@
         {
           "path": "raceos/Screenshot (18).png",
           "filename": "Screenshot (18).png",
-          "caption": "Client Management directory showing total billed amounts and outstanding balances.",
+          "caption": "Clients, with the amount billed and the amount still outstanding for each.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -169,7 +176,7 @@
         {
           "path": "raceos/Screenshot (19).png",
           "filename": "Screenshot (19).png",
-          "caption": "Reports and analytics view with cash-flow charts and an application-generated tax forecast.",
+          "caption": "Reports: cash-flow charts and the tax forecast.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -180,7 +187,7 @@
         {
           "path": "raceos/Screenshot (20).png",
           "filename": "Screenshot (20).png",
-          "caption": "Creator Integrations Hub for YouTube, Twitch, Patreon, Substack, and Plaid banking.",
+          "caption": "Integrations page for YouTube, Twitch, Patreon, Substack and Plaid.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -191,7 +198,7 @@
         {
           "path": "raceos/Screenshot (21).png",
           "filename": "Screenshot (21).png",
-          "caption": "Dedicated Tax Center with YTD tax summary, Q1-Q4 due date countdowns, and IRS schedule alerts.",
+          "caption": "Tax Center: year-to-date summary and a countdown to each quarterly due date.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -202,7 +209,7 @@
         {
           "path": "raceos/Screenshot (22).png",
           "filename": "Screenshot (22).png",
-          "caption": "White-Label Branding & Notifications engine with custom business name, logo, and hex palettes.",
+          "caption": "Branding settings: business name, logo and colours for invoices.",
           "width": 1920,
           "height": 1080,
           "aspectRatio": "16:9",
@@ -220,7 +227,7 @@
     "slug": "gymnos",
     "category": "Mobile Systems & Tools",
     "tagline": "Memberships, attendance and payment records for a small gym.",
-    "description": "Built specifically for Indian fitness centre owners who manage memberships and front desks directly from their smartphones. Combines a public product landing page with a cross-platform React Native/Expo mobile app, PostgreSQL RPC concurrency safeguards, automated receipt generators, and direct APK delivery.",
+    "description": "A mobile app for owners of small gyms in India, who run memberships, attendance and payments from a phone, with a public site that introduces it. The app is built with React Native and Expo on Supabase.",
     "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
     "contribution": "I developed the owner and member workflows. Staff can save the member record first, then attach the photo separately. The app records payments and installments in a ledger.",
     "areas": [
@@ -379,7 +386,7 @@
       "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
       "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."
     ],
-    "evidenceNote": "Recorded walkthrough · Selected Windows tasks. Use the tool loop and perception code in the architecture view to inspect the implemented paths.",
+    "evidenceNote": "The video is a recorded walkthrough of selected Windows tasks. The tool loop and the perception code are linked under How it works.",
     "featuredPriority": 3,
     "presentationMode": "VIDEO_DEMO",
     "liveUrl": null,
@@ -731,7 +738,7 @@
       "Answer quality depends on the indexed material and retrieval coverage.",
       "This case has no formal evaluation of answer accuracy or latency."
     ],
-    "evidenceNote": "The existing interface demonstration shows the academic project. The historical starter is linked in the architecture view for provenance.",
+    "evidenceNote": "The video shows the interface from the diploma project. The starter it was adapted from is linked under How it works.",
     "featuredPriority": 6,
     "presentationMode": "VIDEO_DEMO",
     "liveUrl": null,

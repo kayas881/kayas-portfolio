@@ -26,6 +26,16 @@ export const entryBadge = (entry: Pick<Project, 'kind' | 'presentationMode'>) =>
     ? { label: MEDIA_LABEL[entry.presentationMode], className: mediaBadgeClass(entry.presentationMode) }
     : { label: entry.kind === 'contribution' ? 'Pull request' : 'Write-up', className: NEUTRAL_BADGE };
 
+/** How a project's status reads on its page. */
+export const STATUS_LABEL: Record<Project['status'], string> = {
+  production: 'In production',
+  'active-development': 'In development',
+  completed: 'Completed',
+  prototype: 'Prototype',
+  archived: 'Archived',
+  'in-review': 'In review',
+};
+
 /** 2026-12-16 -> 16 Dec 2026 */
 export const formatAsOf = (isoDate: string) =>
   new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-GB', {

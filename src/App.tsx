@@ -3,11 +3,11 @@ import rawProjectsData from './data/projects.generated.json';
 import { Project } from './types/project';
 import { TopTelemetryBar } from './components/TopTelemetryBar';
 import { DomainTreeSidebar } from './components/DomainTreeSidebar';
-import { ProjectStage } from './components/ProjectStage';
-import { ArchitectureInspector } from './components/ArchitectureInspector';
+import { ProjectPage } from './components/ProjectPage';
 import { SystemTopology } from './components/SystemTopology';
 import { CommandPalette } from './components/CommandPalette';
 import { RecruiterLanding } from './components/RecruiterLanding';
+import { projectsInListOrder } from './lib/projectOrder';
 
 export type PortfolioView = 'home' | 'workbench' | 'topology';
 
@@ -98,11 +98,9 @@ export function App() {
   });
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
 
-  // Mobile/Tablet responsive slide-over drawers (< 1024px)
+  // Below 1024px the project list is a slide-over drawer.
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false);
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
@@ -249,6 +247,9 @@ export function App() {
     setCurrentView('workbench');
   };
 
+  const listOrder = projectsInListOrder(projects);
+  const selectedIndex = listOrder.findIndex((item) => item.id === selectedProject.id);
+
   return (
     <div className="min-h-screen bg-obsidian text-slate-100 flex flex-col font-sans">
       {/* Header: identity, view switcher, résumé, search */}
@@ -256,24 +257,14 @@ export function App() {
         currentView={currentView}
         onViewChange={changeView}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-        onOpenMobileSidebar={() => {
-          setMobileSidebarOpen(true);
-          setMobileInspectorOpen(false);
-        }}
-        onOpenMobileInspector={() => {
-          setMobileInspectorOpen(true);
-          setMobileSidebarOpen(false);
-        }}
+        onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
       />
 
-      {/* Mobile/Tablet Backdrop Overlays (< 1024px) */}
-      {(mobileSidebarOpen || mobileInspectorOpen) && (
+      {/* Backdrop behind the project list drawer (< 1024px) */}
+      {mobileSidebarOpen && (
         <div
           className="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
-          onClick={() => {
-            setMobileSidebarOpen(false);
-            setMobileInspectorOpen(false);
-          }}
+          onClick={() => setMobileSidebarOpen(false)}
         />
       )}
 
@@ -306,30 +297,17 @@ export function App() {
 
             {/* The open project */}
             <div className="flex-1 w-full min-w-0 flex flex-col relative">
-              <ProjectStage
+              <ProjectPage
                 project={selectedProject}
+                previous={listOrder[selectedIndex - 1]}
+                next={selectedIndex >= 0 ? listOrder[selectedIndex + 1] : undefined}
+                onSelectProject={handleSelectProject}
                 onSelectLinkedProject={(projectKey) => {
                   const linked = projects.find(
                     (item) => item.id === projectKey || item.slug === projectKey
                   );
                   if (linked) handleSelectProject(linked);
                 }}
-              />
-            </div>
-
-            {/* Project details (inline on desktop, slide-over drawer on small screens) */}
-            <div
-              className={`
-                lg:sticky lg:top-14 lg:flex lg:z-20 lg:self-start
-                fixed inset-y-0 right-0 z-50 transition-transform duration-300 ease-in-out
-                ${mobileInspectorOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}
-              `}
-            >
-              <ArchitectureInspector
-                project={selectedProject}
-                isCollapsed={inspectorCollapsed && !mobileInspectorOpen}
-                onToggleCollapse={() => setInspectorCollapsed((prev) => !prev)}
-                onCloseMobile={() => setMobileInspectorOpen(false)}
               />
             </div>
           </>
