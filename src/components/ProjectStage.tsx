@@ -139,6 +139,7 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
   }, [activeTab, hasScreenshots, project.media.screenshots?.length, lightboxOpen]);
 
   const hasMedia = hasLive || hasVideo || hasScreenshots;
+  const isContribution = project.kind === 'contribution';
 
   // Tabs use the site-wide media vocabulary. Race-OS leads with screenshots (see above).
   const tabs: { id: StageTab; label: string; icon: React.ElementType }[] = [
@@ -291,14 +292,14 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
           <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-3xl">
               <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider text-slate-300">
-                <span>{project.category}</span><span className="text-slate-600">·</span><span className="text-slate-400">{project.status.replace('-', ' ')}</span><span className="text-slate-600">·</span><span className="text-slate-400">{project.year}</span>
+                <span>{project.category}</span><span className="text-slate-600">·</span><span className="text-slate-400">{project.status.replace(/-/g, ' ')}</span><span className="text-slate-600">·</span><span className="text-slate-400">{project.year}</span>
               </div>
               <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{project.title}</h1>
               <p className="mt-2 text-sm leading-6 text-slate-300">{renderLinkedCopy(project.problem || project.tagline, onSelectLinkedProject)}</p>
-              {project.contribution && <p className="mt-2 text-sm leading-6 text-slate-400"><span className="font-medium text-slate-200">Implementation:</span> {project.contribution}</p>}
+              {project.contribution && <p className="mt-2 text-sm leading-6 text-slate-400"><span className="font-medium text-slate-200">{isContribution ? 'What I did:' : 'Implementation:'}</span> {project.contribution}</p>}
             </div>
             <div className="flex flex-wrap gap-2 xl:max-w-sm xl:justify-end">
-              <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 bg-obsidian px-3 text-xs font-medium text-slate-200 hover:border-cyan-400/40"><GitBranch className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />Source repository</a>
+              <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 bg-obsidian px-3 text-xs font-medium text-slate-200 hover:border-cyan-400/40"><GitBranch className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />{isContribution ? 'Upstream repository' : 'Source repository'}</a>
               {project.artifacts?.map(({ label, url }) => (
                 <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 px-1 text-xs font-medium text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-100">
                   {label} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -574,7 +575,7 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
       {project.architectureHighlights.length > 0 && (
       <div className="border-hairline-t bg-workbench-panel/95 p-3.5 flex-shrink-0 z-10 select-text">
         <h2 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-300">
-          {project.artifacts?.length ? 'Methods and findings' : 'How it works'}
+          {isContribution ? 'The bug, the cause and the fix' : project.artifacts?.length ? 'Methods and findings' : 'How it works'}
         </h2>
 
         <div className={project.artifacts?.length ? 'mx-auto grid max-w-3xl gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-3'}>

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kayas.dev/schemas/project-schema.json",
   "title": "PortfolioProject",
-  "description": "Polymorphic, future-proof schema contract for projects in Kayas's engineering portfolio. Designed so that adding Project #8 requires zero UI code modifications—only dropping a new folder into the directory with project.json and media files.",
+  "description": "Contract for an entry in the portfolio. An entry is a project (something built) or a contribution (a change to someone else's codebase). Adding one means adding a folder with a project.json and its media files.",
   "type": "object",
   "required": [
     "id",
@@ -11,7 +11,6 @@
     "category",
     "tagline",
     "repoUrl",
-    "presentationMode",
     "featuredPriority",
     "techStack",
     "architectureHighlights",
@@ -22,6 +21,12 @@
       "type": "string",
       "description": "Unique immutable identifier matching or referencing the project directory (e.g. 'raceos', 'kayas-assistant').",
       "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "kind": {
+      "type": "string",
+      "description": "What the entry is. A contribution is a change to someone else's codebase; it may omit presentationMode and media assets.",
+      "enum": ["project", "contribution"],
+      "default": "project"
     },
     "localDirectory": {
       "type": "string",
@@ -46,7 +51,8 @@
         "Full-Stack Platforms",
         "OS & Monitoring Interfaces",
         "Data Science & ML Infrastructure",
-        "Mobile Systems & Tools"
+        "Mobile Systems & Tools",
+        "Open Source"
       ]
     },
     "tagline": {
@@ -130,7 +136,8 @@
         "active-development",
         "completed",
         "prototype",
-        "archived"
+        "archived",
+        "in-review"
       ],
       "default": "production"
     },
@@ -350,10 +357,48 @@
         },
         "additionalProperties": false
       }
+    },
+    "traction": {
+      "type": "array",
+      "description": "Evidence of use by other people (stars, forks, downloads). Every figure needs the date it was read and a public source.",
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "asOf", "sourceUrl"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "value": { "type": "string", "minLength": 1 },
+          "asOf": { "type": "string", "format": "date" },
+          "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https://" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "related": {
+      "type": "array",
+      "description": "Links to work that belongs with this entry but is not its own entry.",
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false,
   "allOf": [
+    {
+      "if": {
+        "not": {
+          "required": ["kind"],
+          "properties": { "kind": { "const": "contribution" } }
+        }
+      },
+      "then": { "required": ["presentationMode"] }
+    },
     {
       "if": {
         "properties": {

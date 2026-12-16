@@ -1,11 +1,19 @@
 export type PresentationMode = 'LIVE_EMBED' | 'VIDEO_DEMO' | 'SCREENSHOT_GALLERY';
 
+/**
+ * What an entry is. A project is something I built. A contribution is a change
+ * to someone else's codebase: it has no media of its own and is judged by the
+ * bug, the fix and its review status.
+ */
+export type EntryKind = 'project' | 'contribution';
+
 export type ProjectCategory =
   | 'Autonomous & AI Systems'
   | 'Full-Stack Platforms'
   | 'OS & Monitoring Interfaces'
   | 'Data Science & ML Infrastructure'
-  | 'Mobile Systems & Tools';
+  | 'Mobile Systems & Tools'
+  | 'Open Source';
 
 export type RecruiterArea = 'full-stack' | 'ai' | 'research' | 'infrastructure';
 
@@ -61,8 +69,26 @@ export interface ProjectResult {
   source?: string;
 }
 
+/** Evidence that people other than me use the work. Every figure carries its date and source. */
+export interface TractionItem {
+  label: string;
+  value: string;
+  /** ISO date the figure was read, e.g. 2026-12-16. */
+  asOf: string;
+  sourceUrl: string;
+}
+
+/** A link to work that belongs with this entry but is not its own entry. */
+export interface RelatedLink {
+  label: string;
+  url: string;
+  note?: string;
+}
+
 export interface Project {
   id: string;
+  /** Defaults to 'project'. */
+  kind?: EntryKind;
   localDirectory: string;
   title: string;
   slug: string;
@@ -77,16 +103,19 @@ export interface Project {
   areas?: RecruiterArea[];
   evidenceNote?: string;
   featuredPriority: number;
-  presentationMode: PresentationMode;
+  /** Required for projects. A contribution may omit it, since it has no media. */
+  presentationMode?: PresentationMode;
   liveUrl?: string | null;
   repoUrl: string;
   secondaryRepoUrl?: string | null;
   secondaryRepoLabel?: string | null;
-  status: 'production' | 'active-development' | 'completed' | 'prototype' | 'archived';
+  status: 'production' | 'active-development' | 'completed' | 'prototype' | 'archived' | 'in-review';
   year: number | string;
   techStack: TechStack;
   architectureHighlights: ArchitectureHighlight[];
   media: ProjectMedia;
   artifacts?: { label: string; url: string }[];
   results?: ProjectResult[];
+  traction?: TractionItem[];
+  related?: RelatedLink[];
 }

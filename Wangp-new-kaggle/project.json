@@ -5,9 +5,9 @@
   "slug": "wangp-kaggle-orchestrator",
   "category": "Data Science & ML Infrastructure",
   "tagline": "Making room for checkpoints on a T4.",
-  "description": "An adaptation of upstream WanGP for Kaggle T4 sessions. The new notebook puts large checkpoints in temporary storage and opens a Gradio interface.",
+  "description": "Notebooks that run upstream WanGP and ComfyUI on Kaggle T4 sessions. They put large checkpoints in temporary storage and open the interface through a tunnel.",
   "problem": "My old laptop took hours to generate an image. I wanted to try the same sort of workflows on a cloud GPU and make the setup easier to repeat.",
-  "contribution": "I adapted the original Kaggle notebook for my T4 experiments and later reduced setup to three cells. The interface, generation code and models come from their upstream projects.",
+  "contribution": "I adapted the original Kaggle notebook for my T4 experiments, set up a second notebook for ComfyUI, and later reduced the WanGP setup to three cells. The interfaces, generation code and models come from their upstream projects.",
   "areas": [
     "ai",
     "infrastructure"
@@ -16,7 +16,7 @@
     "Kaggle storage and the Gradio link are temporary.",
     "Available checkpoints and model behavior depend on the session and configuration."
   ],
-  "evidenceNote": "Recorded session · model options shown. The original WanGP-Kaggle repository had 21 GitHub stars on 4 December 2026. The updated adaptation is a separate repository.",
+  "evidenceNote": "Recorded session · model options shown. The work is spread over three repositories: the original WanGP notebook, the ComfyUI notebook and the updated WanGP notebook. Their star and fork counts are listed under Outside use with the date they were read. The screenshots are from the WanGP notebooks only. The ComfyUI notebook is shown by the ComfyUI logo because I did not record a session of it.",
   "featuredPriority": 7,
   "presentationMode": "SCREENSHOT_GALLERY",
   "liveUrl": null,
@@ -64,7 +64,7 @@
     {
       "title": "Original Kaggle adaptation",
       "mechanism": "The first version captures the T4 setup and troubleshooting I worked through.",
-      "impact": "The original repository had 21 GitHub stars as of 4 December 2026.",
+      "impact": "It has the most stars of the three repositories.",
       "codeReference": "https://github.com/kayas881/WanGP-Kaggle"
     },
     {
@@ -72,6 +72,32 @@
       "mechanism": "The updated notebook installs and launches upstream WanGP with a Gradio interface.",
       "impact": "The link is temporary and depends on the notebook session.",
       "codeReference": "https://github.com/kayas881/Wangp-new-kaggle/blob/main/wangpp.ipynb"
+    },
+    {
+      "title": "ComfyUI on the same hardware",
+      "mechanism": "A second notebook installs upstream ComfyUI and ComfyUI Manager, redirects large files to temporary storage and opens the interface through a Pinggy tunnel. Its download cell targets a Wan 2.1 Chrono Edit example.",
+      "impact": "Other workflows may need different nodes, models and more VRAM.",
+      "codeReference": "https://github.com/kayas881/comfyui-kaggle"
+    }
+  ],
+  "traction": [
+    {
+      "label": "WanGP-Kaggle (original notebook)",
+      "value": "22 stars",
+      "asOf": "2026-12-16",
+      "sourceUrl": "https://github.com/kayas881/WanGP-Kaggle"
+    },
+    {
+      "label": "comfyui-kaggle",
+      "value": "16 stars, 2 forks",
+      "asOf": "2026-12-16",
+      "sourceUrl": "https://github.com/kayas881/comfyui-kaggle"
+    },
+    {
+      "label": "Wangp-new-kaggle (updated notebook)",
+      "value": "1 star",
+      "asOf": "2026-12-16",
+      "sourceUrl": "https://github.com/kayas881/Wangp-new-kaggle"
     }
   ],
   "media": {
@@ -113,6 +139,15 @@
         "caption": "Kaggle Terminal Output generating the public Gradio live tunnel URL for instant remote browser access.",
         "width": 1916,
         "height": 918,
+        "aspectRatio": "16:9",
+        "isHero": false
+      },
+      {
+        "path": "Wangp-new-kaggle/screenshots/comfyui-logo.svg",
+        "filename": "comfyui-logo.svg",
+        "caption": "The ComfyUI logo, standing in for the ComfyUI notebook. I did not record a session of that notebook, so there is no screenshot of it.",
+        "width": 1280,
+        "height": 720,
         "aspectRatio": "16:9",
         "isHero": false
       }

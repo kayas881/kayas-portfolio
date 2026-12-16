@@ -73,6 +73,13 @@
       "codeReference": "src/voice/wake_word.py"
     }
   ],
+  "related": [
+    {
+      "label": "Kayas browser agent",
+      "url": "https://github.com/kayas881/kayas-browser-agent",
+      "note": "What came next. Controlling a whole PC needed more resources than I had, so I narrowed the idea to the browser as a research experiment."
+    }
+  ],
   "media": {
     "youtubeUrl": "https://youtu.be/nnDcUl4WiPE?si=EZhWe8QD9lbVocJ-",
     "videoWalkthroughUrl": "https://github.com/user-attachments/assets/84f3ddf8-f055-472e-9134-be1e9cbe1cfa",

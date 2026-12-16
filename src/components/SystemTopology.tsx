@@ -9,7 +9,7 @@ import {
   Database, 
   ArrowRight,
 } from 'lucide-react';
-import { MEDIA_LABEL } from '../lib/labels';
+import { entryBadge } from '../lib/labels';
 
 interface SystemTopologyProps {
   projects: Project[];
@@ -45,7 +45,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
   const techHeight = 32;
 
   const categories = Array.from(new Set(projects.map((project) => project.category)));
-  const domainColors = ['#6366F1', '#10B981', '#06B6D4', '#F59E0B', '#EC4899'];
+  const domainColors = ['#6366F1', '#10B981', '#06B6D4', '#F59E0B', '#EC4899', '#94A3B8'];
   const distributeY = (index: number, total: number, top = 80, bottom = 700) =>
     total <= 1 ? (top + bottom) / 2 : top + (index * (bottom - top)) / (total - 1);
 
@@ -398,7 +398,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
               const isDimmed = isNodeDimmed(proj.id, proj.category);
 
               // Same wording as everywhere else; green marks a live site, the rest stay neutral.
-              const badgeText = MEDIA_LABEL[proj.presentationMode];
+              const badgeText = entryBadge(proj).label;
               const badgeColor = proj.presentationMode === 'LIVE_EMBED' ? '#10B981' : '#94A3B8';
 
               return (

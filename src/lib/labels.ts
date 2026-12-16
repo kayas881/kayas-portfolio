@@ -17,6 +17,24 @@ export const LIVE_BADGE = 'bg-emerald-500/10 text-emerald-300 border-emerald-500
 export const mediaBadgeClass = (mode: PresentationMode) =>
   mode === 'LIVE_EMBED' ? LIVE_BADGE : NEUTRAL_BADGE;
 
+/**
+ * The badge shown beside an entry in lists. Projects are labelled by how they
+ * are shown; a contribution has no media, so it is labelled by what it is.
+ */
+export const entryBadge = (entry: Pick<Project, 'kind' | 'presentationMode'>) =>
+  entry.presentationMode
+    ? { label: MEDIA_LABEL[entry.presentationMode], className: mediaBadgeClass(entry.presentationMode) }
+    : { label: entry.kind === 'contribution' ? 'Pull request' : 'Write-up', className: NEUTRAL_BADGE };
+
+/** 2026-12-16 -> 16 Dec 2026 */
+export const formatAsOf = (isoDate: string) =>
+  new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
 type StackKey = keyof Pick<Project['techStack'], 'frontend' | 'backend' | 'aiData' | 'infrastructure'>;
 
 /** The four groups a project's stack is listed under, in display order. */

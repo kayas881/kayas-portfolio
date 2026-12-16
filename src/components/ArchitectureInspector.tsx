@@ -1,6 +1,6 @@
 import React from 'react';
 import { Project } from '../types/project';
-import { STACK_GROUPS } from '../lib/labels';
+import { formatAsOf, STACK_GROUPS } from '../lib/labels';
 import { GitBranch, ExternalLink, ChevronRight, ChevronLeft, X } from 'lucide-react';
 
 interface ArchitectureInspectorProps {
@@ -116,6 +116,42 @@ export const ArchitectureInspector: React.FC<ArchitectureInspectorProps> = ({
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* Use by other people. Each figure links to where it was read. */}
+        {project.traction && project.traction.length > 0 && (
+          <div className="space-y-2">
+            <h3 className={sectionHeading}>Outside use</h3>
+            <ul className="space-y-1.5">
+              {project.traction.map(({ label, value, asOf, sourceUrl }) => (
+                <li key={`${label}-${sourceUrl}`} className="p-2.5 rounded bg-obsidian border border-white/5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-cyan-300 underline decoration-cyan-400/30 underline-offset-2 hover:text-cyan-100">
+                      {label}
+                    </a>
+                    <span className="flex-shrink-0 font-medium text-slate-200">{value}</span>
+                  </div>
+                  <div className="mt-1 text-[10px] text-slate-500">Read {formatAsOf(asOf)}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {project.related && project.related.length > 0 && (
+          <div className="space-y-2">
+            <h3 className={sectionHeading}>Related work</h3>
+            <ul className="space-y-1.5">
+              {project.related.map(({ label, url, note }) => (
+                <li key={url} className="p-2.5 rounded bg-obsidian border border-white/5">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-cyan-300 underline decoration-cyan-400/30 underline-offset-2 hover:text-cyan-100">
+                    {label} <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                  {note && <p className="mt-1 leading-relaxed text-slate-400">{note}</p>}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

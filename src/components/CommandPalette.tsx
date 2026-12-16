@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Project } from '../types/project';
 import type { PortfolioView } from '../App';
 import { profile } from '../data/profile';
-import { LIVE_BADGE, MEDIA_LABEL, NEUTRAL_BADGE, STACK_GROUPS } from '../lib/labels';
+import { entryBadge, NEUTRAL_BADGE, STACK_GROUPS } from '../lib/labels';
 import {
   Search,
   Globe,
@@ -15,6 +15,7 @@ import {
   Home,
   FileText,
   Mail,
+  GitPullRequest,
 } from 'lucide-react';
 
 interface CommandPaletteProps {
@@ -104,15 +105,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   ];
 
   // 2. Projects
-  const projectItems: ActionItem[] = projects.map((p) => ({
-    id: `proj-${p.id}`,
-    title: p.title,
-    subtitle: `${p.category} · ${p.tagline}`,
-    badge: MEDIA_LABEL[p.presentationMode],
-    badgeColor: p.presentationMode === 'LIVE_EMBED' ? LIVE_BADGE : undefined,
-    icon: MEDIA_ICON[p.presentationMode],
-    onSelect: run(() => onSelectProject(p)),
-  }));
+  const projectItems: ActionItem[] = projects.map((p) => {
+    const badge = entryBadge(p);
+    return {
+      id: `proj-${p.id}`,
+      title: p.title,
+      subtitle: `${p.category} · ${p.tagline}`,
+      badge: badge.label,
+      badgeColor: badge.className,
+      icon: p.presentationMode ? MEDIA_ICON[p.presentationMode] : GitPullRequest,
+      onSelect: run(() => onSelectProject(p)),
+    };
+  });
 
   // 3. Technologies, one entry per project that uses each (shown only while searching)
   const techItems: ActionItem[] = projects.flatMap((p) =>

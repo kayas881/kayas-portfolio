@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Project, ProjectCategory } from '../types/project';
-import { MEDIA_LABEL, mediaBadgeClass } from '../lib/labels';
+import { entryBadge } from '../lib/labels';
 import { 
   Folder, 
   ChevronRight, 
@@ -11,6 +11,7 @@ import {
   Smartphone,
   Activity,
   Database,
+  GitPullRequest,
   X
 } from 'lucide-react';
 
@@ -29,6 +30,7 @@ const DOMAIN_ICONS: Record<ProjectCategory, React.ElementType> = {
   'Autonomous & AI Systems': Cpu,
   'OS & Monitoring Interfaces': Activity,
   'Data Science & ML Infrastructure': Database,
+  'Open Source': GitPullRequest,
 };
 
 const DOMAIN_ORDER: ProjectCategory[] = [
@@ -37,6 +39,7 @@ const DOMAIN_ORDER: ProjectCategory[] = [
   'Autonomous & AI Systems',
   'OS & Monitoring Interfaces',
   'Data Science & ML Infrastructure',
+  'Open Source',
 ];
 
 export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
@@ -195,6 +198,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                 <div className="pl-3.5 space-y-1 border-l border-white/5 ml-3">
                   {domainProjects.map((project) => {
                     const isSelected = project.id === selectedProject.id;
+                    const badge = entryBadge(project);
                     return (
                       <button
                         key={project.id}
@@ -217,9 +221,9 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                         </div>
 
                         <span
-                          className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] border ${mediaBadgeClass(project.presentationMode)}`}
+                          className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] border ${badge.className}`}
                         >
-                          {MEDIA_LABEL[project.presentationMode]}
+                          {badge.label}
                         </span>
                       </button>
                     );

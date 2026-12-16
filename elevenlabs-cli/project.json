@@ -1,0 +1,131 @@
+{
+  "id": "elevenlabs-cli",
+  "kind": "contribution",
+  "localDirectory": "elevenlabs-cli",
+  "title": "ElevenLabs CLI: dry-run fix",
+  "slug": "elevenlabs-cli-dry-run",
+  "category": "Open Source",
+  "tagline": "A dry run that created a real agent.",
+  "description": "A bug report and a pull request for the ElevenLabs command-line tool, which is written in Rust. The pull request makes the add commands honour the dry-run flag.",
+  "problem": "The ElevenLabs CLI lists a --dry-run flag that validates a request without sending it. On agents add the flag was accepted and ignored, so a dry run created a real agent on the account.",
+  "contribution": "I reproduced the bug on version 1.17.1, traced it to how the three add commands are registered, and opened a pull request with the fix and six integration tests. The pull request is open and no maintainer has reviewed it yet.",
+  "areas": [
+    "infrastructure"
+  ],
+  "limitations": [
+    "The pull request is open and unreviewed, so the fix is not in a released version.",
+    "The same issue describes an ordering problem: a real agents add creates the agent before writing its local config, so a failed write leaves an agent with no config. I left that for a follow-up because it changes normal behaviour.",
+    "I tested on Windows 11 only. Nine tests fail there on the main branch as well, before and after this change."
+  ],
+  "evidenceNote": "Status read from GitHub on 16 December 2026: pull request #237 is open and awaiting review, issue #234 is open, and issue #235 is closed. An automated reviewer has commented on the pull request; no maintainer has. I prepared the pull request with Claude Code, as its description says. The two screenshots are crops of issue #235 as GitHub showed it. They are proof of the closed docs issue, not of the pull request, which is still unreviewed.",
+  "featuredPriority": 9,
+  "liveUrl": null,
+  "repoUrl": "https://github.com/elevenlabs/cli",
+  "status": "in-review",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "Rust",
+    "frontend": [],
+    "backend": [
+      "Rust",
+      "clap"
+    ],
+    "aiData": [],
+    "infrastructure": [
+      "wiremock",
+      "Cargo test",
+      "Clippy"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "The bug",
+      "mechanism": "On CLI 1.17.1, running agents add with --dry-run exited with code 0 and created a real agent. Fetching that agent ID afterwards returned it.",
+      "impact": "I reported it as issue #234 with the steps to reproduce.",
+      "codeReference": "https://github.com/elevenlabs/cli/issues/234"
+    },
+    {
+      "title": "The cause",
+      "mechanism": "The three add commands were registered with a helper that never sees the tool's global flags. The push and pull commands use a different helper that does, which is why --dry-run already worked there.",
+      "impact": "tools add and tests add had the same fault.",
+      "codeReference": "https://github.com/elevenlabs/cli/pull/237/files"
+    },
+    {
+      "title": "The fix",
+      "mechanism": "Each add command is now registered the way push and pull are. Its handler checks the dry-run flag after validating the input and before any API call or file write, then prints what it would create.",
+      "impact": "The --help output of all three commands is byte-identical before and after.",
+      "codeReference": "https://github.com/elevenlabs/cli/pull/237/files"
+    },
+    {
+      "title": "The tests",
+      "mechanism": "Six integration tests run the real binary against a mock server. Three check that a dry run sends nothing and writes nothing. Two check that a malformed registry file still fails a dry run. One control shows that a normal run does create the agent.",
+      "impact": "With the source change reverted, the three dry-run tests fail.",
+      "codeReference": "https://github.com/elevenlabs/cli/pull/237/files"
+    },
+    {
+      "title": "A documentation fix on the way",
+      "mechanism": "The CLI docs listed a --skip-upload option for agents add that the tool rejects. I reported it as issue #235.",
+      "impact": "A maintainer removed the option from the docs the same day.",
+      "codeReference": "https://github.com/elevenlabs/cli/issues/235"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "elevenlabs-cli/screenshots/issue-235-closed.png",
+        "filename": "issue-235-closed.png",
+        "caption": "Issue #235 on GitHub: a maintainer confirms the option was removed from the docs and closes the issue as completed.",
+        "width": 822,
+        "height": 328,
+        "aspectRatio": "5:2",
+        "isHero": true
+      },
+      {
+        "path": "elevenlabs-cli/screenshots/issue-235-report.png",
+        "filename": "issue-235-report.png",
+        "caption": "Issue #235 on GitHub: my report that the docs list an option the CLI rejects, with the command that reproduces it.",
+        "width": 822,
+        "height": 490,
+        "aspectRatio": "5:3",
+        "isHero": false
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "Pull request #237",
+      "url": "https://github.com/elevenlabs/cli/pull/237"
+    },
+    {
+      "label": "Issue #234",
+      "url": "https://github.com/elevenlabs/cli/issues/234"
+    },
+    {
+      "label": "Issue #235",
+      "url": "https://github.com/elevenlabs/cli/issues/235"
+    }
+  ],
+  "results": [
+    {
+      "label": "Review status",
+      "value": "Open, awaiting review",
+      "method": "GitHub pull request #237",
+      "conditions": "read 16 December 2026"
+    },
+    {
+      "label": "Change size",
+      "value": "+304 / −42 lines in 5 files",
+      "method": "GitHub pull request #237",
+      "conditions": "read 16 December 2026"
+    },
+    {
+      "label": "New tests",
+      "value": "6 integration tests",
+      "method": "tests/add_dry_run_test.rs in the pull request"
+    }
+  ]
+}

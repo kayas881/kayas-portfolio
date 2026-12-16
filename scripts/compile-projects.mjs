@@ -54,6 +54,9 @@ const validProjects = [];
 const seenIds = new Set();
 const seenSlugs = new Set();
 const validRecruiterAreas = new Set(['full-stack', 'ai', 'research', 'infrastructure']);
+const validKinds = new Set(['project', 'contribution']);
+const isHttpsUrl = (value) => typeof value === 'string' && value.startsWith('https://') && URL.canParse(value);
+const isIsoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
 for (const entry of entries) {
   if (!entry.isDirectory() || IGNORED_DIRS.has(entry.name)) {
@@ -77,7 +80,6 @@ for (const entry of entries) {
       'category',
       'tagline',
       'repoUrl',
-      'presentationMode',
       'featuredPriority',
       'techStack',
       'architectureHighlights',
@@ -87,6 +89,18 @@ for (const entry of entries) {
     const missing = required.filter((field) => project[field] === undefined);
     if (missing.length > 0) {
       console.error(`[compile-projects] ❌ Project in "${entry.name}" missing required fields: ${missing.join(', ')}`);
+      continue;
+    }
+
+    const kind = project.kind ?? 'project';
+    if (!validKinds.has(kind)) {
+      console.error(`[compile-projects] ❌ Unknown kind "${project.kind}" in "${entry.name}"`);
+      continue;
+    }
+
+    // A contribution to someone else's codebase has no media of its own.
+    if (kind === 'project' && project.presentationMode === undefined) {
+      console.error(`[compile-projects] ❌ Project in "${entry.name}" missing required fields: presentationMode`);
       continue;
     }
 
@@ -115,6 +129,21 @@ for (const entry of entries) {
 
     if (project.results && (!Array.isArray(project.results) || project.results.some((result) => !result.label || !result.value || !result.method))) {
       console.error(`[compile-projects] Every measured result in "${entry.name}" requires label, value, and method`);
+      continue;
+    }
+
+    // A usage figure without a date and a source cannot be checked, so it is rejected.
+    if (project.traction !== undefined && (!Array.isArray(project.traction) || project.traction.some((item) =>
+      !item?.label || !item.value || !isIsoDate(item.asOf) || !isHttpsUrl(item.sourceUrl)
+    ))) {
+      console.error(`[compile-projects] ❌ Every traction figure in "${entry.name}" requires label, value, asOf (YYYY-MM-DD) and an HTTPS sourceUrl`);
+      continue;
+    }
+
+    if (project.related !== undefined && (!Array.isArray(project.related) || project.related.some((item) =>
+      !item?.label || !isHttpsUrl(item.url)
+    ))) {
+      console.error(`[compile-projects] ❌ Every related link in "${entry.name}" requires a label and an HTTPS url`);
       continue;
     }
 
@@ -185,7 +214,7 @@ for (const entry of entries) {
     };
 
     validProjects.push(normalizedProject);
-    console.log(`[compile-projects] ✓ Ingested "${project.title}" (${project.presentationMode}) - ${processedScreenshots.length} screenshots`);
+    console.log(`[compile-projects] ✓ Ingested "${project.title}" (${project.presentationMode ?? kind}) - ${processedScreenshots.length} screenshots`);
   } catch (err) {
     console.error(`[compile-projects] ❌ Failed to parse project.json in "${entry.name}": ${err.message}`);
   }
