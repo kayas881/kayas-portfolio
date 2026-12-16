@@ -49,6 +49,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const selectedItemRef = useRef<HTMLButtonElement>(null);
+  // Set by the arrow keys only. Scrolling on hover would drag the list under the pointer.
+  const movedByKeyboardRef = useRef(false);
+  const domainCount = new Set(projects.map((p) => p.category)).size;
 
   // Focus input on open
   useEffect(() => {
@@ -113,7 +117,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     id: 'preset-topology',
     type: 'preset',
     title: 'Open System Topology Graph',
-    subtitle: 'Explore interactive node-and-edge network linking 5 domains and 7 codebases',
+    subtitle: `Explore interactive node-and-edge network linking ${domainCount} domains and ${projects.length} projects`,
     badge: 'VIEW',
     badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
     icon: Network,
@@ -203,9 +207,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
       if (e.key === 'ArrowDown') {
         e.preventDefault();
+        movedByKeyboardRef.current = true;
         setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredItems.length));
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
+        movedByKeyboardRef.current = true;
         setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % Math.max(1, filteredItems.length));
       } else if (e.key === 'Enter') {
         e.preventDefault();
@@ -221,13 +227,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, filteredItems, selectedIndex, onClose]);
 
+  // Keep the keyboard selection visible when arrowing past the edge of the list.
+  useEffect(() => {
+    if (!isOpen || !movedByKeyboardRef.current) return;
+    movedByKeyboardRef.current = false;
+    selectedItemRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [isOpen, selectedIndex]);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4 select-none">
-      <div 
-        className="w-full max-w-2xl bg-workbench-panel border border-white/15 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in fade-in zoom-in-95 duration-150"
+    <div
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4 select-none"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-2xl bg-workbench-panel border border-white/15 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search projects and stack"
       >
         {/* Search Input Bar */}
         <div className="h-14 border-hairline-b px-4 flex items-center gap-3 bg-obsidian">
@@ -275,6 +294,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               return (
                 <button
                   key={item.id}
+                  ref={isSelected ? selectedItemRef : undefined}
                   onClick={() => item.onSelect()}
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`w-full flex items-center justify-between p-2.5 rounded-lg text-left transition-all font-mono ${

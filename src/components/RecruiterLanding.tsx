@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -67,11 +67,15 @@ const selectedCards = [
 
 const moreProjects = [
   { id: 'gymnos', title: 'Gymnos', summary: 'Gym operations and a hackathon voice logger' },
+  { id: 'raceos', title: 'Race-OS', summary: 'Transactions, invoices and tax estimates for creators' },
   { id: 'wangp-kaggle', title: 'WanGP on Kaggle', summary: 'An upstream adaptation for T4 sessions' },
   { id: 'college-chatbot', title: 'College Assistant Chatbot', summary: 'Diploma project adapting a PDF chatbot starter' },
 ];
 
-const pathPanel = 'min-w-0 scroll-mt-20 rounded-2xl border border-white/10 bg-workbench-panel p-5 sm:p-6';
+// `landing-target` marks a panel that an in-page link can jump to. The panels
+// sit side by side near the end of the page, so the one that was asked for is
+// outlined on arrival (see index.css).
+const pathPanel = 'landing-target min-w-0 scroll-mt-20 rounded-2xl border border-white/10 bg-workbench-panel p-5 sm:p-6';
 const pathHeading = 'text-xl font-semibold tracking-tight text-white';
 const pathCopy = 'mt-2 text-sm leading-6 text-slate-300';
 const pathLink = 'text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100';
@@ -88,11 +92,20 @@ export function RecruiterLanding({
   const byId = new Map(projects.map((project) => [project.id, project]));
   const visibleProjects = projects.filter((project) => area === 'all' || project.areas?.includes(area));
 
+  // Project links keep a real href (new tab, copy link) but an ordinary click
+  // switches view in place instead of reloading the site.
+  const openInPlace = (project: Project) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onSelectProject(project);
+  };
+
   const projectLink = (id: string, label: string) => {
     const project = byId.get(id);
     if (!project) return null;
     return (
-      <a href={projectHref(project)} className={pathLink}>
+      <a href={projectHref(project)} onClick={openInPlace(project)} className={pathLink}>
         {label}
       </a>
     );
@@ -100,14 +113,6 @@ export function RecruiterLanding({
 
   return (
     <main className="landing-shell min-w-0 flex-1 bg-obsidian-deep">
-      <nav aria-label="Portfolio sections" className="border-hairline-b bg-workbench-panel/60">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-3 text-sm sm:px-8 lg:px-12">
-          <a className={pathLink} href="#featured-work">Work</a>
-          <a className={pathLink} href="#experience">Experience</a>
-          <a className={pathLink} href="#experiments">Experiments</a>
-          <a className={pathLink} href="#contact">Contact</a>
-        </div>
-      </nav>
       <section className="relative overflow-hidden border-hairline-b">
         <div className="landing-grid absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-16">
@@ -172,8 +177,7 @@ export function RecruiterLanding({
           {selectedCards.map((card) => {
             const project = byId.get(card.id);
             if (!project) return null;
-            const hero = card.id === 'dental-system-management' ? undefined
-              : project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+            const hero = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
             return (
               <article key={card.id} className={`group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30 ${card.wide ? 'lg:col-span-3' : ''}`}>
                 <button onClick={() => onSelectProject(project)} className={`flex h-full w-full flex-col text-left ${card.wide ? 'md:flex-row md:items-center' : ''}`}>
@@ -195,14 +199,14 @@ export function RecruiterLanding({
           })}
         </div>
 
-        <ul className="mt-6 grid gap-3 md:grid-cols-3" aria-label="More work">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="More work">
           {moreProjects.map(({ id, title, summary }) => {
             const project = byId.get(id);
             if (!project) return null;
             const thumb = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
             return (
               <li key={id} className="min-w-0">
-                <a href={projectHref(project)} className="group flex h-full items-center gap-3 rounded-xl border border-white/10 bg-workbench-panel/60 p-3 transition hover:border-cyan-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                <a href={projectHref(project)} onClick={openInPlace(project)} className="group flex h-full items-center gap-3 rounded-xl border border-white/10 bg-workbench-panel/60 p-3 transition hover:border-cyan-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                   {thumb?.webPath && (
                     <img src={thumb.webPath} alt="" className="aspect-video w-16 shrink-0 rounded border border-white/10 bg-obsidian object-cover object-top" loading="lazy" />
                   )}
@@ -274,7 +278,7 @@ export function RecruiterLanding({
           <div className="mt-4 text-sm">{projectLink('dental-system-management', 'Completed dental lab project')}</div>
         </section>
       </div>
-      <footer id="contact" className="scroll-mt-20 border-hairline-t">
+      <footer id="contact" className="landing-target scroll-mt-20 border-hairline-t">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-6 text-sm sm:px-8 lg:px-12">
           <a href={profile.contactHref} className="landing-secondary-action"><Mail className="h-4 w-4" /> Tell me about your workflow</a>
           <a href="https://www.linkedin.com/in/ayan-salmani-aa8a9a27b" target="_blank" rel="noreferrer" className={pathLink}>LinkedIn <ExternalLink className="inline h-3.5 w-3.5" aria-hidden="true" /></a>

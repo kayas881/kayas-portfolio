@@ -146,6 +146,11 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
 
   const currentScreenshot: Screenshot | undefined = project.media.screenshots?.[activeScreenshotIdx];
 
+  // A hosted video shows a black frame until it starts. Use the project's
+  // cover image or lead screenshot as the still.
+  const heroScreenshot = project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+  const videoPoster = project.media.coverImage?.webPath ?? heroScreenshot?.webPath;
+
   const selectTab = (tab: StageTab) => {
     setActiveTab(tab);
     if (typeof window !== 'undefined') {
@@ -213,7 +218,7 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
   return (
     <section className="w-full min-w-0 max-w-full overflow-x-clip bg-obsidian">
       {/* Stage Header: Tabs & Viewport Controls */}
-      <div className="min-h-12 bg-workbench-panel border-hairline-b px-3 py-2 flex items-center justify-between gap-2 z-10 flex-shrink-0 sticky top-14">
+      <div className="min-h-12 bg-workbench-panel border-hairline-b px-3 py-2 flex items-center justify-between gap-2 z-10 flex-shrink-0 sticky top-[var(--header-h,3.5rem)]">
         <div className="flex min-w-0 items-center space-x-1 overflow-x-auto sm:space-x-2">
           {/* If Race-OS, render Screenshots first, then Live tab */}
           {project.id === 'raceos' && hasScreenshots && (
@@ -502,6 +507,8 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
                 ) : project.media.videoWalkthroughUrl ? (
                   <video
                     src={project.media.videoWalkthroughUrl}
+                    poster={videoPoster}
+                    preload="metadata"
                     controls
                     autoPlay={false}
                     className="w-full h-full object-contain bg-black"
@@ -752,7 +759,8 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
         )}
       </div>
 
-      {/* TECHNICAL ARCHITECTURE WALKTHROUGH CARDS (BELOW STAGE - ZERO TRUNCATION & EXPOSED CODE REFERENCES) */}
+      {/* Implementation highlights. Omitted when a project lists none. */}
+      {project.architectureHighlights.length > 0 && (
       <div className="border-hairline-t bg-workbench-panel/95 p-3.5 flex-shrink-0 z-10 select-text">
         <div className="flex items-center justify-between mb-2.5">
           <div className="flex items-center gap-2">
@@ -821,6 +829,7 @@ export const ProjectStage: React.FC<ProjectStageProps> = ({ project, onSelectLin
           ))}
         </div>
       </div>
+      )}
 
       {/* Full-Screen Lightbox Modal */}
       {lightboxOpen && currentScreenshot && (

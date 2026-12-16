@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import rawProjectsData from './data/projects.generated.json';
 import { Project } from './types/project';
 import { TopTelemetryBar } from './components/TopTelemetryBar';
@@ -57,6 +57,40 @@ export function parseUrlState(projects: Project[]): ParsedUrlState {
   return { view, project };
 }
 
+/** Jump without animation, even though in-page links scroll smoothly. */
+function jumpTo(top: number) {
+  window.scrollTo({ top, left: 0, behavior: 'instant' });
+}
+
+/**
+ * Restore a saved scroll position. Lazy images can leave the page too short
+ * for a moment, so keep trying until the document is tall enough.
+ */
+function restoreScroll(top: number) {
+  let attempts = 0;
+  const step = () => {
+    jumpTo(top);
+    const reachable = document.documentElement.scrollHeight - window.innerHeight;
+    if (reachable < top && attempts++ < 40) requestAnimationFrame(step);
+  };
+  step();
+}
+
+/** Scroll to the element named by the URL hash, again once images have loaded. */
+function scrollToHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!document.getElementById(id)) return;
+  // The section did not exist when the browser first read the URL, so it never
+  // became the `:target`. Re-apply the same hash (no new history entry) so the
+  // arrival outline in index.css applies on a direct visit too.
+  window.location.replace(window.location.hash);
+  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  scroll();
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', scroll, { once: true });
+  }
+}
+
 export function App() {
   const projects = rawProjectsData as Project[];
 
@@ -78,7 +112,28 @@ export function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [dossierOpen, setDossierOpen] = useState(false);
 
-  // Synchronize state changes to URL query parameters via window.history.replaceState without reloading
+  // History bookkeeping. A view or project change the visitor makes adds a
+  // history entry, so Back returns to the previous view. The first render and
+  // Back/Forward themselves must not add one.
+  const viewRef = useRef<PortfolioView>(currentView);
+  viewRef.current = currentView;
+  const replaceNextUrlRef = useRef(true);
+  const homeScrollRef = useRef(0);
+  const pendingScrollRef = useRef<number | 'hash' | null>(
+    typeof window !== 'undefined' && currentView === 'home' && window.location.hash ? 'hash' : null
+  );
+
+  const beginNavigation = () => {
+    replaceNextUrlRef.current = false;
+    if (viewRef.current === 'home') homeScrollRef.current = window.scrollY;
+  };
+
+  const changeView = (view: PortfolioView) => {
+    beginNavigation();
+    setCurrentView(view);
+  };
+
+  // Keep the URL in step with the current view and project without reloading.
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -116,10 +171,14 @@ export function App() {
     const hash = currentView === 'home' ? window.location.hash : '';
     const newUrl = `${window.location.pathname}${newQuery}${hash}`;
 
-    // Guard against redundant replaceState calls
     if (window.location.search !== newQuery || window.location.hash !== hash) {
-      window.history.replaceState(null, '', newUrl);
+      if (replaceNextUrlRef.current) {
+        window.history.replaceState(null, '', newUrl);
+      } else {
+        window.history.pushState(null, '', newUrl);
+      }
     }
+    replaceNextUrlRef.current = false;
   }, [currentView, selectedProject.id, selectedProject.slug]);
 
   useEffect(() => {
@@ -132,21 +191,39 @@ export function App() {
     }
   }, [currentView, selectedProject.title]);
 
-  // Each primary view is a document-level destination. Reset the document
-  // position so switching from a scrolled landing page never opens a project
-  // halfway down its media or leaves the topology canvas out of view.
+  // Each primary view is a document-level destination, so a new view opens at
+  // the top. Two exceptions: a section link such as /#experience opens at that
+  // section, and Back to the overview returns to where the visitor left it.
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    const pending = pendingScrollRef.current;
+    // Cleared after this tick so React's development double-run sees it too.
+    queueMicrotask(() => {
+      pendingScrollRef.current = null;
+    });
+
+    if (pending === 'hash') {
+      scrollToHash();
+    } else if (typeof pending === 'number') {
+      restoreScroll(pending);
+    } else {
+      jumpTo(0);
+    }
   }, [currentView, selectedProject.id]);
 
-  // Bi-directional PopState listener for Browser Back/Forward navigation
+  // Browser Back/Forward
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const handlePopState = () => {
       const parsed = parseUrlState(projects);
+      replaceNextUrlRef.current = true;
+      if (parsed.view === 'home' && viewRef.current !== 'home') {
+        pendingScrollRef.current = window.location.hash ? 'hash' : homeScrollRef.current;
+      }
       setCurrentView(parsed.view);
-      setSelectedProject(parsed.project);
+      // Only a project URL names a project. Keep the last one otherwise, so
+      // reopening the workbench shows what the visitor was reading.
+      if (parsed.view === 'workbench') setSelectedProject(parsed.project);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -166,12 +243,14 @@ export function App() {
   }, []);
 
   const handleSelectProject = (project: Project) => {
+    beginNavigation();
     setSelectedProject(project);
     setCurrentView('workbench');
     setMobileSidebarOpen(false); // auto-close mobile left drawer on selection
   };
 
   const handleSelectFromTopology = (project: Project) => {
+    beginNavigation();
     setSelectedProject(project);
     setCurrentView('workbench');
   };
@@ -183,7 +262,7 @@ export function App() {
       {/* Top Telemetry & Global Controls */}
       <TopTelemetryBar
         currentView={currentView}
-        onViewChange={setCurrentView}
+        onViewChange={changeView}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenDossier={() => setDossierOpen(true)}
         projectCount={projects.length}
@@ -215,8 +294,8 @@ export function App() {
           <RecruiterLanding
             projects={projects}
             onSelectProject={handleSelectProject}
-            onOpenWorkbench={() => setCurrentView('workbench')}
-            onOpenTopology={() => setCurrentView('topology')}
+            onOpenWorkbench={() => changeView('workbench')}
+            onOpenTopology={() => changeView('topology')}
           />
         ) : currentView === 'workbench' ? (
           <>
@@ -282,7 +361,7 @@ export function App() {
         onClose={() => setCommandPaletteOpen(false)}
         projects={projects}
         onSelectProject={handleSelectProject}
-        onSwitchView={setCurrentView}
+        onSwitchView={changeView}
         onOpenDossier={() => setDossierOpen(true)}
       />
 
@@ -292,7 +371,7 @@ export function App() {
         onClose={() => setDossierOpen(false)}
         projects={projects}
         onSelectProject={handleSelectProject}
-        onSwitchView={setCurrentView}
+        onSwitchView={changeView}
       />
     </div>
   );

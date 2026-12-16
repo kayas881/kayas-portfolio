@@ -75,7 +75,8 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
   ];
   const techMatchers: Record<string, (project: Project) => boolean> = {
     'tech-react': (project) => /react|next\.js|expo/.test(allTech(project)),
-    'tech-postgres': (project) => /postgres|supabase|prisma/.test(allTech(project)),
+    // Prisma is an ORM and says nothing about the database behind it (Saral Watch uses MySQL).
+    'tech-postgres': (project) => /postgres|supabase/.test(allTech(project)),
     'tech-typescript': (project) => /typescript/.test(allTech(project)),
     'tech-python': (project) => /python|fastapi|jupyter/.test(allTech(project)),
     'tech-ai': (project) => project.techStack.aiData.length > 0,

@@ -61,17 +61,26 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
     }));
   };
 
+  // The filter searches everything a visitor might type: the project's name,
+  // its domain, and every technology listed in its stack.
+  const query = filterQuery.trim().toLowerCase();
+  const matchesFilter = (p: Project) =>
+    query === '' ||
+    [
+      p.title,
+      p.category,
+      p.techStack.primaryLanguage,
+      ...p.techStack.frontend,
+      ...p.techStack.backend,
+      ...p.techStack.aiData,
+      ...p.techStack.infrastructure,
+    ].some((value) => value.toLowerCase().includes(query));
+
   // Group projects by category
   const groupedProjects = DOMAIN_ORDER.reduce<Record<ProjectCategory, Project[]>>(
     (acc, domain) => {
       acc[domain] = projects
-        .filter(
-          (p) =>
-            p.category === domain &&
-            (filterQuery === '' ||
-              p.title.toLowerCase().includes(filterQuery.toLowerCase()) ||
-              p.techStack.primaryLanguage.toLowerCase().includes(filterQuery.toLowerCase()))
-        )
+        .filter((p) => p.category === domain && matchesFilter(p))
         .sort((a, b) => {
           if (a.id === 'dental-system-management' && b.id === 'raceos') return -1;
           if (a.id === 'raceos' && b.id === 'dental-system-management') return 1;
@@ -184,7 +193,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
       <div className="flex-1 overflow-y-auto p-2 space-y-3">
         {DOMAIN_ORDER.map((domain) => {
           const domainProjects = groupedProjects[domain] || [];
-          if (domainProjects.length === 0 && filterQuery !== '') return null;
+          if (domainProjects.length === 0 && query !== '') return null;
 
           const isDomainCollapsed = collapsedDomains[domain];
           const Icon = DOMAIN_ICONS[domain] || Folder;

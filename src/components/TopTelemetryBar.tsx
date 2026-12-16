@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Terminal, Network, Search, Activity, Briefcase, SlidersHorizontal, Code2, Home, Download } from 'lucide-react';
 import type { PortfolioView } from '../App';
 import { isResumeAvailable, profile } from '../data/profile';
@@ -27,6 +27,21 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
   const isMac = typeof window !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
   const shortcutKey = isMac ? '⌘K' : 'Ctrl+K';
   const [resumeAvailable, setResumeAvailable] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // The header wraps to two rows on narrow screens. Publish its real height so
+  // bars that stick beneath it (the project media tabs) are never covered.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const publish = () => {
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    };
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,7 +54,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
   }, []);
 
   return (
-    <header className="min-h-14 bg-workbench-panel/90 glass-panel border-hairline-b sticky top-0 z-50 px-2 sm:px-4 flex flex-wrap items-center justify-between gap-1 py-1 sm:gap-3 select-none">
+    <header ref={headerRef} className="min-h-14 bg-workbench-panel/90 glass-panel border-hairline-b sticky top-0 z-50 px-2 sm:px-4 flex flex-wrap items-center justify-between gap-1 py-1 sm:gap-3 select-none">
       {/* Left: Identity & Status Telemetry */}
       <div className="flex items-center space-x-4">
         <button onClick={() => onViewChange('home')} aria-label="Return to portfolio overview" className="flex items-center space-x-2.5 text-left" title="Return to portfolio overview">
@@ -71,11 +86,11 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Global View Switcher */}
-      <div className="hidden sm:flex items-center bg-obsidian/80 border border-white/10 p-0.5 rounded-lg">
+      {/* Center: global view switcher. On phones it takes its own row under the header. */}
+      <nav aria-label="Views" className="order-last flex w-full items-center justify-center bg-obsidian/80 border border-white/10 p-0.5 rounded-lg sm:order-none sm:w-auto">
         <button
           onClick={() => onViewChange('home')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+          className={`flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 rounded-md text-xs font-medium transition-all sm:flex-none sm:px-3 ${
             currentView === 'home'
               ? 'bg-workbench-card text-white shadow-sm border border-white/10'
               : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
@@ -87,7 +102,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         </button>
         <button
           onClick={() => onViewChange('workbench')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+          className={`flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 rounded-md text-xs font-medium transition-all sm:flex-none sm:px-3 ${
             currentView === 'workbench'
               ? 'bg-workbench-card text-white shadow-sm border border-white/10'
               : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
@@ -100,7 +115,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
 
         <button
           onClick={() => onViewChange('topology')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+          className={`flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 rounded-md text-xs font-medium transition-all sm:flex-none sm:px-3 ${
             currentView === 'topology'
               ? 'bg-workbench-card text-white shadow-sm border border-white/10'
               : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
@@ -110,7 +125,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
           <Network className="w-3.5 h-3.5 text-accent-cyan" />
           <span>System Topology</span>
         </button>
-      </div>
+      </nav>
 
       {/* Right: Quick Search, Dossier & Social Links */}
       <div className="flex items-center space-x-1 sm:space-x-2">

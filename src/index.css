@@ -7,6 +7,11 @@
     color-scheme: dark;
   }
 
+  /* In-page links glide to their section, so the visitor sees where they went. */
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: #090A0F;
     color: #E2E8F0;
@@ -33,6 +38,21 @@
   background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), radial-gradient(circle at 30% 20%, rgba(6,182,212,.12), transparent 36%);
   background-size: 48px 48px, 48px 48px, 100% 100%;
   mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+/* The panel an in-page link points at stays outlined, with a brief pulse on arrival. */
+.landing-target:target {
+  border-color: rgba(34, 211, 238, 0.55);
+  animation: landing-target-arrive 1.6s ease-out;
+}
+
+@keyframes landing-target-arrive {
+  from {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.35);
+  }
+  to {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
