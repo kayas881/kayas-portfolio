@@ -4,14 +4,11 @@
   "localDirectory": "elevenlabs-cli",
   "title": "ElevenLabs CLI: dry-run fix",
   "slug": "elevenlabs-cli-dry-run",
-  "category": "Open Source",
+  "category": "Open source",
   "tagline": "A dry run that created a real agent.",
   "description": "A bug report and a pull request for the ElevenLabs command-line tool, which is written in Rust. The pull request makes the add commands honour the dry-run flag.",
   "problem": "The ElevenLabs CLI lists a --dry-run flag that validates a request without sending it. On agents add the flag was accepted and ignored, so a dry run created a real agent on the account.",
   "contribution": "I reproduced the bug on version 1.17.1, traced it to how the three add commands are registered, and opened a pull request with the fix and six integration tests. The pull request is open and no maintainer has reviewed it yet.",
-  "areas": [
-    "infrastructure"
-  ],
   "limitations": [
     "The pull request is open and unreviewed, so the fix is not in a released version.",
     "The same issue describes an ordering problem: a real agents add creates the agent before writing its local config, so a failed write leaves an agent with no config. I left that for a follow-up because it changes normal behaviour.",

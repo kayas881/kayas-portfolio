@@ -159,8 +159,8 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
   };
 
   const cardFrame = 'group relative rounded-2xl border border-white/10 bg-workbench-panel transition hover:border-cyan-400/30 [&:has(:focus-visible)]:outline [&:has(:focus-visible)]:outline-2 [&:has(:focus-visible)]:outline-offset-2 [&:has(:focus-visible)]:outline-cyan-300';
-  const cardLabel = 'text-[11px] uppercase leading-5 tracking-wider text-slate-400';
-  const cardBadge = 'flex-shrink-0 rounded border px-1.5 py-0.5 text-[10px]';
+  const cardLabel = 'text-xs uppercase leading-5 tracking-wider text-slate-400';
+  const cardBadge = 'flex-shrink-0 rounded border px-1.5 py-0.5 text-xs';
   const cardAction = 'mt-auto inline-flex items-center gap-2 text-sm font-medium text-cyan-300';
 
   // The link is stretched over the whole card, so its accessible name is the title alone.
@@ -183,7 +183,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
         loading="lazy"
       />
     ) : (
-      <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-6 w-6 text-slate-500" aria-hidden="true" /></div>
+      <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-6 w-6 text-slate-400" aria-hidden="true" /></div>
     );
   };
 
@@ -307,6 +307,8 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
                 <img
                   src={profile.portrait.src}
                   alt={profile.portrait.alt}
+                  width={640}
+                  height={800}
                   className="relative h-auto max-h-[18rem] w-auto max-w-full object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] sm:max-h-[21rem] lg:max-h-[25rem]"
                   loading="eager"
                 />
@@ -314,15 +316,15 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
             )}
             <dl className={`relative z-10 space-y-4 rounded-2xl border border-white/10 bg-workbench-panel/90 p-5 text-sm shadow-panel backdrop-blur sm:p-6 ${profile.portrait ? '-mt-12 lg:-mt-16' : ''}`}>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Now</dt>
+                <dt className="text-xs uppercase tracking-wider text-slate-400">Now</dt>
                 <dd className="mt-1 leading-6 text-slate-200">{profile.facts.now}</dd>
               </div>
               <div className="border-t border-white/5 pt-4">
-                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Studying</dt>
+                <dt className="text-xs uppercase tracking-wider text-slate-400">Studying</dt>
                 <dd className="mt-1 leading-6 text-slate-200">{profile.facts.studying}</dd>
               </div>
               <div className="border-t border-white/5 pt-4">
-                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Most recent work</dt>
+                <dt className="text-xs uppercase tracking-wider text-slate-400">Most recent work</dt>
                 <dd className="mt-1 leading-6 text-slate-200">
                   {profile.facts.latest.text}
                   {latestProject && <span className="mt-1 block">{projectLink(latestProject.id, profile.facts.latest.linkLabel)}</span>}
@@ -448,7 +450,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
                   </div>
                 );
               })}
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
               </p>
             </div>
@@ -480,7 +482,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
             ))}
           </ol>
           <div className="border-t border-white/10 pt-6 lg:col-start-1 lg:row-start-2">
-            <h3 className="text-[11px] uppercase tracking-wider text-slate-400">Education</h3>
+            <h3 className="text-xs uppercase tracking-wider text-slate-400">Education</h3>
             <p className="mt-2 text-sm leading-6 text-slate-200">{profile.education}</p>
             <a href={profile.resume.href} download={profile.resume.filename} className="landing-primary-action mt-6">
               <Download className="h-4 w-4" aria-hidden="true" /> Download résumé (PDF)
@@ -525,12 +527,12 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
             <p className={sectionIntro}>For roles, freelance work, or questions about anything here.</p>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-wider text-slate-400">Email</p>
+            <p className="text-xs uppercase tracking-wider text-slate-400">Email</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href={profile.contactHref} className={`break-all text-xl font-medium sm:text-2xl ${textLink}`}>{profile.email}</a>
               <CopyEmailButton />
             </div>
-            <p className="mt-10 text-[11px] uppercase tracking-wider text-slate-400">Elsewhere</p>
+            <p className="mt-10 text-xs uppercase tracking-wider text-slate-400">Elsewhere</p>
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {[
                 { label: 'LinkedIn', url: profile.linkedIn },

@@ -2,12 +2,12 @@ import type { Project, ProjectCategory } from '../types/project';
 
 /** The order the project list groups its entries in. */
 export const DOMAIN_ORDER: ProjectCategory[] = [
-  'Full-Stack Platforms',
-  'Mobile Systems & Tools',
-  'Autonomous & AI Systems',
-  'OS & Monitoring Interfaces',
-  'Data Science & ML Infrastructure',
-  'Open Source',
+  'Web apps',
+  'Mobile apps',
+  'AI and research',
+  'Monitoring',
+  'ML tooling',
+  'Open source',
 ];
 
 /** Entries of one group, in the order the list shows them. */

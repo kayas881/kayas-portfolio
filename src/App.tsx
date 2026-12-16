@@ -278,6 +278,22 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-obsidian text-slate-100 flex flex-col font-sans">
+      {/* First stop for keyboard users: jumps past the header and the project list. */}
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(event) => {
+          event.preventDefault();
+          const target = document.querySelector<HTMLElement>('main article') ?? document.querySelector<HTMLElement>('main');
+          if (!target) return;
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }}
+      >
+        Skip to content
+      </a>
       {/* Header: identity, view switcher, résumé, search */}
       <TopTelemetryBar
         currentView={currentView}
@@ -295,7 +311,7 @@ export function App() {
       )}
 
       {/* Main View Area */}
-      <main className="flex-1 min-w-0 flex relative overflow-x-clip">
+      <main id="main" className="flex-1 min-w-0 flex relative overflow-x-clip">
         {currentView === 'home' ? (
           <RecruiterLanding
             projects={projects}

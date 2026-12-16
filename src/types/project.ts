@@ -8,14 +8,12 @@ export type PresentationMode = 'LIVE_EMBED' | 'VIDEO_DEMO' | 'SCREENSHOT_GALLERY
 export type EntryKind = 'project' | 'contribution';
 
 export type ProjectCategory =
-  | 'Autonomous & AI Systems'
-  | 'Full-Stack Platforms'
-  | 'OS & Monitoring Interfaces'
-  | 'Data Science & ML Infrastructure'
-  | 'Mobile Systems & Tools'
-  | 'Open Source';
-
-export type RecruiterArea = 'full-stack' | 'ai' | 'research' | 'infrastructure';
+  | 'AI and research'
+  | 'Web apps'
+  | 'Monitoring'
+  | 'ML tooling'
+  | 'Mobile apps'
+  | 'Open source';
 
 export interface TechStack {
   primaryLanguage: string;
@@ -99,8 +97,6 @@ export interface Project {
   problem?: string;
   contribution?: string;
   limitations?: string[];
-  /** Broad, overlapping capability tags for recruiter browsing. */
-  areas?: RecruiterArea[];
   evidenceNote?: string;
   featuredPriority: number;
   /** Required for projects. A contribution may omit it, since it has no media. */

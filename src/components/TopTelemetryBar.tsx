@@ -64,10 +64,10 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         <div className="hidden md:block">
           <div className="flex items-center space-x-2">
             <span className="font-semibold text-sm text-white tracking-tight">{profile.name}</span>
-            <span className="text-xs text-slate-500 font-mono">/</span>
+            <span className="text-xs text-slate-400 font-mono">/</span>
             <span className="text-xs font-mono font-medium text-slate-300">kayas881</span>
           </div>
-          <div className="text-[11px] text-slate-400 font-mono tracking-wide">
+          <div className="text-xs text-slate-400 font-mono tracking-wide">
             Software Engineer · Full-Stack &amp; Applied AI
           </div>
         </div>
@@ -145,7 +145,7 @@ export const TopTelemetryBar: React.FC<TopTelemetryBarProps> = ({
         >
           <Search className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden xl:inline">Search</span>
-          <kbd className="hidden min-[1450px]:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-slate-400 font-semibold">
+          <kbd className="hidden min-[1450px]:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-xs font-mono text-slate-400 font-semibold">
             {shortcutKey}
           </kbd>
         </button>

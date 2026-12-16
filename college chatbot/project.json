@@ -3,15 +3,11 @@
   "localDirectory": "college chatbot",
   "title": "College Assistant Chatbot",
   "slug": "college-assistant-chatbot",
-  "category": "Autonomous & AI Systems",
+  "category": "AI and research",
   "tagline": "From a college document to an answer.",
   "description": "For our final-year diploma project, we adapted Mayooear’s LangChain PDF chatbot starter and integrated it into the college website. The project used TypeScript, LangChain and Pinecone.",
   "problem": "Students needed a way to look up answers across academic material and college resources.",
   "contribution": "We used Pinecone to retrieve passages from academic material and integrated conversational question-answering into the website.",
-  "areas": [
-    "ai",
-    "full-stack"
-  ],
   "limitations": [
     "Answer quality depends on the indexed material and retrieval coverage.",
     "This case has no formal evaluation of answer accuracy or latency."
@@ -37,7 +33,6 @@
     "backend": [
       "Next.js Edge API Routes",
       "Server-Sent Events (SSE)",
-      "Stateless Client History Tuples",
       "Node.js"
     ],
     "aiData": [
@@ -80,7 +75,7 @@
         "filename": "Screenshot (37).png",
         "caption": "College Assistant Chatbot interface for St. Xavier's Technical Institute showcasing dark-theme UI and live demo preview.",
         "width": 1920,
-        "height": 1080,
+        "height": 923,
         "aspectRatio": "16:9",
         "isHero": true
       }

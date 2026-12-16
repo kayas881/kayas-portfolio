@@ -3,14 +3,11 @@
   "localDirectory": "dental system management",
   "title": "Dental Lab Management",
   "slug": "dental-lab-management",
-  "category": "Full-Stack Platforms",
+  "category": "Web apps",
   "tagline": "Completed freelance project for a dental lab.",
   "description": "I built and deployed a React and Supabase application for dental lab work orders, tooth charting, technician slips and clinic invoices, then handed it over to the client.",
   "problem": "My uncle introduced me to a dental lab that managed work orders and billing by hand. I talked through the workflow with the lab and proposed one application for the work and the paperwork.",
   "contribution": "I gathered requirements, built the application and deployed it on Vercel before handing it over to the client.",
-  "areas": [
-    "full-stack"
-  ],
   "limitations": [
     "Completed client engagement. The application was handed over to the lab."
   ],
@@ -27,7 +24,7 @@
       "React 18.2",
       "React Router DOM 6.11",
       "Axios 1.4",
-      "Modern CSS Modules",
+      "CSS Modules",
       "JWT-Decode"
     ],
     "backend": [
@@ -38,12 +35,10 @@
     ],
     "aiData": [
       "PLpgSQL Schema Migrations",
-      "Row Level Security (RLS) Policies",
-      "FDI Tooth Serialization"
+      "Row Level Security (RLS) Policies"
     ],
     "infrastructure": [
       "Hostinger Business / Vercel",
-      "Supabase Pro Cloud",
       "Jest",
       "React Testing Library"
     ]
@@ -60,7 +55,7 @@
         "filename": "admin-dashboard.png",
         "caption": "Admin Master Operations Dashboard with revenue statistics, work order pipeline, and account controls.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": true
       },
@@ -69,7 +64,7 @@
         "filename": "bill-printing.png",
         "caption": "Printable Laboratory Tax Invoice featuring dental chart visualization and treatment breakdowns.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -78,7 +73,7 @@
         "filename": "bills-management.png",
         "caption": "Dual Billing Manager for generating initial technician slips and final client statements.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -87,7 +82,7 @@
         "filename": "work-orders.png",
         "caption": "Work Order Tracking Table with lifecycle states (pending, in progress, completed).",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -96,7 +91,7 @@
         "filename": "staff-dashboard.png",
         "caption": "Staff Technician Workbench with price-redacted work order queues.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -105,7 +100,7 @@
         "filename": "login.png",
         "caption": "Dual-Role Authentication Gateway for laboratory administrators and technical staff.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -114,7 +109,7 @@
         "filename": "WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
         "caption": "Tablet-optimized responsive layout for dental laboratory bench use.",
         "width": 1280,
-        "height": 720,
+        "height": 630,
         "aspectRatio": "16:9",
         "isHero": false
       }

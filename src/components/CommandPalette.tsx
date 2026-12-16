@@ -213,7 +213,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             }}
             placeholder="Search projects or tech, e.g. Supabase, Python"
             aria-label="Search projects or tech"
-            className="flex-1 bg-transparent border-0 text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+            className="flex-1 bg-transparent border-0 text-sm text-slate-100 placeholder-slate-400 focus:outline-none"
           />
           {query && (
             <button
@@ -227,7 +227,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-slate-400">
+          <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-xs font-mono text-slate-400">
             Esc
           </kbd>
         </div>
@@ -236,7 +236,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {filteredItems.length === 0 ? (
             <div className="p-8 text-center text-xs text-slate-400 space-y-2">
               <div>Nothing matches “{query.trim()}”.</div>
-              <div className="text-[11px] text-slate-500">Try a project name or a technology such as React, Supabase or Python.</div>
+              <div className="text-xs text-slate-400">Try a project name or a technology such as React, Supabase or Python.</div>
             </div>
           ) : (
             filteredItems.map((item, index) => {
@@ -261,12 +261,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     </div>
                     <div className="truncate">
                       <div className="text-xs font-semibold text-slate-200 truncate">{item.title}</div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">{item.subtitle}</div>
+                      <div className="text-xs text-slate-400 truncate mt-0.5">{item.subtitle}</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className={`text-[10px] px-2 py-0.5 rounded border ${item.badgeColor || NEUTRAL_BADGE}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded border ${item.badgeColor || NEUTRAL_BADGE}`}>
                       {item.badge}
                     </span>
                     {isSelected && <ArrowRight className="w-3.5 h-3.5 text-cyan-300" aria-hidden="true" />}
@@ -277,7 +277,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        <div className="h-9 border-hairline-t px-4 bg-obsidian flex items-center justify-between text-[11px] text-slate-500">
+        <div className="h-9 border-hairline-t px-4 bg-obsidian flex items-center justify-between text-xs text-slate-400">
           <div className="flex items-center space-x-3">
             <span>↑↓ to move</span>
             <span>↵ to open</span>

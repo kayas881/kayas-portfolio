@@ -3,15 +3,11 @@
   "localDirectory": "Wangp-new-kaggle",
   "title": "WanGP on Kaggle",
   "slug": "wangp-kaggle-orchestrator",
-  "category": "Data Science & ML Infrastructure",
+  "category": "ML tooling",
   "tagline": "Making room for checkpoints on a T4.",
   "description": "Notebooks that run upstream WanGP and ComfyUI on Kaggle T4 sessions. They put large checkpoints in temporary storage and open the interface through a tunnel.",
   "problem": "My old laptop took hours to generate an image. I wanted to try the same sort of workflows on a cloud GPU and make the setup easier to repeat.",
   "contribution": "I adapted the original Kaggle notebook for my T4 experiments, set up a second notebook for ComfyUI, and later reduced the WanGP setup to three cells. The interfaces, generation code and models come from their upstream projects.",
-  "areas": [
-    "ai",
-    "infrastructure"
-  ],
   "limitations": [
     "Kaggle storage and the Gradio link are temporary.",
     "Available checkpoints and model behavior depend on the session and configuration."
@@ -29,14 +25,12 @@
     "primaryLanguage": "Python",
     "frontend": [
       "Gradio WebUI",
-      "Gradio Live Tunnel",
-      "Interactive Inpainting Canvas"
+      "Gradio Live Tunnel"
     ],
     "backend": [
       "Jupyter Notebook",
       "Python 3.10",
-      "FFmpeg",
-      "Shell Automation"
+      "FFmpeg"
     ],
     "aiData": [
       "PyTorch",
@@ -50,8 +44,7 @@
     ],
     "infrastructure": [
       "Kaggle GPU Runtime (NVIDIA T4 16GB)",
-      "GGUF/FP8/NVFP4 Quantization",
-      "Symlinked Scratch Storage"
+      "GGUF/FP8/NVFP4 Quantization"
     ]
   },
   "architectureHighlights": [
@@ -111,7 +104,7 @@
         "filename": "wangp-ui.png",
         "caption": "WanGP Multimodal Workspace supporting video, image, audio, and text-to-speech generation pipelines.",
         "width": 1919,
-        "height": 1034,
+        "height": 947,
         "aspectRatio": "16:9",
         "isHero": true
       },
@@ -120,7 +113,7 @@
         "filename": "model-selection.png",
         "caption": "Recorded session · model options shown.",
         "width": 1920,
-        "height": 1026,
+        "height": 943,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -129,7 +122,7 @@
         "filename": "inpainting-workflow.png",
         "caption": "Interactive Mask Painting Canvas for precision multi-modal image and video inpainting.",
         "width": 1920,
-        "height": 1023,
+        "height": 938,
         "aspectRatio": "16:9",
         "isHero": false
       },

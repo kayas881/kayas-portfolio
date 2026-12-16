@@ -4,14 +4,11 @@
     "localDirectory": "raceos",
     "title": "Race-OS",
     "slug": "race-os",
-    "category": "Full-Stack Platforms",
+    "category": "Web apps",
     "tagline": "Following a sample invoice.",
     "description": "A finance workspace for independent creators and freelancers. Transactions, invoices and quarterly tax estimates sit in one signed-in app, with a React front end and an Express and MongoDB back end.",
     "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
     "contribution": "I built the React dashboard and the Express API: sign-in, transaction views with suggested categories, client invoices with PDF export, and the tax estimate pages.",
-    "areas": [
-      "full-stack"
-    ],
     "limitations": [
       "Private pages need an account, so the embedded site stops at the sign-in page. The screenshots show the signed-in screens.",
       "Tax figures are estimates for planning, not tax advice. The summary card on the Reports page still uses a flat 25% figure, while the Tax Center and the forecast use the bracket-based calculation.",
@@ -101,7 +98,7 @@
           "filename": "Screenshot (12).png",
           "caption": "Dashboard: cash position, a banner for an overdue quarterly tax payment, and the tax-jar reserve.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/raceos/Screenshot%20(12).png",
@@ -112,7 +109,7 @@
           "filename": "Screenshot (13).png",
           "caption": "Recent transactions with their suggested categories.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(13).png",
@@ -123,7 +120,7 @@
           "filename": "Screenshot (14).png",
           "caption": "The transactions table, with search, deductible flags and the bank each row came from.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(14).png",
@@ -134,7 +131,7 @@
           "filename": "Screenshot (15).png",
           "caption": "Changing a transaction's category by hand.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(15).png",
@@ -145,7 +142,7 @@
           "filename": "Screenshot (16).png",
           "caption": "Accounts: CSV statement import, and Plaid in sandbox mode.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(16).png",
@@ -156,7 +153,7 @@
           "filename": "Screenshot (17).png",
           "caption": "Invoices, with PDF export, email sending and payment tracking.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(17).png",
@@ -167,7 +164,7 @@
           "filename": "Screenshot (18).png",
           "caption": "Clients, with the amount billed and the amount still outstanding for each.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(18).png",
@@ -178,7 +175,7 @@
           "filename": "Screenshot (19).png",
           "caption": "Reports: cash-flow charts and the tax forecast.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(19).png",
@@ -189,7 +186,7 @@
           "filename": "Screenshot (20).png",
           "caption": "Integrations page for YouTube, Twitch, Patreon, Substack and Plaid.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(20).png",
@@ -200,7 +197,7 @@
           "filename": "Screenshot (21).png",
           "caption": "Tax Center: year-to-date summary and a countdown to each quarterly due date.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(21).png",
@@ -211,7 +208,7 @@
           "filename": "Screenshot (22).png",
           "caption": "Branding settings: business name, logo and colours for invoices.",
           "width": 1920,
-          "height": 1080,
+          "height": 953,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/raceos/Screenshot%20(22).png",
@@ -225,14 +222,11 @@
     "localDirectory": "gymnos",
     "title": "Gymnos",
     "slug": "gymnos",
-    "category": "Mobile Systems & Tools",
+    "category": "Mobile apps",
     "tagline": "Memberships, attendance and payment records for a small gym.",
     "description": "A mobile app for owners of small gyms in India, who run memberships, attendance and payments from a phone, with a public site that introduces it. The app is built with React Native and Expo on Supabase.",
     "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
     "contribution": "I developed the owner and member workflows. Staff can save the member record first, then attach the photo separately. The app records payments and installments in a ledger.",
-    "areas": [
-      "full-stack"
-    ],
     "limitations": [
       "The embedded public site is the product landing experience; mobile operations are demonstrated through screenshots and repository evidence.",
       "Direct APK distribution trades app-store discovery for a shorter release path."
@@ -252,7 +246,7 @@
         "React Native",
         "Expo",
         "TypeScript 5",
-        "Modern CSS3",
+        "CSS",
         "HTML5"
       ],
       "backend": [
@@ -263,14 +257,11 @@
         "Supabase Edge Functions"
       ],
       "aiData": [
-        "PLpgSQL Stored Procedures",
-        "Real-Time WebSocket Check-ins",
-        "Attendance Analytics"
+        "PLpgSQL Stored Procedures"
       ],
       "infrastructure": [
         "Expo Application Services (EAS)",
-        "GitHub Releases APK Pipeline",
-        "WhatsApp Business Deep Link"
+        "GitHub Releases"
       ]
     },
     "architectureHighlights": [
@@ -304,7 +295,7 @@
           "filename": "Screenshot (5).png",
           "caption": "Hero Landing Section on gymnos.tech with APK direct download, WhatsApp onboarding, and phone preview.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/gymnos/Screenshot%20(5).png",
@@ -315,7 +306,7 @@
           "filename": "Screenshot (7).png",
           "caption": "Feature 01: Real-time member roster with active, expiring, and pending subscription plan filters.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/gymnos/Screenshot%20(7).png",
@@ -326,7 +317,7 @@
           "filename": "Screenshot (8).png",
           "caption": "Feature 02: Cash & UPI fee payment ledger with instant digital receipt generation.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/gymnos/Screenshot%20(8).png",
@@ -337,7 +328,7 @@
           "filename": "Screenshot (9).png",
           "caption": "Feature 03: Digital QR check-in scanner and live front-desk attendance counter.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/gymnos/Screenshot%20(9).png",
@@ -348,7 +339,7 @@
           "filename": "Screenshot (10).png",
           "caption": "Feature 04: Segmented gym announcements targeted to staff or specific morning/evening batches.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/gymnos/Screenshot%20(10).png",
@@ -359,7 +350,7 @@
           "filename": "Screenshot (11).png",
           "caption": "Bottom Call to Action with APK direct distribution and instant WhatsApp contact link.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/gymnos/Screenshot%20(11).png",
@@ -373,15 +364,11 @@
     "localDirectory": "Kayas-assistant",
     "title": "Kayas Assistant",
     "slug": "kayas-assistant",
-    "category": "Autonomous & AI Systems",
+    "category": "AI and research",
     "tagline": "How does the assistant find a Windows control?",
     "description": "Kayas Assistant combines voice input with desktop and browser tools. Windows perception can use UI Automation, app-specific handlers, OpenCV image matching and Tesseract OCR.",
     "problem": "I’ve always been interested in JARVIS-style automation. I wanted to speak an instruction and see my Windows computer carry it out.",
     "contribution": "The ReAct loop can use tool results to decide what to try next. Configured backends can emit structured tool calls. Playwright handles browser actions. The assistant uses SQLite for history and can use Chroma for vector search.",
-    "areas": [
-      "ai",
-      "infrastructure"
-    ],
     "limitations": [
       "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
       "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."
@@ -469,15 +456,11 @@
     "localDirectory": "kayas-watch",
     "title": "Saral Watch",
     "slug": "saral-watch",
-    "category": "OS & Monitoring Interfaces",
+    "category": "Monitoring",
     "tagline": "Why did this website check fail?",
     "description": "Saral Watch is a self-hosted website monitor with a React dashboard, a Node.js and Express API, and a Prisma/MySQL data store.",
     "problem": "A customer used to be the first person to tell the team that a site was down. I worked on Saral Watch at Saral Infosoft so the team could see the failed check and where to investigate.",
     "contribution": "I worked on scheduled HTTP checks, response-time tracking, DNS and TLS diagnostics, and seven-day history retention. Manual refreshes and scheduled checks use the same background job.",
-    "areas": [
-      "infrastructure",
-      "full-stack"
-    ],
     "limitations": [
       "The dashboard counts are snapshots.",
       "What the monitor can reach depends on where it runs."
@@ -509,9 +492,7 @@
         "Bcryptjs"
       ],
       "aiData": [
-        "MySQL 8 (InnoDB, utf8mb4)",
-        "Rolling 7-Day Metric Pruning",
-        "Time-Series Aggregates"
+        "MySQL 8 (InnoDB, utf8mb4)"
       ],
       "infrastructure": [
         "Google Cloud Compute Engine",
@@ -552,7 +533,7 @@
           "filename": "Dashboard.png",
           "caption": "Saral Watch dashboard snapshot with monitor states, rolling latency curves, status distribution, and an alert queue.",
           "width": 1920,
-          "height": 1080,
+          "height": 969,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/kayas-watch/Dashboard.png",
@@ -563,7 +544,7 @@
           "filename": "Monitors.png",
           "caption": "Recorded example · TLS hostname mismatch.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/kayas-watch/Monitors.png",
@@ -574,7 +555,7 @@
           "filename": "Websites.png",
           "caption": "Multi-Tenant Website Inventory: Excel spreadsheet import/export templates and live monitor health sync.",
           "width": 1920,
-          "height": 1080,
+          "height": 993,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/kayas-watch/Websites.png",
@@ -588,14 +569,11 @@
     "localDirectory": "dental system management",
     "title": "Dental Lab Management",
     "slug": "dental-lab-management",
-    "category": "Full-Stack Platforms",
+    "category": "Web apps",
     "tagline": "Completed freelance project for a dental lab.",
     "description": "I built and deployed a React and Supabase application for dental lab work orders, tooth charting, technician slips and clinic invoices, then handed it over to the client.",
     "problem": "My uncle introduced me to a dental lab that managed work orders and billing by hand. I talked through the workflow with the lab and proposed one application for the work and the paperwork.",
     "contribution": "I gathered requirements, built the application and deployed it on Vercel before handing it over to the client.",
-    "areas": [
-      "full-stack"
-    ],
     "limitations": [
       "Completed client engagement. The application was handed over to the lab."
     ],
@@ -612,7 +590,7 @@
         "React 18.2",
         "React Router DOM 6.11",
         "Axios 1.4",
-        "Modern CSS Modules",
+        "CSS Modules",
         "JWT-Decode"
       ],
       "backend": [
@@ -623,12 +601,10 @@
       ],
       "aiData": [
         "PLpgSQL Schema Migrations",
-        "Row Level Security (RLS) Policies",
-        "FDI Tooth Serialization"
+        "Row Level Security (RLS) Policies"
       ],
       "infrastructure": [
         "Hostinger Business / Vercel",
-        "Supabase Pro Cloud",
         "Jest",
         "React Testing Library"
       ]
@@ -645,7 +621,7 @@
           "filename": "admin-dashboard.png",
           "caption": "Admin Master Operations Dashboard with revenue statistics, work order pipeline, and account controls.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/dental-system-management/admin-dashboard.png",
@@ -656,7 +632,7 @@
           "filename": "bill-printing.png",
           "caption": "Printable Laboratory Tax Invoice featuring dental chart visualization and treatment breakdowns.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/bill-printing.png",
@@ -667,7 +643,7 @@
           "filename": "bills-management.png",
           "caption": "Dual Billing Manager for generating initial technician slips and final client statements.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/bills-management.png",
@@ -678,7 +654,7 @@
           "filename": "work-orders.png",
           "caption": "Work Order Tracking Table with lifecycle states (pending, in progress, completed).",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/work-orders.png",
@@ -689,7 +665,7 @@
           "filename": "staff-dashboard.png",
           "caption": "Staff Technician Workbench with price-redacted work order queues.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/staff-dashboard.png",
@@ -700,7 +676,7 @@
           "filename": "login.png",
           "caption": "Dual-Role Authentication Gateway for laboratory administrators and technical staff.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/login.png",
@@ -711,7 +687,7 @@
           "filename": "WhatsApp Image 2025-07-06 at 13.33.21_20ac6dc6.png",
           "caption": "Tablet-optimized responsive layout for dental laboratory bench use.",
           "width": 1280,
-          "height": 720,
+          "height": 630,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/dental-system-management/WhatsApp%20Image%202025-07-06%20at%2013.33.21_20ac6dc6.png",
@@ -725,15 +701,11 @@
     "localDirectory": "college chatbot",
     "title": "College Assistant Chatbot",
     "slug": "college-assistant-chatbot",
-    "category": "Autonomous & AI Systems",
+    "category": "AI and research",
     "tagline": "From a college document to an answer.",
     "description": "For our final-year diploma project, we adapted Mayooear’s LangChain PDF chatbot starter and integrated it into the college website. The project used TypeScript, LangChain and Pinecone.",
     "problem": "Students needed a way to look up answers across academic material and college resources.",
     "contribution": "We used Pinecone to retrieve passages from academic material and integrated conversational question-answering into the website.",
-    "areas": [
-      "ai",
-      "full-stack"
-    ],
     "limitations": [
       "Answer quality depends on the indexed material and retrieval coverage.",
       "This case has no formal evaluation of answer accuracy or latency."
@@ -759,7 +731,6 @@
       "backend": [
         "Next.js Edge API Routes",
         "Server-Sent Events (SSE)",
-        "Stateless Client History Tuples",
         "Node.js"
       ],
       "aiData": [
@@ -802,7 +773,7 @@
           "filename": "Screenshot (37).png",
           "caption": "College Assistant Chatbot interface for St. Xavier's Technical Institute showcasing dark-theme UI and live demo preview.",
           "width": 1920,
-          "height": 1080,
+          "height": 923,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/college-chatbot/Screenshot%20(37).png",
@@ -816,15 +787,11 @@
     "localDirectory": "Wangp-new-kaggle",
     "title": "WanGP on Kaggle",
     "slug": "wangp-kaggle-orchestrator",
-    "category": "Data Science & ML Infrastructure",
+    "category": "ML tooling",
     "tagline": "Making room for checkpoints on a T4.",
     "description": "Notebooks that run upstream WanGP and ComfyUI on Kaggle T4 sessions. They put large checkpoints in temporary storage and open the interface through a tunnel.",
     "problem": "My old laptop took hours to generate an image. I wanted to try the same sort of workflows on a cloud GPU and make the setup easier to repeat.",
     "contribution": "I adapted the original Kaggle notebook for my T4 experiments, set up a second notebook for ComfyUI, and later reduced the WanGP setup to three cells. The interfaces, generation code and models come from their upstream projects.",
-    "areas": [
-      "ai",
-      "infrastructure"
-    ],
     "limitations": [
       "Kaggle storage and the Gradio link are temporary.",
       "Available checkpoints and model behavior depend on the session and configuration."
@@ -842,14 +809,12 @@
       "primaryLanguage": "Python",
       "frontend": [
         "Gradio WebUI",
-        "Gradio Live Tunnel",
-        "Interactive Inpainting Canvas"
+        "Gradio Live Tunnel"
       ],
       "backend": [
         "Jupyter Notebook",
         "Python 3.10",
-        "FFmpeg",
-        "Shell Automation"
+        "FFmpeg"
       ],
       "aiData": [
         "PyTorch",
@@ -863,8 +828,7 @@
       ],
       "infrastructure": [
         "Kaggle GPU Runtime (NVIDIA T4 16GB)",
-        "GGUF/FP8/NVFP4 Quantization",
-        "Symlinked Scratch Storage"
+        "GGUF/FP8/NVFP4 Quantization"
       ]
     },
     "architectureHighlights": [
@@ -924,7 +888,7 @@
           "filename": "wangp-ui.png",
           "caption": "WanGP Multimodal Workspace supporting video, image, audio, and text-to-speech generation pipelines.",
           "width": 1919,
-          "height": 1034,
+          "height": 947,
           "aspectRatio": "16:9",
           "isHero": true,
           "webPath": "/projects/wangp-kaggle/wangp-ui.png",
@@ -935,7 +899,7 @@
           "filename": "model-selection.png",
           "caption": "Recorded session · model options shown.",
           "width": 1920,
-          "height": 1026,
+          "height": 943,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/wangp-kaggle/model-selection.png",
@@ -946,7 +910,7 @@
           "filename": "inpainting-workflow.png",
           "caption": "Interactive Mask Painting Canvas for precision multi-modal image and video inpainting.",
           "width": 1920,
-          "height": 1023,
+          "height": 938,
           "aspectRatio": "16:9",
           "isHero": false,
           "webPath": "/projects/wangp-kaggle/inpainting-workflow.png",
@@ -981,16 +945,12 @@
     "id": "cpi-research",
     "slug": "cpi-research",
     "title": "CPI Research",
-    "category": "Autonomous & AI Systems",
+    "category": "AI and research",
     "status": "completed",
     "year": 2026,
     "featuredPriority": 8,
     "presentationMode": "SCREENSHOT_GALLERY",
     "repoUrl": "https://github.com/kayas881/cpi-research",
-    "areas": [
-      "ai",
-      "research"
-    ],
     "tagline": "Can a voice assistant catch a spoken arithmetic mistake before the moment to help has passed?",
     "problem": "If I say the wrong number and start correcting myself, when should an assistant speak up? I started Causal Proactive Intervention (CPI) to test whether it could verify a mistake while there was still time to help.",
     "contribution": "I built a replay harness and tested 48 primary recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3/11 to 4/11. I closed this design because it needed at least 7.",
@@ -1149,14 +1109,11 @@
     "localDirectory": "elevenlabs-cli",
     "title": "ElevenLabs CLI: dry-run fix",
     "slug": "elevenlabs-cli-dry-run",
-    "category": "Open Source",
+    "category": "Open source",
     "tagline": "A dry run that created a real agent.",
     "description": "A bug report and a pull request for the ElevenLabs command-line tool, which is written in Rust. The pull request makes the add commands honour the dry-run flag.",
     "problem": "The ElevenLabs CLI lists a --dry-run flag that validates a request without sending it. On agents add the flag was accepted and ignored, so a dry run created a real agent on the account.",
     "contribution": "I reproduced the bug on version 1.17.1, traced it to how the three add commands are registered, and opened a pull request with the fix and six integration tests. The pull request is open and no maintainer has reviewed it yet.",
-    "areas": [
-      "infrastructure"
-    ],
     "limitations": [
       "The pull request is open and unreviewed, so the fix is not in a released version.",
       "The same issue describes an ordering problem: a real agents add creates the agent before writing its local config, so a failed write leaves an agent with no config. I left that for a follow-up because it changes normal behaviour.",

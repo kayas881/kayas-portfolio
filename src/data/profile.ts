@@ -1,4 +1,5 @@
-import portraitWithoutBackground from '../../assets/me_without_backround.png';
+// A 640x800 copy of assets/me_without_backround.png, which stays in the repository as the original.
+import portraitWithoutBackground from '../../assets/me_without_backround.webp';
 
 const email = 'ayan.salmani.dev@gmail.com';
 

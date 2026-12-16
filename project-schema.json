@@ -47,12 +47,12 @@
       "type": "string",
       "description": "Primary engineering domain for clustering and filtering.",
       "enum": [
-        "Autonomous & AI Systems",
-        "Full-Stack Platforms",
-        "OS & Monitoring Interfaces",
-        "Data Science & ML Infrastructure",
-        "Mobile Systems & Tools",
-        "Open Source"
+        "AI and research",
+        "Web apps",
+        "Monitoring",
+        "ML tooling",
+        "Mobile apps",
+        "Open source"
       ]
     },
     "tagline": {
@@ -72,15 +72,6 @@
     "contribution": {
       "type": "string",
       "description": "Evidence-based summary of the work implemented by the portfolio owner."
-    },
-    "areas": {
-      "type": "array",
-      "description": "Broad recruiter filters derived from the project's actual scope.",
-      "uniqueItems": true,
-      "items": {
-        "type": "string",
-        "enum": ["full-stack", "ai", "research", "infrastructure"]
-      }
     },
     "limitations": {
       "type": "array",

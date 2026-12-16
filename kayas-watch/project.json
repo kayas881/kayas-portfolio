@@ -3,15 +3,11 @@
   "localDirectory": "kayas-watch",
   "title": "Saral Watch",
   "slug": "saral-watch",
-  "category": "OS & Monitoring Interfaces",
+  "category": "Monitoring",
   "tagline": "Why did this website check fail?",
   "description": "Saral Watch is a self-hosted website monitor with a React dashboard, a Node.js and Express API, and a Prisma/MySQL data store.",
   "problem": "A customer used to be the first person to tell the team that a site was down. I worked on Saral Watch at Saral Infosoft so the team could see the failed check and where to investigate.",
   "contribution": "I worked on scheduled HTTP checks, response-time tracking, DNS and TLS diagnostics, and seven-day history retention. Manual refreshes and scheduled checks use the same background job.",
-  "areas": [
-    "infrastructure",
-    "full-stack"
-  ],
   "limitations": [
     "The dashboard counts are snapshots.",
     "What the monitor can reach depends on where it runs."
@@ -43,9 +39,7 @@
       "Bcryptjs"
     ],
     "aiData": [
-      "MySQL 8 (InnoDB, utf8mb4)",
-      "Rolling 7-Day Metric Pruning",
-      "Time-Series Aggregates"
+      "MySQL 8 (InnoDB, utf8mb4)"
     ],
     "infrastructure": [
       "Google Cloud Compute Engine",
@@ -86,7 +80,7 @@
         "filename": "Dashboard.png",
         "caption": "Saral Watch dashboard snapshot with monitor states, rolling latency curves, status distribution, and an alert queue.",
         "width": 1920,
-        "height": 1080,
+        "height": 969,
         "aspectRatio": "16:9",
         "isHero": true
       },
@@ -95,7 +89,7 @@
         "filename": "Monitors.png",
         "caption": "Recorded example · TLS hostname mismatch.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -104,7 +98,7 @@
         "filename": "Websites.png",
         "caption": "Multi-Tenant Website Inventory: Excel spreadsheet import/export templates and live monitor health sync.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       }

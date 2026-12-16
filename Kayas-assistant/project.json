@@ -3,15 +3,11 @@
   "localDirectory": "Kayas-assistant",
   "title": "Kayas Assistant",
   "slug": "kayas-assistant",
-  "category": "Autonomous & AI Systems",
+  "category": "AI and research",
   "tagline": "How does the assistant find a Windows control?",
   "description": "Kayas Assistant combines voice input with desktop and browser tools. Windows perception can use UI Automation, app-specific handlers, OpenCV image matching and Tesseract OCR.",
   "problem": "I’ve always been interested in JARVIS-style automation. I wanted to speak an instruction and see my Windows computer carry it out.",
   "contribution": "The ReAct loop can use tool results to decide what to try next. Configured backends can emit structured tool calls. Playwright handles browser actions. The assistant uses SQLite for history and can use Chroma for vector search.",
-  "areas": [
-    "ai",
-    "infrastructure"
-  ],
   "limitations": [
     "Results depend on the app, screen state, permissions and the chosen model and speech configuration.",
     "The walkthrough covers selected tasks. Reliability across Windows apps and configurations has not been established."

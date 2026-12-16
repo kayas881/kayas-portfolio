@@ -3,14 +3,11 @@
   "localDirectory": "gymnos",
   "title": "Gymnos",
   "slug": "gymnos",
-  "category": "Mobile Systems & Tools",
+  "category": "Mobile apps",
   "tagline": "Memberships, attendance and payment records for a small gym.",
   "description": "A mobile app for owners of small gyms in India, who run memberships, attendance and payments from a phone, with a public site that introduces it. The app is built with React Native and Expo on Supabase.",
   "problem": "Gymnos started with a simple observation at my local gym. Memberships were tracked through handwritten receipts, and keeping track of renewals, payments, and attendance seemed harder than it needed to be. I wanted to build something that could make running a small gym easier.",
   "contribution": "I developed the owner and member workflows. Staff can save the member record first, then attach the photo separately. The app records payments and installments in a ledger.",
-  "areas": [
-    "full-stack"
-  ],
   "limitations": [
     "The embedded public site is the product landing experience; mobile operations are demonstrated through screenshots and repository evidence.",
     "Direct APK distribution trades app-store discovery for a shorter release path."
@@ -30,7 +27,7 @@
       "React Native",
       "Expo",
       "TypeScript 5",
-      "Modern CSS3",
+      "CSS",
       "HTML5"
     ],
     "backend": [
@@ -41,14 +38,11 @@
       "Supabase Edge Functions"
     ],
     "aiData": [
-      "PLpgSQL Stored Procedures",
-      "Real-Time WebSocket Check-ins",
-      "Attendance Analytics"
+      "PLpgSQL Stored Procedures"
     ],
     "infrastructure": [
       "Expo Application Services (EAS)",
-      "GitHub Releases APK Pipeline",
-      "WhatsApp Business Deep Link"
+      "GitHub Releases"
     ]
   },
   "architectureHighlights": [
@@ -82,7 +76,7 @@
         "filename": "Screenshot (5).png",
         "caption": "Hero Landing Section on gymnos.tech with APK direct download, WhatsApp onboarding, and phone preview.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": true
       },
@@ -91,7 +85,7 @@
         "filename": "Screenshot (7).png",
         "caption": "Feature 01: Real-time member roster with active, expiring, and pending subscription plan filters.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -100,7 +94,7 @@
         "filename": "Screenshot (8).png",
         "caption": "Feature 02: Cash & UPI fee payment ledger with instant digital receipt generation.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -109,7 +103,7 @@
         "filename": "Screenshot (9).png",
         "caption": "Feature 03: Digital QR check-in scanner and live front-desk attendance counter.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -118,7 +112,7 @@
         "filename": "Screenshot (10).png",
         "caption": "Feature 04: Segmented gym announcements targeted to staff or specific morning/evening batches.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -127,7 +121,7 @@
         "filename": "Screenshot (11).png",
         "caption": "Bottom Call to Action with APK direct distribution and instant WhatsApp contact link.",
         "width": 1920,
-        "height": 1080,
+        "height": 993,
         "aspectRatio": "16:9",
         "isHero": false
       }

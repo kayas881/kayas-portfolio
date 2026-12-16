@@ -3,14 +3,11 @@
   "localDirectory": "raceos",
   "title": "Race-OS",
   "slug": "race-os",
-  "category": "Full-Stack Platforms",
+  "category": "Web apps",
   "tagline": "Following a sample invoice.",
   "description": "A finance workspace for independent creators and freelancers. Transactions, invoices and quarterly tax estimates sit in one signed-in app, with a React front end and an Express and MongoDB back end.",
   "problem": "Independent creators often track banking, platform revenue, invoices, and tax obligations in separate tools.",
   "contribution": "I built the React dashboard and the Express API: sign-in, transaction views with suggested categories, client invoices with PDF export, and the tax estimate pages.",
-  "areas": [
-    "full-stack"
-  ],
   "limitations": [
     "Private pages need an account, so the embedded site stops at the sign-in page. The screenshots show the signed-in screens.",
     "Tax figures are estimates for planning, not tax advice. The summary card on the Reports page still uses a flat 25% figure, while the Tax Center and the forecast use the bracket-based calculation.",
@@ -100,7 +97,7 @@
         "filename": "Screenshot (12).png",
         "caption": "Dashboard: cash position, a banner for an overdue quarterly tax payment, and the tax-jar reserve.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": true
       },
@@ -109,7 +106,7 @@
         "filename": "Screenshot (13).png",
         "caption": "Recent transactions with their suggested categories.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -118,7 +115,7 @@
         "filename": "Screenshot (14).png",
         "caption": "The transactions table, with search, deductible flags and the bank each row came from.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -127,7 +124,7 @@
         "filename": "Screenshot (15).png",
         "caption": "Changing a transaction's category by hand.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -136,7 +133,7 @@
         "filename": "Screenshot (16).png",
         "caption": "Accounts: CSV statement import, and Plaid in sandbox mode.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -145,7 +142,7 @@
         "filename": "Screenshot (17).png",
         "caption": "Invoices, with PDF export, email sending and payment tracking.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -154,7 +151,7 @@
         "filename": "Screenshot (18).png",
         "caption": "Clients, with the amount billed and the amount still outstanding for each.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -163,7 +160,7 @@
         "filename": "Screenshot (19).png",
         "caption": "Reports: cash-flow charts and the tax forecast.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -172,7 +169,7 @@
         "filename": "Screenshot (20).png",
         "caption": "Integrations page for YouTube, Twitch, Patreon, Substack and Plaid.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -181,7 +178,7 @@
         "filename": "Screenshot (21).png",
         "caption": "Tax Center: year-to-date summary and a countdown to each quarterly due date.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       },
@@ -190,7 +187,7 @@
         "filename": "Screenshot (22).png",
         "caption": "Branding settings: business name, logo and colours for invoices.",
         "width": 1920,
-        "height": 1080,
+        "height": 953,
         "aspectRatio": "16:9",
         "isHero": false
       }

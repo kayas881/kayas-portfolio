@@ -26,12 +26,12 @@ interface DomainTreeSidebarProps {
 }
 
 const DOMAIN_ICONS: Record<ProjectCategory, React.ElementType> = {
-  'Full-Stack Platforms': Layers,
-  'Mobile Systems & Tools': Smartphone,
-  'Autonomous & AI Systems': Cpu,
-  'OS & Monitoring Interfaces': Activity,
-  'Data Science & ML Infrastructure': Database,
-  'Open Source': GitPullRequest,
+  'Web apps': Layers,
+  'Mobile apps': Smartphone,
+  'AI and research': Cpu,
+  'Monitoring': Activity,
+  'ML tooling': Database,
+  'Open source': GitPullRequest,
 };
 
 export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
@@ -145,7 +145,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
           onChange={(e) => setFilterQuery(e.target.value)}
           placeholder="Filter by name or tech, e.g. React"
           aria-label="Filter projects by name or technology"
-          className="w-full px-2.5 py-2 rounded bg-obsidian border border-white/10 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-cyan/50"
+          className="w-full px-2.5 py-2 rounded bg-obsidian border border-white/10 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-accent-cyan/50"
         />
       </div>
 
@@ -165,7 +165,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                 className="w-full flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/5 text-sm text-slate-300 font-medium transition-all group"
               >
                 <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
-                  <span className="text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0">
+                  <span className="text-slate-400 group-hover:text-slate-300 transition-colors flex-shrink-0">
                     {isDomainCollapsed ? (
                       <ChevronRight className="w-3.5 h-3.5" />
                     ) : (
@@ -175,7 +175,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                   <Icon className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
                   <span className="tracking-tight font-sans text-left leading-tight">{domain}</span>
                 </div>
-                <span className="font-mono text-xs text-slate-500 px-1.5 py-0.5 rounded bg-white/5 flex-shrink-0">
+                <span className="font-mono text-xs text-slate-400 px-1.5 py-0.5 rounded bg-white/5 flex-shrink-0">
                   {domainProjects.length}
                 </span>
               </button>
@@ -199,7 +199,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                           <div className="text-sm font-medium tracking-tight leading-snug break-words text-slate-200">
                             {project.title}
                           </div>
-                          <div className="text-xs font-mono text-slate-500 flex items-center gap-1.5 mt-0.5">
+                          <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5 mt-0.5">
                             <span>{project.techStack.primaryLanguage}</span>
                             <span>•</span>
                             <span>{project.year}</span>

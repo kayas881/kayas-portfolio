@@ -54,7 +54,6 @@ const entries = fs.readdirSync(rootDir, { withFileTypes: true });
 const validProjects = [];
 const seenIds = new Set();
 const seenSlugs = new Set();
-const validRecruiterAreas = new Set(['full-stack', 'ai', 'research', 'infrastructure']);
 const validKinds = new Set(['project', 'contribution']);
 const isHttpsUrl = (value) => typeof value === 'string' && value.startsWith('https://') && URL.canParse(value);
 const isIsoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
@@ -112,11 +111,6 @@ for (const entry of entries) {
 
     if (seenIds.has(project.id) || seenSlugs.has(project.slug)) {
       console.error(`[compile-projects] Duplicate project id or slug in "${entry.name}"`);
-      continue;
-    }
-
-    if (project.areas && (!Array.isArray(project.areas) || project.areas.some((area) => !validRecruiterAreas.has(area)))) {
-      console.error(`[compile-projects] Invalid recruiter area in "${entry.name}"`);
       continue;
     }
 

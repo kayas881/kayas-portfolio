@@ -2,16 +2,12 @@
   "id": "cpi-research",
   "slug": "cpi-research",
   "title": "CPI Research",
-  "category": "Autonomous & AI Systems",
+  "category": "AI and research",
   "status": "completed",
   "year": 2026,
   "featuredPriority": 8,
   "presentationMode": "SCREENSHOT_GALLERY",
   "repoUrl": "https://github.com/kayas881/cpi-research",
-  "areas": [
-    "ai",
-    "research"
-  ],
   "tagline": "Can a voice assistant catch a spoken arithmetic mistake before the moment to help has passed?",
   "problem": "If I say the wrong number and start correcting myself, when should an assistant speak up? I started Causal Proactive Intervention (CPI) to test whether it could verify a mistake while there was still time to help.",
   "contribution": "I built a replay harness and tested 48 primary recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3/11 to 4/11. I closed this design because it needed at least 7.",
