@@ -92,7 +92,7 @@ export interface Project {
   localDirectory: string;
   title: string;
   slug: string;
-  /** Canonical primary system domain for the Workbench and topology. */
+  /** The group this project is listed under in the Workbench. */
   category: ProjectCategory;
   tagline: string;
   description: string;

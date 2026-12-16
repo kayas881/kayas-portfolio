@@ -7,12 +7,12 @@ import { TopTelemetryBar } from './components/TopTelemetryBar';
 import { DomainTreeSidebar } from './components/DomainTreeSidebar';
 import { ProjectPage } from './components/ProjectPage';
 import { CaseStudyPage } from './components/CaseStudyPage';
-import { SystemTopology } from './components/SystemTopology';
+import { StackMap } from './components/StackMap';
 import { CommandPalette } from './components/CommandPalette';
 import { RecruiterLanding } from './components/RecruiterLanding';
 import { projectsInListOrder } from './lib/projectOrder';
 
-export type PortfolioView = 'home' | 'workbench' | 'topology' | 'case';
+export type PortfolioView = 'home' | 'workbench' | 'stack' | 'case';
 
 const caseStudies = rawCaseStudies as CaseStudy[];
 
@@ -41,12 +41,12 @@ export function parseUrlState(projects: Project[]): ParsedUrlState {
   const viewParam = params.get('view')?.toLowerCase().trim();
   const projectParam = params.get('project')?.toLowerCase().trim();
 
-  // 1. Resolve View (?view=topology -> 'topology', fallback -> 'workbench')
+  // 1. Resolve View. ?view=stack is the Stack map; ?view=topology is its old address and still works.
   const caseParam = params.get('case')?.toLowerCase().trim();
   const caseSlug = caseStudies.find((study) => study.slug === caseParam)?.slug ?? null;
 
-  const view: PortfolioView = viewParam === 'topology'
-    ? 'topology'
+  const view: PortfolioView = viewParam === 'stack' || viewParam === 'topology'
+    ? 'stack'
     : caseSlug
       ? 'case'
       : viewParam === 'workbench' || Boolean(projectParam)
@@ -147,8 +147,8 @@ export function App() {
 
     if (currentView === 'home') {
       // The recruiter landing page is the clean canonical URL.
-    } else if (currentView === 'topology') {
-      params.set('view', 'topology');
+    } else if (currentView === 'stack') {
+      params.set('view', 'stack');
     } else if (currentView === 'case') {
       if (caseSlug) params.set('case', caseSlug);
     } else {
@@ -192,7 +192,7 @@ export function App() {
   useEffect(() => {
     if (currentView === 'home') {
       document.title = 'Ayan Salmani (Kayas) · Software Engineer · Full-stack & Applied AI';
-    } else if (currentView === 'topology') {
+    } else if (currentView === 'stack') {
       document.title = 'Stack map · Ayan Salmani';
     } else if (currentView === 'case') {
       const study = caseStudies.find((item) => item.slug === caseSlug);
@@ -272,12 +272,6 @@ export function App() {
     if (linked) handleSelectProject(linked);
   };
 
-  const handleSelectFromTopology = (project: Project) => {
-    beginNavigation();
-    setSelectedProject(project);
-    setCurrentView('workbench');
-  };
-
   const openStudy = caseStudies.find((study) => study.slug === caseSlug);
   const listOrder = projectsInListOrder(projects);
   const selectedIndex = listOrder.findIndex((item) => item.id === selectedProject.id);
@@ -353,9 +347,9 @@ export function App() {
           </>
         ) : (
           /* Stack map */
-          <SystemTopology
+          <StackMap
             projects={projects}
-            onSelectProject={handleSelectFromTopology}
+            onSelectProject={handleSelectProject}
           />
         )}
       </main>

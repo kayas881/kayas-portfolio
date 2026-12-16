@@ -13,7 +13,7 @@ interface TopTelemetryBarProps {
 const VIEWS: { id: PortfolioView; label: string; icon: React.ElementType }[] = [
   { id: 'home', label: 'Overview', icon: Home },
   { id: 'workbench', label: 'Workbench', icon: Terminal },
-  { id: 'topology', label: 'Stack map', icon: Network },
+  { id: 'stack', label: 'Stack map', icon: Network },
 ];
 
 const drawerButton =

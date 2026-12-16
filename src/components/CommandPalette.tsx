@@ -85,10 +85,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'page-stack-map',
       title: 'Stack map',
-      subtitle: `Which technologies the ${projects.length} projects share`,
+      subtitle: 'Which technologies appear in more than one project',
       badge: 'Page',
       icon: Network,
-      onSelect: run(() => onSwitchView('topology')),
+      onSelect: run(() => onSwitchView('stack')),
     },
     {
       id: 'page-resume',
