@@ -1,94 +1,140 @@
-import React, { useState } from 'react';
-import {
-  ArrowRight,
-  BookOpen,
-  Bot,
-  Briefcase,
-  Code2,
-  ExternalLink,
-  GitBranch,
-  Mail,
-  Network,
-} from 'lucide-react';
-import { Project, RecruiterArea } from '../types/project';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Briefcase, Check, Copy, Download, ExternalLink } from 'lucide-react';
+import { Project } from '../types/project';
 import { profile } from '../data/profile';
+import { overviewSections, workGroups, WorkEntry, WorkGroup } from '../data/overview';
+import { listedDatasets, PublishedDataset } from '../data/datasets';
+import { approvedJourney } from '../data/journey';
+import { entryBadge, formatAsOf } from '../lib/labels';
 
 interface RecruiterLandingProps {
   projects: Project[];
   onSelectProject: (project: Project) => void;
-  onOpenWorkbench: () => void;
-  onOpenTopology: () => void;
 }
 
-const AREA_LABELS: Record<RecruiterArea, string> = {
-  'full-stack': 'Full-stack',
-  ai: 'AI systems',
-  research: 'Research',
-  infrastructure: 'Infrastructure & tools',
-};
-
-const areas = ['all', 'full-stack', 'ai', 'research', 'infrastructure'] as const;
-const quickLinks = [
-  { label: 'Experience & résumé', href: '#experience', icon: Briefcase },
-  { label: 'Read the code', href: '#engineering', icon: Code2 },
-  { label: 'Explore experiments', href: '#experiments', icon: Bot },
-  { label: 'See client work', href: '#client-work', icon: BookOpen },
-];
-
-const selectedCards = [
-  {
-    id: 'cpi-research',
-    headline: 'When should a voice assistant interrupt?',
-    summary: 'I tested 48 recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3 to 4 of 11 opportunities. The assistant still couldn’t verify a mistake in time.',
-    action: 'Explore the timing experiment',
-    label: 'CPI Research · Independent research · Completed',
-    wide: true,
-  },
-  {
-    id: 'kayas-assistant',
-    summary: 'What happens after I ask my computer to do something? Follow a spoken instruction through the model, the tools and the Windows controls the assistant tries to use.',
-    action: 'Follow a spoken command',
-  },
-  {
-    id: 'dental-system-management',
-    label: 'Completed freelance project',
-    summary: 'A dental lab showed me how an order moves from clinic to technician and back. I built and deployed an app around that process.',
-    action: 'Read the project summary',
-  },
-  {
-    id: 'kayas-watch',
-    summary: 'A website check failed. Was it DNS, the certificate, or the server? Open the dashboard and the code that works out what happened.',
-    action: 'Inspect a failed check',
-  },
-];
-
-// Card and row titles come from each project's own data, so a project has one name everywhere.
-const moreProjects = [
-  { id: 'gymnos', summary: 'Gym operations and a hackathon voice logger' },
-  { id: 'raceos', summary: 'Transactions, invoices and tax estimates for creators' },
-  { id: 'wangp-kaggle', summary: 'An upstream adaptation for T4 sessions' },
-  { id: 'college-chatbot', summary: 'Diploma project adapting a PDF chatbot starter' },
-];
-
-// `landing-target` marks a panel that an in-page link can jump to. The panels
-// sit side by side near the end of the page, so the one that was asked for is
-// outlined on arrival (see index.css).
-const pathPanel = 'landing-target min-w-0 scroll-mt-20 rounded-2xl border border-white/10 bg-workbench-panel p-5 sm:p-6';
-const pathHeading = 'text-xl font-semibold tracking-tight text-white';
-const pathCopy = 'mt-2 text-sm leading-6 text-slate-300';
-const pathLink = 'text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100';
+const textLink = 'text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100';
+const section = 'overview-section border-hairline-t';
+const sectionInner = 'mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20';
+/** Text sections: heading and introduction on the left, content on the right. */
+const splitInner = `${sectionInner} grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]`;
+const sectionHeading = 'text-3xl font-semibold tracking-tight text-white';
+const sectionIntro = 'mt-3 text-sm leading-6 text-slate-400';
 
 const projectHref = (project: Project) => `/?project=${encodeURIComponent(project.slug || project.id)}`;
 
-export function RecruiterLanding({
-  projects,
-  onSelectProject,
-  onOpenWorkbench,
-  onOpenTopology,
-}: RecruiterLandingProps) {
-  const [area, setArea] = useState<RecruiterArea | 'all'>('all');
+const coverOf = (project: Project) =>
+  project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+
+/**
+ * The section whose heading has most recently passed under the sticky bars.
+ * Empty while the visitor is still in the introduction.
+ */
+function useCurrentSection(navRef: React.RefObject<HTMLElement>) {
+  const [current, setCurrent] = useState('');
+
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const nav = navRef.current;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 56;
+      const navIsSticky = nav !== null && getComputedStyle(nav).position === 'sticky';
+      const line = header + (navIsSticky && nav ? nav.offsetHeight : 0) + 32;
+
+      let active = '';
+      for (const { id } of overviewSections) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= line) active = id;
+      }
+      // The last section can be too short to reach the line; the end of the page is always it.
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atEnd && window.scrollY > 0) active = overviewSections[overviewSections.length - 1].id;
+      setCurrent(active);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    // Sections also move when the page above them changes height, without any scrolling.
+    const page = navRef.current?.parentElement;
+    const observer = page && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    if (page && observer) observer.observe(page);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [navRef]);
+
+  return current;
+}
+
+/** Older route to the clipboard, for browsers or pages where the modern one is refused. */
+function copyWithSelection(text: string): boolean {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+  field.remove();
+  return copied;
+}
+
+function CopyEmailButton() {
+  const [result, setResult] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (result === 'idle') return;
+    const timer = window.setTimeout(() => setResult('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [result]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setResult('copied');
+    } catch {
+      setResult(copyWithSelection(profile.email) ? 'copied' : 'failed');
+    }
+  };
+
+  return (
+    <button type="button" onClick={copy} className="landing-secondary-action min-w-[9.5rem]">
+      {result === 'copied' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+      <span aria-live="polite">
+        {result === 'copied' ? 'Copied' : result === 'failed' ? 'Couldn’t copy' : 'Copy address'}
+      </span>
+    </button>
+  );
+}
+
+export function RecruiterLanding({ projects, onSelectProject }: RecruiterLandingProps) {
+  const navRef = useRef<HTMLElement>(null);
+  const currentSection = useCurrentSection(navRef);
   const byId = new Map(projects.map((project) => [project.id, project]));
-  const visibleProjects = projects.filter((project) => area === 'all' || project.areas?.includes(area));
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const placed = new Set(workGroups.flatMap((group) => group.entries.map((entry) => entry.id)));
+    const missing = projects.filter((project) => !placed.has(project.id)).map((project) => project.id);
+    if (missing.length > 0) {
+      console.warn(`[overview] Not in any "Selected work" group (src/data/overview.ts): ${missing.join(', ')}`);
+    }
+  }, [projects]);
 
   // Project links keep a real href (new tab, copy link) but an ordinary click
   // switches view in place instead of reloading the site.
@@ -99,24 +145,135 @@ export function RecruiterLanding({
     onSelectProject(project);
   };
 
-  const projectLink = (id: string, label: string) => {
-    const project = byId.get(id);
-    if (!project) return null;
+  const projectLink = (id: string | undefined, label: string | undefined) => {
+    const project = id ? byId.get(id) : undefined;
+    if (!project || !label) return null;
     return (
-      <a href={projectHref(project)} onClick={openInPlace(project)} className={pathLink}>
-        {label}
+      <a href={projectHref(project)} onClick={openInPlace(project)} className={`inline-flex items-center gap-1.5 ${textLink}`}>
+        {label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     );
   };
 
+  const cardFrame = 'group relative rounded-2xl border border-white/10 bg-workbench-panel transition hover:border-cyan-400/30 [&:has(:focus-visible)]:outline [&:has(:focus-visible)]:outline-2 [&:has(:focus-visible)]:outline-offset-2 [&:has(:focus-visible)]:outline-cyan-300';
+  const cardLabel = 'text-[11px] uppercase leading-5 tracking-wider text-slate-400';
+  const cardBadge = 'flex-shrink-0 rounded border px-1.5 py-0.5 text-[10px]';
+  const cardAction = 'mt-auto inline-flex items-center gap-2 text-sm font-medium text-cyan-300';
+
+  // The link is stretched over the whole card, so its accessible name is the title alone.
+  const cardTitleLink = (project: Project, entry: WorkEntry) => (
+    <a href={projectHref(project)} onClick={openInPlace(project)} className="after:absolute after:inset-0 focus-visible:outline-none">
+      {entry.headline ?? project.title}
+    </a>
+  );
+
+  const cardImage = (project: Project, className: string) => {
+    const cover = coverOf(project);
+    // The image's own size is passed on so the page keeps its place while a lazy image loads.
+    return cover?.webPath ? (
+      <img
+        src={cover.webPath}
+        alt=""
+        width={'width' in cover ? cover.width : undefined}
+        height={'height' in cover ? cover.height : undefined}
+        className={className}
+        loading="lazy"
+      />
+    ) : (
+      <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-6 w-6 text-slate-500" aria-hidden="true" /></div>
+    );
+  };
+
+  /** One wide card: image beside the text from tablet width up. */
+  const featureCard = (entry: WorkEntry) => {
+    const project = byId.get(entry.id);
+    if (!project) return null;
+    const badge = entryBadge(project);
+    return (
+      <article key={entry.id} className={`${cardFrame} flex flex-col overflow-hidden md:flex-row md:items-center`}>
+        <div className="w-full bg-obsidian md:w-[56%]">{cardImage(project, 'h-auto w-full')}</div>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <span className={cardLabel}>{entry.label} · {project.year}</span>
+            <span className={`${cardBadge} ${badge.className}`}>{badge.label}</span>
+          </div>
+          <h4 className="mt-2 text-2xl font-semibold tracking-tight text-white">{cardTitleLink(project, entry)}</h4>
+          {entry.headline && <p className="mt-1 text-sm text-slate-300">{project.title}</p>}
+          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{entry.summary}</p>
+          <span className={`${cardAction} pt-5`} aria-hidden="true">
+            {entry.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </div>
+      </article>
+    );
+  };
+
+  /**
+   * A card in a row of cards. On a phone it is compact: a thumbnail beside the
+   * title, with the summary underneath at full width. From tablet width up the
+   * image runs across the top and the badge sits on it, so titles line up.
+   */
+  const smallCard = (entry: WorkEntry) => {
+    const project = byId.get(entry.id);
+    if (!project) return null;
+    const badge = entryBadge(project);
+    return (
+      <article key={entry.id} className={`${cardFrame} grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 p-4 sm:flex sm:flex-col sm:overflow-hidden sm:p-0`}>
+        <div className="relative aspect-[16/9] self-start overflow-hidden rounded-md border border-white/10 bg-obsidian-subtle sm:w-full sm:self-auto sm:rounded-none sm:border-0">
+          <span className="absolute left-3 top-3 z-10 hidden rounded bg-obsidian-deep/90 sm:block">
+            <span className={`block ${cardBadge} ${badge.className}`}>{badge.label}</span>
+          </span>
+          {cardImage(project, 'h-full w-full object-cover object-left-top opacity-85 transition duration-300 group-hover:opacity-100')}
+        </div>
+        <div className="min-w-0 sm:px-5 sm:pt-5">
+          <div className="flex items-start justify-between gap-3">
+            <span className={cardLabel}>{entry.label} · {project.year}</span>
+            <span className={`${cardBadge} ${badge.className} sm:hidden`}>{badge.label}</span>
+          </div>
+          <h4 className="mt-0.5 text-lg font-semibold text-white sm:mt-2">{cardTitleLink(project, entry)}</h4>
+        </div>
+        <div className="col-span-2 mt-3 flex flex-1 flex-col sm:mt-2 sm:px-5 sm:pb-5">
+          <p className="text-sm leading-6 text-slate-400">{entry.summary}</p>
+          <span className={`${cardAction} pt-3 sm:pt-5`} aria-hidden="true">
+            {entry.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </div>
+      </article>
+    );
+  };
+
+  const workGroup = (group: WorkGroup) => (
+    <section key={group.id} aria-labelledby={`work-${group.id}`} className="min-w-0">
+      <h3 id={`work-${group.id}`} className="text-lg font-semibold text-white">{group.title}</h3>
+      <p className="mt-1 text-sm leading-6 text-slate-400">{group.proof}</p>
+      <div className={`mt-4 grid gap-5 ${group.layout === 'feature' ? '' : group.layout === 'row' ? 'sm:grid-cols-2 xl:grid-cols-4' : 'sm:grid-cols-2'}`}>
+        {group.entries.map(group.layout === 'feature' ? featureCard : smallCard)}
+      </div>
+    </section>
+  );
+
+  const fullGroups = workGroups.filter((group) => group.layout !== 'half');
+  const halfGroups = workGroups.filter((group) => group.layout === 'half');
+
+  // Datasets grouped by the project they belong to; those with no parent come last.
+  const datasetGroups = new Map<string, PublishedDataset[]>();
+  for (const dataset of listedDatasets) {
+    const key = dataset.parent && byId.has(dataset.parent) ? dataset.parent : '';
+    datasetGroups.set(key, [...(datasetGroups.get(key) ?? []), dataset]);
+  }
+  const orderedDatasetGroups = [...datasetGroups.entries()].sort(([a], [b]) => Number(a === '') - Number(b === ''));
+  const datasetDates = [...new Set(listedDatasets.map((dataset) => dataset.asOf))].sort();
+
+  const latestProject = byId.get(profile.facts.latest.projectId);
+
   return (
-    <main className="landing-shell min-w-0 flex-1 bg-obsidian-deep">
-      <section className="relative overflow-hidden border-hairline-b">
+    <div className="landing-shell min-w-0 flex-1 bg-obsidian-deep">
+      <section className="relative overflow-hidden">
         <div className="landing-grid absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-16">
           <div className="max-w-3xl">
             <div className="mb-4 font-mono text-xs text-slate-400 sm:mb-6">
-              Ayan Salmani · Kayas
+              {profile.name} · {profile.alias}
             </div>
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4rem]">
               I build full-stack software and test voice AI.
@@ -124,26 +281,24 @@ export function RecruiterLanding({
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
               I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. My independent research started with a question about timing. Can a voice assistant catch a mistake before I correct myself?
             </p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
-              Pick a project below for the short version, or open the workbench to see how the pieces fit together.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <a href="#featured-work" className="landing-primary-action">
-                Explore selected projects <ArrowRight className="h-4 w-4" />
+                See selected work <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <button onClick={onOpenWorkbench} className="landing-secondary-action">Open the workbench</button>
+              <a href={profile.resume.href} download={profile.resume.filename} className="landing-secondary-action">
+                <Download className="h-4 w-4" aria-hidden="true" /> Download résumé
+              </a>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <a href="#experience" className={pathLink}>Experience &amp; résumé</a>
-              <a href="https://github.com/kayas881" target="_blank" rel="noreferrer" className={pathLink}>GitHub</a>
-              <a href={profile.huggingFace} target="_blank" rel="noreferrer" className={pathLink}>Hugging Face</a>
-              <a href="#contact" className={pathLink}>Contact</a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <a href={profile.github} target="_blank" rel="noreferrer" className={textLink}>GitHub</a>
+              <a href={profile.huggingFace} target="_blank" rel="noreferrer" className={textLink}>Hugging Face</a>
+              <a href={profile.linkedIn} target="_blank" rel="noreferrer" className={textLink}>LinkedIn</a>
             </div>
           </div>
 
           <div className="relative self-end">
             {profile.portrait && (
-              <div className="pointer-events-none relative z-0 mx-auto flex min-h-[16rem] max-w-lg items-end justify-center sm:min-h-[18rem] lg:min-h-[22rem]" aria-hidden="false">
+              <div className="pointer-events-none relative z-0 mx-auto flex min-h-[16rem] max-w-lg items-end justify-center sm:min-h-[18rem] lg:min-h-[22rem]">
                 <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[0.08] blur-3xl sm:h-80 sm:w-80" aria-hidden="true" />
                 <div className="absolute inset-x-[12%] bottom-10 h-px bg-gradient-to-r from-transparent via-cyan-300/25 to-transparent" aria-hidden="true" />
                 <img
@@ -154,133 +309,199 @@ export function RecruiterLanding({
                 />
               </div>
             )}
-            <div className={`relative z-10 rounded-2xl border border-white/10 bg-workbench-panel/90 p-5 shadow-panel backdrop-blur sm:p-6 ${profile.portrait ? '-mt-12 lg:-mt-16' : ''}`}>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                {quickLinks.map(({ label, href, icon: Icon }) => (
-                  <a key={href} href={href} className="group flex items-center justify-between gap-2 rounded-xl border border-white/5 bg-obsidian/70 p-3 text-sm text-slate-200 transition hover:border-cyan-400/30">
-                    <span className="flex items-center gap-2"><Icon className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />{label}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-cyan-300" aria-hidden="true" />
-                  </a>
-                ))}
+            <dl className={`relative z-10 space-y-4 rounded-2xl border border-white/10 bg-workbench-panel/90 p-5 text-sm shadow-panel backdrop-blur sm:p-6 ${profile.portrait ? '-mt-12 lg:-mt-16' : ''}`}>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Now</dt>
+                <dd className="mt-1 leading-6 text-slate-200">{profile.facts.now}</dd>
               </div>
-            </div>
+              <div className="border-t border-white/5 pt-4">
+                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Studying</dt>
+                <dd className="mt-1 leading-6 text-slate-200">{profile.facts.studying}</dd>
+              </div>
+              <div className="border-t border-white/5 pt-4">
+                <dt className="text-[11px] uppercase tracking-wider text-slate-400">Most recent work</dt>
+                <dd className="mt-1 leading-6 text-slate-200">
+                  {profile.facts.latest.text}
+                  {latestProject && <span className="mt-1 block">{projectLink(latestProject.id, profile.facts.latest.linkLabel)}</span>}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section id="featured-work" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-12 sm:px-8 lg:px-12 lg:py-16" aria-labelledby="featured-heading">
-        <h2 id="featured-heading" className="mb-6 text-3xl font-semibold tracking-tight text-white">Selected work</h2>
-        <div className="grid gap-5 lg:grid-cols-3">
-          {selectedCards.map((card) => {
-            const project = byId.get(card.id);
-            if (!project) return null;
-            const hero = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
+      {/* Sticks under the header from tablet width up. On a phone the header is already two rows, so it stays in the page. */}
+      <nav
+        ref={navRef}
+        aria-label="Sections of this page"
+        className="glass-panel z-30 border-y border-white/[0.08] md:sticky md:top-[var(--header-h,3.5rem)]"
+      >
+        <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-1 gap-y-1 px-3 py-1.5 text-sm sm:px-6 lg:px-10">
+          {overviewSections.map(({ id, label }) => {
+            const isCurrent = currentSection === id;
             return (
-              <article key={card.id} className={`group overflow-hidden rounded-2xl border border-white/10 bg-workbench-panel transition hover:-translate-y-1 hover:border-cyan-400/30 ${card.wide ? 'lg:col-span-3' : ''}`}>
-                <button onClick={() => onSelectProject(project)} className={`flex h-full w-full flex-col text-left ${card.wide ? 'md:flex-row md:items-center' : ''}`}>
-                  <div className={card.wide ? 'w-full bg-obsidian md:w-[56%]' : 'aspect-[16/9] w-full overflow-hidden bg-obsidian-subtle'}>
-                    {hero?.webPath ? <img src={hero.webPath} alt="" className={card.wide ? 'h-auto w-full' : 'h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.025] group-hover:opacity-100'} loading="lazy" />
-                      : <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-9 w-9 text-cyan-400/70" aria-hidden="true" /></div>}
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="text-[11px] uppercase tracking-wider text-slate-400">
-                      {card.label ?? project.category}
-                    </span>
-                    <h3 className="mt-2 text-xl font-semibold text-white">{card.headline ?? project.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-400">{card.summary}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-cyan-300">{card.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
-                  </div>
-                </button>
-              </article>
-            );
-          })}
-        </div>
-
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="More work">
-          {moreProjects.map(({ id, summary }) => {
-            const project = byId.get(id);
-            if (!project) return null;
-            const thumb = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
-            return (
-              <li key={id} className="min-w-0">
-                <a href={projectHref(project)} onClick={openInPlace(project)} className="group flex h-full items-center gap-3 rounded-xl border border-white/10 bg-workbench-panel/60 p-3 transition hover:border-cyan-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-                  {thumb?.webPath && (
-                    <img src={thumb.webPath} alt="" className="aspect-video w-16 shrink-0 rounded border border-white/10 bg-obsidian object-cover object-top" loading="lazy" />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{project.title}</span>
-                    <span className="mt-0.5 block text-xs leading-5 text-slate-400">{summary}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-cyan-300" aria-hidden="true" />
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={isCurrent ? 'location' : undefined}
+                  className={`block rounded-md px-2 py-1.5 transition sm:px-3 ${isCurrent ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`}
+                >
+                  {label}
                 </a>
               </li>
             );
           })}
         </ul>
-        <div className="mt-8 border-t border-white/10 pt-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <button onClick={onOpenWorkbench} className="landing-primary-action">All projects <ArrowRight className="h-4 w-4" /></button>
-            <button onClick={onOpenTopology} className="landing-secondary-action"><Network className="h-4 w-4" aria-hidden="true" /> View the stack map</button>
+      </nav>
+
+      <section id="featured-work" className="overview-section" aria-labelledby="featured-heading">
+        <div className={sectionInner}>
+          <h2 id="featured-heading" className={sectionHeading}>Selected work</h2>
+          <p className={`${sectionIntro} max-w-2xl`}>Grouped by the kind of proof each one offers. Every entry opens on its own page, with its code and its limits.</p>
+          <div className="mt-10 space-y-12">
+            {fullGroups.map(workGroup)}
+            {halfGroups.length > 0 && (
+              <div className="grid gap-x-5 gap-y-12 xl:grid-cols-2">{halfGroups.map(workGroup)}</div>
+            )}
           </div>
-          <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label="Filter projects by area">
-            {areas.map((key) => (
-              <button key={key} onClick={() => setArea(key)} className={`rounded-md border border-white/10 px-3 py-2 text-xs transition ${area === key ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`} aria-pressed={area === key}>
-                {key === 'all' ? 'All areas' : AREA_LABELS[key]}
-              </button>
-            ))}
-          </div>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Matching projects" aria-live="polite">
-            {visibleProjects.map((project) => <li key={project.id}>{projectLink(project.id, project.title)}</li>)}
-          </ul>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-4 px-5 pb-12 sm:px-8 md:grid-cols-2 lg:px-12">
-        <section id="experience" className={pathPanel} aria-labelledby="experience-heading">
-          <h2 id="experience-heading" className={pathHeading}>Experience &amp; résumé</h2>
-          <p className={pathCopy}>I work on website monitoring at Saral Infosoft and am getting familiar with the existing CRM at Soryouth Renewable Energy. I also take on freelance development work.</p>
-          <ul className="mt-4 space-y-2 text-sm text-slate-300">
-            {profile.experience.map(({ organization, role, dates }) => (
-              <li key={organization + dates}><strong className="text-slate-100">{organization}</strong> · {role} · {dates}</li>
-            ))}
-          </ul>
-          <p className={pathCopy}>{profile.education}</p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <a href={profile.resume.href} download={profile.resume.filename} className={pathLink}>Download résumé</a>
-            {projectLink('kayas-watch', 'See Saral Watch')}
+      {listedDatasets.length > 0 && (
+        <section id="published-data" className={section} aria-labelledby="data-heading">
+          <div className={splitInner}>
+            <div>
+              <h2 id="data-heading" className={sectionHeading}>Published data</h2>
+              <p className={sectionIntro}>Datasets I have released on Hugging Face for other people to use.</p>
+            </div>
+            <div className="min-w-0 space-y-8">
+              {orderedDatasetGroups.map(([parentId, datasets]) => {
+                const parent = byId.get(parentId);
+                return (
+                  <div key={parentId || 'standalone'}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="text-base font-semibold text-white">{parent ? `From ${parent.title}` : 'On its own'}</h3>
+                      {parent && <span className="text-sm">{projectLink(parent.id, 'See the research')}</span>}
+                    </div>
+                    <ul className="mt-3 divide-y divide-white/[0.06] rounded-xl border border-white/10 bg-workbench-panel">
+                      {datasets.map((dataset) => (
+                        <li key={dataset.id} className="p-4 sm:p-5">
+                          <a href={dataset.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 font-medium ${textLink}`}>
+                            {dataset.name} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                          <p className="mt-1.5 text-sm leading-6 text-slate-300">{dataset.summary}</p>
+                          <p className="mt-2 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                            <span>{dataset.size}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{dataset.licence}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{dataset.downloads.toLocaleString('en-GB')} downloads</span>
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+              <p className="text-xs text-slate-500">
+                Download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
+              </p>
+            </div>
           </div>
         </section>
-        <section id="engineering" className={pathPanel} aria-labelledby="engineering-heading">
-          <h2 id="engineering-heading" className={pathHeading}>Read the code</h2>
-          <p className={pathCopy}>Start with a failed website check, a membership save, or a Windows control the assistant has to find.</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>{projectLink('kayas-watch', 'Saral Watch diagnosis and retention')}</li>
-            <li>{projectLink('gymnos', 'Gymnos member-save workflow')}</li>
-            <li>{projectLink('kayas-assistant', 'How Kayas Assistant finds Windows controls')}</li>
-          </ul>
-        </section>
-        <section id="experiments" className={pathPanel} aria-labelledby="experiments-heading">
-          <h2 id="experiments-heading" className={pathHeading}>Explore experiments</h2>
-          <p className={pathCopy}>What did the model try, and what can I inspect when it gets things wrong?</p>
-          <ul className="mt-4 space-y-3 text-sm text-slate-300">
-            <li>{projectLink('cpi-research', 'CPI Research')} · Compare when a number appears with when a listener would intervene.</li>
-            <li>{projectLink('kayas-assistant', 'Kayas Assistant')} · Follow a spoken instruction through the tools.</li>
-            <li><a className={pathLink} href="https://github.com/kayas881/RAG-Eval-Agent-Trace-Dashboard" target="_blank" rel="noreferrer">Trace dashboard</a> · Inspect passages, prompts and runtime metrics. Retrieval uses mock embeddings. The model gateway can return a mock response on error.</li>
-            <li>{projectLink('wangp-kaggle', 'WanGP on Kaggle')} · See how a T4 notebook handles temporary checkpoints.</li>
-          </ul>
-        </section>
-        <section id="client-work" className={pathPanel} aria-labelledby="client-heading">
-          <h2 id="client-heading" className={pathHeading}>See client work</h2>
-          <p className={pathCopy}>I worked with a dental lab to turn work orders, technician slips and invoices into one application.</p>
-          <div className="mt-4 text-sm">{projectLink('dental-system-management', 'Completed dental lab project')}</div>
-        </section>
-      </div>
-      <footer id="contact" className="landing-target scroll-mt-20 border-hairline-t">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-6 text-sm sm:px-8 lg:px-12">
-          <a href={profile.contactHref} className="landing-secondary-action"><Mail className="h-4 w-4" /> Tell me about your workflow</a>
-          <a href="https://www.linkedin.com/in/ayan-salmani-aa8a9a27b" target="_blank" rel="noreferrer" className={pathLink}>LinkedIn <ExternalLink className="inline h-3.5 w-3.5" aria-hidden="true" /></a>
+      )}
+
+      <section id="experience" className={section} aria-labelledby="experience-heading">
+        {/* Source order is heading, roles, then education and résumé, which is the order on a phone. On a wide screen the last block moves under the heading. */}
+        <div className={`${splitInner} lg:grid-rows-[auto_1fr]`}>
+          <div className="lg:col-start-1 lg:row-start-1">
+            <h2 id="experience-heading" className={sectionHeading}>Experience</h2>
+            <p className={sectionIntro}>Internships and freelance work, most recent first.</p>
+          </div>
+          <ol className="min-w-0 space-y-8 border-l border-white/10 pl-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            {profile.experience.map((entry) => (
+              <li key={entry.organization + entry.dates} className="relative">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border ${entry.current ? 'border-white bg-white' : 'border-slate-500 bg-obsidian-deep'}`}
+                />
+                <p className="font-mono text-xs text-slate-400">{entry.dates}</p>
+                <h3 className="mt-1 text-base font-semibold text-white">
+                  {entry.organization} <span className="font-normal text-slate-300">· {entry.role}</span>
+                </h3>
+                {entry.summary && <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-300">{entry.summary}</p>}
+                {entry.projectId && <p className="mt-2 text-sm">{projectLink(entry.projectId, entry.linkLabel)}</p>}
+              </li>
+            ))}
+          </ol>
+          <div className="border-t border-white/10 pt-6 lg:col-start-1 lg:row-start-2">
+            <h3 className="text-[11px] uppercase tracking-wider text-slate-400">Education</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-200">{profile.education}</p>
+            <a href={profile.resume.href} download={profile.resume.filename} className="landing-primary-action mt-6">
+              <Download className="h-4 w-4" aria-hidden="true" /> Download résumé (PDF)
+            </a>
+          </div>
         </div>
-      </footer>
-    </main>
+      </section>
+
+      {approvedJourney.length > 0 && (
+        <section id="journey" className={section} aria-labelledby="journey-heading">
+          <div className={splitInner}>
+            <div>
+              <h2 id="journey-heading" className={sectionHeading}>Journey</h2>
+              <p className={sectionIntro}>Things I built along the way to learn something. They are not finished products.</p>
+            </div>
+            <ol className="min-w-0 space-y-8 border-l border-white/10 pl-6">
+              {approvedJourney.map((entry) => (
+                <li key={entry.id} className="relative">
+                  <span aria-hidden="true" className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border border-slate-500 bg-obsidian-deep" />
+                  <p className="font-mono text-xs text-slate-400">{entry.year}</p>
+                  <h3 className="mt-1 text-base font-semibold text-white">{entry.title}</h3>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-300">{entry.text}</p>
+                  <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                    {entry.links.map(({ label, url }) => (
+                      <a key={url} href={url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${textLink}`}>
+                        {label} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* Tall enough to scroll to the top of the window, so "Contact" in the section bar arrives somewhere. */}
+      <section id="contact" className={`${section} flex min-h-[70svh] flex-col justify-center md:min-h-[calc(100svh-var(--header-h,3.5rem)-2.875rem)]`} aria-labelledby="contact-heading">
+        <div className={`${splitInner} w-full`}>
+          <div>
+            <h2 id="contact-heading" className={sectionHeading}>Contact</h2>
+            <p className={sectionIntro}>For roles, freelance work, or questions about anything here.</p>
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] uppercase tracking-wider text-slate-400">Email</p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href={profile.contactHref} className={`break-all text-xl font-medium sm:text-2xl ${textLink}`}>{profile.email}</a>
+              <CopyEmailButton />
+            </div>
+            <p className="mt-10 text-[11px] uppercase tracking-wider text-slate-400">Elsewhere</p>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {[
+                { label: 'LinkedIn', url: profile.linkedIn },
+                { label: 'GitHub', url: profile.github },
+                { label: 'Hugging Face', url: profile.huggingFace },
+              ].map(({ label, url }) => (
+                <li key={url}>
+                  <a href={url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${textLink}`}>
+                    {label} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,0 +1,131 @@
+/**
+ * The Overview's "Selected work" section: which entries it shows, how they are
+ * grouped, and the sentence or two each one gets.
+ *
+ * Entries are grouped by the kind of proof they offer, and each entry appears
+ * in exactly one group. Titles, years, images and badges come from the entry's
+ * own project.json, so an entry has one name everywhere.
+ */
+export interface WorkEntry {
+  /** Project id, as in its project.json. */
+  id: string;
+  /** What the entry is, in two or three words, short enough to share a line with the year added from project data. */
+  label: string;
+  /** Used in place of the project title, for the one entry that leads with its question. */
+  headline?: string;
+  summary: string;
+  /** What opening the entry lets the visitor do. */
+  action: string;
+}
+
+export interface WorkGroup {
+  id: string;
+  title: string;
+  /** What this group is evidence of. */
+  proof: string;
+  /**
+   * `feature`: one wide card. `row`: a full-width row of cards.
+   * `half`: shares a row with the next `half` group on wide screens.
+   */
+  layout: 'feature' | 'row' | 'half';
+  entries: WorkEntry[];
+}
+
+export const workGroups: WorkGroup[] = [
+  {
+    id: 'research',
+    title: 'Research',
+    proof: 'One question, tested and closed with a negative result.',
+    layout: 'feature',
+    entries: [
+      {
+        id: 'cpi-research',
+        label: 'Independent research',
+        headline: 'When should a voice assistant interrupt?',
+        summary: 'I tested 48 recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3 to 4 of 11 opportunities. The assistant still couldn’t verify a mistake in time.',
+        action: 'Explore the timing experiment',
+      },
+    ],
+  },
+  {
+    id: 'shipped',
+    title: 'Shipped products and client work',
+    proof: 'A client handover, two live products and a website monitor.',
+    layout: 'row',
+    entries: [
+      {
+        id: 'dental-system-management',
+        label: 'Client project',
+        summary: 'A dental lab showed me how an order moves from clinic to technician and back. I built and deployed an app around that process.',
+        action: 'Read the project summary',
+      },
+      {
+        id: 'gymnos',
+        label: 'Mobile app and site',
+        summary: 'Memberships, attendance and payment records for a small gym, in a mobile app the owner runs from a phone.',
+        action: 'See the member workflow',
+      },
+      {
+        id: 'raceos',
+        label: 'Web app',
+        summary: 'Transactions, invoices and tax estimates for creators, brought into one workspace.',
+        action: 'Follow a sample invoice',
+      },
+      {
+        id: 'kayas-watch',
+        label: 'Self-hosted monitor',
+        summary: 'A website check failed. Was it DNS, the certificate, or the server? Open the dashboard and the code that works out what happened.',
+        action: 'Inspect a failed check',
+      },
+    ],
+  },
+  {
+    id: 'agents',
+    title: 'AI agents',
+    proof: 'A voice assistant that acts on a Windows PC, and a document chatbot.',
+    layout: 'half',
+    entries: [
+      {
+        id: 'kayas-assistant',
+        label: 'Voice assistant',
+        summary: 'What happens after I ask my computer to do something? Follow a spoken instruction through the model, the tools and the Windows controls the assistant tries to use.',
+        action: 'Follow a spoken command',
+      },
+      {
+        id: 'college-chatbot',
+        label: 'Diploma project',
+        summary: 'Our final-year diploma project. We adapted a PDF chatbot starter to answer questions from college documents and put it on the college website.',
+        action: 'See a question answered',
+      },
+    ],
+  },
+  {
+    id: 'open-source',
+    title: 'Open source',
+    proof: 'A fix sent to someone else’s codebase, and notebooks other people use.',
+    layout: 'half',
+    entries: [
+      {
+        id: 'elevenlabs-cli',
+        label: 'Bug report and fix',
+        summary: 'The ElevenLabs CLI’s dry-run flag created a real agent. I reported it, traced the cause and sent a fix with tests. The pull request is open and unreviewed.',
+        action: 'Read the bug and the fix',
+      },
+      {
+        id: 'wangp-kaggle',
+        label: 'Kaggle notebooks',
+        summary: 'Notebooks that run WanGP and ComfyUI on Kaggle T4 sessions. Other people have starred and forked them.',
+        action: 'See the notebooks',
+      },
+    ],
+  },
+];
+
+/** The Overview's sections, in reading order. Ids are also the URL hashes. */
+export const overviewSections = [
+  { id: 'featured-work', label: 'Work' },
+  { id: 'published-data', label: 'Data' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'contact', label: 'Contact' },
+] as const;

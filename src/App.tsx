@@ -79,10 +79,6 @@ function restoreScroll(top: number) {
 function scrollToHash() {
   const id = decodeURIComponent(window.location.hash.slice(1));
   if (!document.getElementById(id)) return;
-  // The section did not exist when the browser first read the URL, so it never
-  // became the `:target`. Re-apply the same hash (no new history entry) so the
-  // arrival outline in index.css applies on a direct visit too.
-  window.location.replace(window.location.hash);
   const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   scroll();
   if (document.readyState !== 'complete') {
@@ -287,8 +283,6 @@ export function App() {
           <RecruiterLanding
             projects={projects}
             onSelectProject={handleSelectProject}
-            onOpenWorkbench={() => changeView('workbench')}
-            onOpenTopology={() => changeView('topology')}
           />
         ) : currentView === 'workbench' ? (
           <>

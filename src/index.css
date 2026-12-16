@@ -40,18 +40,18 @@
   mask-image: linear-gradient(to bottom, black, transparent 92%);
 }
 
-/* The panel an in-page link points at stays outlined, with a brief pulse on arrival. */
-.landing-target:target {
-  border-color: rgba(34, 211, 238, 0.55);
-  animation: landing-target-arrive 1.6s ease-out;
+/*
+ * A section of the overview. An in-page link stops with the section's top just
+ * below the sticky header, and below the section bar where that is sticky too.
+ */
+.overview-section {
+  scroll-margin-top: var(--header-h, 3.5rem);
 }
 
-@keyframes landing-target-arrive {
-  from {
-    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.35);
-  }
-  to {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+@media (min-width: 768px) {
+  .overview-section {
+    /* 2.875rem is the height of the section bar. */
+    scroll-margin-top: calc(var(--header-h, 3.5rem) + 2.875rem);
   }
 }
 
