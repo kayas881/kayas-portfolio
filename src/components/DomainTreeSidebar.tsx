@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
 import { Project, ProjectCategory } from '../types/project';
+import { MEDIA_LABEL, mediaBadgeClass } from '../lib/labels';
 import { 
   Folder, 
-  FolderOpen, 
-  Globe, 
-  Video, 
-  Image as ImageIcon, 
   ChevronRight, 
   ChevronDown, 
-  SlidersHorizontal,
   ChevronLeft,
   Layers,
   Cpu,
@@ -91,39 +87,14 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
     {} as Record<ProjectCategory, Project[]>
   );
 
-  const getModeIcon = (mode: string) => {
-    switch (mode) {
-      case 'LIVE_EMBED':
-        return <Globe className="w-3 h-3 text-accent-emerald" />;
-      case 'VIDEO_DEMO':
-        return <Video className="w-3 h-3 text-accent-indigo" />;
-      case 'SCREENSHOT_GALLERY':
-        return <ImageIcon className="w-3 h-3 text-accent-cyan" />;
-      default:
-        return null;
-    }
-  };
-
-  const getModeBadgeClass = (mode: string) => {
-    switch (mode) {
-      case 'LIVE_EMBED':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-      case 'VIDEO_DEMO':
-        return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
-      case 'SCREENSHOT_GALLERY':
-        return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
-      default:
-        return 'bg-white/5 text-slate-400 border-white/10';
-    }
-  };
-
   if (isCollapsed) {
     return (
       <aside className="w-14 bg-workbench-panel border-hairline-r flex flex-col items-center py-3 select-none z-20 h-full lg:h-[calc(100vh-3.5rem)] overflow-y-auto">
         <button
           onClick={onToggleCollapse}
           className="p-2 rounded-md hover:bg-white/5 text-slate-400 hover:text-white transition-all mb-4"
-          title="Expand Project Tree Sidebar"
+          title="Show project list"
+          aria-label="Show project list"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -137,7 +108,7 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                 onClick={() => onSelectProject(p)}
                 className={`w-10 h-10 rounded-md flex items-center justify-center font-mono text-xs font-semibold border transition-all ${
                   isSelected
-                    ? 'bg-workbench-card border-accent-emerald/40 text-emerald-400 shadow-glow-emerald'
+                    ? 'bg-workbench-card border-white/30 text-white'
                     : 'bg-obsidian/60 border-white/5 text-slate-400 hover:text-white hover:border-white/10'
                 }`}
                 title={`${p.title} (${p.category})`}
@@ -156,15 +127,13 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
       {/* Sidebar Header & Quick Filter */}
       <div className="p-3 border-hairline-b">
         <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2 text-xs font-mono font-medium text-slate-300 uppercase tracking-wider">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-accent-cyan" />
-            <span>Architecture Tree</span>
-          </div>
+          <h2 className="text-xs font-semibold text-slate-200">Projects</h2>
           <div className="flex items-center gap-1">
             <button
               onClick={onToggleCollapse}
               className="hidden lg:block p-1 rounded hover:bg-white/5 text-slate-400 hover:text-white transition-all"
-              title="Collapse Sidebar"
+              title="Hide project list"
+              aria-label="Hide project list"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -172,7 +141,8 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
               <button
                 onClick={onCloseMobile}
                 className="lg:hidden p-1 rounded hover:bg-white/5 text-slate-400 hover:text-white transition-all"
-                title="Close Projects Drawer"
+                title="Close project list"
+                aria-label="Close project list"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -184,8 +154,9 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
           type="text"
           value={filterQuery}
           onChange={(e) => setFilterQuery(e.target.value)}
-          placeholder="Filter tree (e.g. React, Python)..."
-          className="w-full px-2.5 py-1.5 rounded bg-obsidian border border-white/10 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-cyan/50 font-mono"
+          placeholder="Filter by name or tech, e.g. React"
+          aria-label="Filter projects by name or technology"
+          className="w-full px-2.5 py-1.5 rounded bg-obsidian border border-white/10 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-cyan/50"
         />
       </div>
 
@@ -245,23 +216,11 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5 flex-shrink-0">
-                          <span
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono border ${getModeBadgeClass(
-                              project.presentationMode
-                            )}`}
-                            title={`Presentation Mode: ${project.presentationMode}`}
-                          >
-                            {getModeIcon(project.presentationMode)}
-                            <span className="hidden sm:inline">
-                              {project.presentationMode === 'LIVE_EMBED'
-                                ? 'LIVE'
-                                : project.presentationMode === 'VIDEO_DEMO'
-                                ? 'DEMO'
-                                : 'SHOTS'}
-                            </span>
-                          </span>
-                        </div>
+                        <span
+                          className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] border ${mediaBadgeClass(project.presentationMode)}`}
+                        >
+                          {MEDIA_LABEL[project.presentationMode]}
+                        </span>
                       </button>
                     );
                   })}
@@ -270,14 +229,6 @@ export const DomainTreeSidebar: React.FC<DomainTreeSidebarProps> = ({
             </div>
           );
         })}
-      </div>
-
-      {/* Bottom Status Footnote */}
-      <div className="p-3 border-hairline-t bg-obsidian/40 text-[11px] font-mono text-slate-500 flex items-center justify-between">
-        <span>{projects.length} projects indexed</span>
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">
-          Data-driven
-        </span>
       </div>
     </aside>
   );

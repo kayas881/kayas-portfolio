@@ -9,6 +9,7 @@ import {
   Database, 
   ArrowRight,
 } from 'lucide-react';
+import { MEDIA_LABEL } from '../lib/labels';
 
 interface SystemTopologyProps {
   projects: Project[];
@@ -70,8 +71,8 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
     { id: 'tech-postgres', name: 'PostgreSQL / Supabase', category: 'database' },
     { id: 'tech-typescript', name: 'TypeScript', category: 'language' },
     { id: 'tech-python', name: 'Python runtime', category: 'language' },
-    { id: 'tech-ai', name: 'Models & vector workflows', category: 'ai' },
-    { id: 'tech-infra', name: 'Deployment & infrastructure', category: 'infra' },
+    { id: 'tech-ai', name: 'Data & models', category: 'ai' },
+    { id: 'tech-infra', name: 'Tooling & infrastructure', category: 'infra' },
   ];
   const techMatchers: Record<string, (project: Project) => boolean> = {
     'tech-react': (project) => /react|next\.js|expo/.test(allTech(project)),
@@ -143,12 +144,12 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
 
   return (
     <div className="w-full h-full flex flex-col bg-obsidian-deep overflow-hidden select-none relative">
-      {/* Topology Toolbar */}
+      {/* Title and domain filter */}
       <div className="h-12 bg-workbench-panel/90 glass-panel border-hairline-b px-4 flex items-center justify-between z-10 flex-shrink-0">
         <div className="flex items-center space-x-3">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-slate-200">
-            <Network className="w-4 h-4 text-accent-cyan" />
-            <span>Interactive System Topology Graph</span>
+          <div className="flex flex-shrink-0 items-center gap-2 whitespace-nowrap text-xs font-semibold text-slate-200">
+            <Network className="w-4 h-4 text-slate-400" aria-hidden="true" />
+            <span>Stack map</span>
           </div>
 
           <span className="text-slate-600">|</span>
@@ -171,7 +172,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
                 onClick={() => setSelectedDomain(domain as ProjectCategory)}
                 className={`px-2.5 py-1 rounded text-[11px] whitespace-nowrap transition-all ${
                   selectedDomain === domain
-                    ? 'bg-accent-indigo/20 text-indigo-300 font-medium border border-indigo-500/30'
+                    ? 'bg-white/10 text-white font-medium border border-white/20'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -181,11 +182,8 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
-          <span className="hidden md:inline text-[11px]">Hover any node to trace architecture · Click to open Workbench</span>
-          <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-accent-emerald">
-            Live Interactive Canvas
-          </span>
+        <div className="hidden flex-shrink-0 items-center whitespace-nowrap pl-3 text-[11px] text-slate-400 2xl:flex">
+          <span>Hover to trace connections · Click a project to open it</span>
         </div>
       </div>
 
@@ -216,9 +214,9 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
             </defs>
 
             {/* Tier Column Section Markers */}
-            <text x={150} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">TIER 1 · DOMAINS</text>
-            <text x={600} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">TIER 2 · FLAGSHIP SYSTEMS</text>
-            <text x={1050} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">TIER 3 · SHARED INFRASTRUCTURE</text>
+            <text x={150} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">DOMAINS</text>
+            <text x={600} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">PROJECTS</text>
+            <text x={1050} y={28} textAnchor="middle" fill="#64748B" fontSize="10" fontFamily="Geist Mono, monospace" fontWeight="600" letterSpacing="0.08em">SHARED TECHNOLOGIES</text>
 
             {/* EDGES: Domain Hubs to Projects (Left -> Center Cubic Bézier Curves) */}
             {projects.map((proj) => {
@@ -304,7 +302,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
                   onMouseLeave={() => setHoveredNode(null)}
                   tabIndex={0}
                   role="button"
-                  aria-label={`Filter topology by ${domain}`}
+                  aria-label={`Filter stack map by ${domain}`}
                   opacity={isDimmed ? 0.3 : 1}
                   style={{ transition: 'all 0.3s ease' }}
                 >
@@ -399,17 +397,9 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
               const isHovered = hoveredNode === proj.id;
               const isDimmed = isNodeDimmed(proj.id, proj.category);
 
-              const badgeText = proj.presentationMode === 'LIVE_EMBED' 
-                ? 'LIVE' 
-                : proj.presentationMode === 'VIDEO_DEMO' 
-                ? 'VIDEO' 
-                : 'SHOTS';
-
-              const badgeColor = proj.presentationMode === 'LIVE_EMBED'
-                ? '#10B981'
-                : proj.presentationMode === 'VIDEO_DEMO'
-                ? '#6366F1'
-                : '#06B6D4';
+              // Same wording as everywhere else; green marks a live site, the rest stay neutral.
+              const badgeText = MEDIA_LABEL[proj.presentationMode];
+              const badgeColor = proj.presentationMode === 'LIVE_EMBED' ? '#10B981' : '#94A3B8';
 
               return (
                 <g
@@ -459,7 +449,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
                     className="shadow-panel"
                   />
 
-                  {/* Status Indicator Dot */}
+                  {/* Dot: green when the project has a live site */}
                   <circle
                     cx={coord.x - cardWidth / 2 + 16}
                     cy={coord.y - 7}
@@ -487,14 +477,14 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
                     fontSize="9.5"
                     fontFamily="Geist Mono, monospace"
                   >
-                    {proj.techStack.primaryLanguage} • Est. {proj.year}
+                    {proj.techStack.primaryLanguage} · {proj.year}
                   </text>
 
                   {/* Mode Badge Pill */}
                   <rect
-                    x={coord.x + cardWidth / 2 - 60}
+                    x={coord.x + cardWidth / 2 - 80}
                     y={coord.y + 3}
-                    width={48}
+                    width={68}
                     height={16}
                     rx={4}
                     fill="#090A0F"
@@ -502,7 +492,7 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
                     strokeWidth={1}
                   />
                   <text
-                    x={coord.x + cardWidth / 2 - 36}
+                    x={coord.x + cardWidth / 2 - 46}
                     y={coord.y + 14}
                     textAnchor="middle"
                     fill={badgeColor}
@@ -522,21 +512,17 @@ export const SystemTopology: React.FC<SystemTopologyProps> = ({ projects, onSele
             <div className="flex items-center space-x-4">
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent-emerald" />
-                <span>Live Interactive Embed</span>
+                <span>Has a live site</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent-indigo" />
-                <span>Video Walkthrough</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan" />
-                <span>Screen & Blueprint Inspector</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+                <span>Shown by video or screenshots</span>
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-slate-400">Click any project to switch to Workbench</span>
-              <ArrowRight className="w-3.5 h-3.5 text-accent-cyan" />
+              <span className="text-slate-400">Click a project to open it in the workbench</span>
+              <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
             </div>
           </div>
         </div>

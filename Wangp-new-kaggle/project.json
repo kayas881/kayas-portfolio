@@ -1,7 +1,7 @@
 {
   "id": "wangp-kaggle",
   "localDirectory": "Wangp-new-kaggle",
-  "title": "WanGP Kaggle GPU Orchestrator",
+  "title": "WanGP on Kaggle",
   "slug": "wangp-kaggle-orchestrator",
   "category": "Data Science & ML Infrastructure",
   "tagline": "Making room for checkpoints on a T4.",

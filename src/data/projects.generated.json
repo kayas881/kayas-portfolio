@@ -364,7 +364,7 @@
   {
     "id": "kayas-assistant",
     "localDirectory": "Kayas-assistant",
-    "title": "Kayas AI Assistant",
+    "title": "Kayas Assistant",
     "slug": "kayas-assistant",
     "category": "Autonomous & AI Systems",
     "tagline": "How does the assistant find a Windows control?",
@@ -443,7 +443,7 @@
       "primaryEmbedUrl": null,
       "coverImage": {
         "path": "Kayas-assistant/walkthrough-poster.jpg",
-        "alt": "Kayas AI Assistant CLI walkthrough showing the local desktop agent session",
+        "alt": "Kayas Assistant CLI walkthrough showing the local desktop agent session",
         "webPath": "/projects/kayas-assistant/walkthrough-poster.jpg",
         "sourcePath": "Kayas-assistant/walkthrough-poster.jpg"
       },
@@ -453,7 +453,7 @@
   {
     "id": "kayas-watch",
     "localDirectory": "kayas-watch",
-    "title": "Saral Watch (Kayas-Watch)",
+    "title": "Saral Watch",
     "slug": "saral-watch",
     "category": "OS & Monitoring Interfaces",
     "tagline": "Why did this website check fail?",
@@ -572,7 +572,7 @@
   {
     "id": "dental-system-management",
     "localDirectory": "dental system management",
-    "title": "Dental Lab Management System",
+    "title": "Dental Lab Management",
     "slug": "dental-lab-management",
     "category": "Full-Stack Platforms",
     "tagline": "Completed freelance project for a dental lab.",
@@ -709,7 +709,7 @@
   {
     "id": "college-chatbot",
     "localDirectory": "college chatbot",
-    "title": "St. Xavier's College Assistant Chatbot",
+    "title": "College Assistant Chatbot",
     "slug": "college-assistant-chatbot",
     "category": "Autonomous & AI Systems",
     "tagline": "From a college document to an answer.",
@@ -800,7 +800,7 @@
   {
     "id": "wangp-kaggle",
     "localDirectory": "Wangp-new-kaggle",
-    "title": "WanGP Kaggle GPU Orchestrator",
+    "title": "WanGP on Kaggle",
     "slug": "wangp-kaggle-orchestrator",
     "category": "Data Science & ML Infrastructure",
     "tagline": "Making room for checkpoints on a T4.",

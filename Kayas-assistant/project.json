@@ -1,7 +1,7 @@
 {
   "id": "kayas-assistant",
   "localDirectory": "Kayas-assistant",
-  "title": "Kayas AI Assistant",
+  "title": "Kayas Assistant",
   "slug": "kayas-assistant",
   "category": "Autonomous & AI Systems",
   "tagline": "How does the assistant find a Windows control?",
@@ -80,7 +80,7 @@
     "primaryEmbedUrl": null,
     "coverImage": {
       "path": "Kayas-assistant/walkthrough-poster.jpg",
-      "alt": "Kayas AI Assistant CLI walkthrough showing the local desktop agent session"
+      "alt": "Kayas Assistant CLI walkthrough showing the local desktop agent session"
     },
     "screenshots": []
   }

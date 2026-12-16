@@ -38,38 +38,36 @@ const quickLinks = [
 const selectedCards = [
   {
     id: 'cpi-research',
-    title: 'CPI · When should a voice assistant interrupt?',
+    headline: 'When should a voice assistant interrupt?',
     summary: 'I tested 48 recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3 to 4 of 11 opportunities. The assistant still couldn’t verify a mistake in time.',
     action: 'Explore the timing experiment',
-    label: 'Independent research · Completed',
+    label: 'CPI Research · Independent research · Completed',
     wide: true,
   },
   {
     id: 'kayas-assistant',
-    title: 'Kayas Assistant',
     summary: 'What happens after I ask my computer to do something? Follow a spoken instruction through the model, the tools and the Windows controls the assistant tries to use.',
     action: 'Follow a spoken command',
   },
   {
     id: 'dental-system-management',
-    title: 'Dental Lab Management',
     label: 'Completed freelance project',
     summary: 'A dental lab showed me how an order moves from clinic to technician and back. I built and deployed an app around that process.',
     action: 'Read the project summary',
   },
   {
     id: 'kayas-watch',
-    title: 'Saral Watch',
     summary: 'A website check failed. Was it DNS, the certificate, or the server? Open the dashboard and the code that works out what happened.',
     action: 'Inspect a failed check',
   },
 ];
 
+// Card and row titles come from each project's own data, so a project has one name everywhere.
 const moreProjects = [
-  { id: 'gymnos', title: 'Gymnos', summary: 'Gym operations and a hackathon voice logger' },
-  { id: 'raceos', title: 'Race-OS', summary: 'Transactions, invoices and tax estimates for creators' },
-  { id: 'wangp-kaggle', title: 'WanGP on Kaggle', summary: 'An upstream adaptation for T4 sessions' },
-  { id: 'college-chatbot', title: 'College Assistant Chatbot', summary: 'Diploma project adapting a PDF chatbot starter' },
+  { id: 'gymnos', summary: 'Gym operations and a hackathon voice logger' },
+  { id: 'raceos', summary: 'Transactions, invoices and tax estimates for creators' },
+  { id: 'wangp-kaggle', summary: 'An upstream adaptation for T4 sessions' },
+  { id: 'college-chatbot', summary: 'Diploma project adapting a PDF chatbot starter' },
 ];
 
 // `landing-target` marks a panel that an in-page link can jump to. The panels
@@ -117,8 +115,7 @@ export function RecruiterLanding({
         <div className="landing-grid absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-16">
           <div className="max-w-3xl">
-            <div className="mb-4 flex items-center gap-3 font-mono text-xs text-emerald-300 sm:mb-6">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <div className="mb-4 font-mono text-xs text-slate-400 sm:mb-6">
               Ayan Salmani · Kayas
             </div>
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4rem]">
@@ -186,10 +183,10 @@ export function RecruiterLanding({
                       : <div className="landing-grid flex h-full items-center justify-center"><Briefcase className="h-9 w-9 text-cyan-400/70" aria-hidden="true" /></div>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                    <span className="text-[11px] uppercase tracking-wider text-slate-400">
                       {card.label ?? project.category}
                     </span>
-                    <h3 className="mt-2 text-xl font-semibold text-white">{card.title}</h3>
+                    <h3 className="mt-2 text-xl font-semibold text-white">{card.headline ?? project.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-400">{card.summary}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-cyan-300">{card.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
                   </div>
@@ -200,7 +197,7 @@ export function RecruiterLanding({
         </div>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="More work">
-          {moreProjects.map(({ id, title, summary }) => {
+          {moreProjects.map(({ id, summary }) => {
             const project = byId.get(id);
             if (!project) return null;
             const thumb = project.media.coverImage ?? project.media.screenshots?.find((shot) => shot.isHero) ?? project.media.screenshots?.[0];
@@ -211,7 +208,7 @@ export function RecruiterLanding({
                     <img src={thumb.webPath} alt="" className="aspect-video w-16 shrink-0 rounded border border-white/10 bg-obsidian object-cover object-top" loading="lazy" />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{title}</span>
+                    <span className="block text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{project.title}</span>
                     <span className="mt-0.5 block text-xs leading-5 text-slate-400">{summary}</span>
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-cyan-300" aria-hidden="true" />
@@ -223,7 +220,7 @@ export function RecruiterLanding({
         <div className="mt-8 border-t border-white/10 pt-6">
           <div className="flex flex-wrap items-center gap-3">
             <button onClick={onOpenWorkbench} className="landing-primary-action">All projects <ArrowRight className="h-4 w-4" /></button>
-            <button onClick={onOpenTopology} className="landing-secondary-action"><Network className="h-4 w-4" /> View system topology</button>
+            <button onClick={onOpenTopology} className="landing-secondary-action"><Network className="h-4 w-4" aria-hidden="true" /> View the stack map</button>
           </div>
           <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label="Filter projects by area">
             {areas.map((key) => (
@@ -259,7 +256,7 @@ export function RecruiterLanding({
           <ul className="mt-4 space-y-2 text-sm">
             <li>{projectLink('kayas-watch', 'Saral Watch diagnosis and retention')}</li>
             <li>{projectLink('gymnos', 'Gymnos member-save workflow')}</li>
-            <li>{projectLink('kayas-assistant', 'Kayas Assistant’s Windows perception')}</li>
+            <li>{projectLink('kayas-assistant', 'How Kayas Assistant finds Windows controls')}</li>
           </ul>
         </section>
         <section id="experiments" className={pathPanel} aria-labelledby="experiments-heading">

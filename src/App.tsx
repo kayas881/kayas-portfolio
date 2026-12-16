@@ -7,7 +7,6 @@ import { ProjectStage } from './components/ProjectStage';
 import { ArchitectureInspector } from './components/ArchitectureInspector';
 import { SystemTopology } from './components/SystemTopology';
 import { CommandPalette } from './components/CommandPalette';
-import { EngineerDossierModal } from './components/EngineerDossierModal';
 import { RecruiterLanding } from './components/RecruiterLanding';
 
 export type PortfolioView = 'home' | 'workbench' | 'topology';
@@ -110,7 +109,6 @@ export function App() {
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false);
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [dossierOpen, setDossierOpen] = useState(false);
 
   // History bookkeeping. A view or project change the visitor makes adds a
   // history entry, so Back returns to the previous view. The first render and
@@ -185,9 +183,9 @@ export function App() {
     if (currentView === 'home') {
       document.title = 'Ayan Salmani (Kayas) · Software Engineer · Full-stack & Applied AI';
     } else if (currentView === 'topology') {
-      document.title = 'System Topology · Ayan Salmani';
+      document.title = 'Stack map · Ayan Salmani';
     } else {
-      document.title = `${selectedProject.title} · Engineering Workbench`;
+      document.title = `${selectedProject.title} · Ayan Salmani`;
     }
   }, [currentView, selectedProject.title]);
 
@@ -255,18 +253,13 @@ export function App() {
     setCurrentView('workbench');
   };
 
-  const liveProjectsCount = projects.filter((p) => p.presentationMode === 'LIVE_EMBED' || p.liveUrl).length;
-
   return (
     <div className="min-h-screen bg-obsidian text-slate-100 flex flex-col font-sans">
-      {/* Top Telemetry & Global Controls */}
+      {/* Header: identity, view switcher, résumé, search */}
       <TopTelemetryBar
         currentView={currentView}
         onViewChange={changeView}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-        onOpenDossier={() => setDossierOpen(true)}
-        projectCount={projects.length}
-        liveCount={liveProjectsCount}
         onOpenMobileSidebar={() => {
           setMobileSidebarOpen(true);
           setMobileInspectorOpen(false);
@@ -299,7 +292,7 @@ export function App() {
           />
         ) : currentView === 'workbench' ? (
           <>
-            {/* Left Domain Tree Sidebar (Desktop inline, Mobile slide-over drawer) */}
+            {/* Project list (inline on desktop, slide-over drawer on small screens) */}
             <div
               className={`
                 lg:sticky lg:top-14 lg:flex lg:z-20 lg:self-start
@@ -317,7 +310,7 @@ export function App() {
               />
             </div>
 
-            {/* Central Polymorphic Project Stage (Full width on mobile/tablet) */}
+            {/* The open project */}
             <div className="flex-1 w-full min-w-0 flex flex-col relative">
               <ProjectStage
                 project={selectedProject}
@@ -330,7 +323,7 @@ export function App() {
               />
             </div>
 
-            {/* Right Under-the-Hood Inspector (Desktop inline, Mobile slide-over drawer) */}
+            {/* Project details (inline on desktop, slide-over drawer on small screens) */}
             <div
               className={`
                 lg:sticky lg:top-14 lg:flex lg:z-20 lg:self-start
@@ -347,7 +340,7 @@ export function App() {
             </div>
           </>
         ) : (
-          /* System Topology Graph View */
+          /* Stack map */
           <SystemTopology
             projects={projects}
             onSelectProject={handleSelectFromTopology}
@@ -355,20 +348,10 @@ export function App() {
         )}
       </main>
 
-      {/* Global Cmd+K Command Palette Modal */}
+      {/* Search (Ctrl+K / ⌘K) */}
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
-        projects={projects}
-        onSelectProject={handleSelectProject}
-        onSwitchView={changeView}
-        onOpenDossier={() => setDossierOpen(true)}
-      />
-
-      {/* Recruiter & Engineer Dossier Drawer */}
-      <EngineerDossierModal
-        isOpen={dossierOpen}
-        onClose={() => setDossierOpen(false)}
         projects={projects}
         onSelectProject={handleSelectProject}
         onSwitchView={changeView}
