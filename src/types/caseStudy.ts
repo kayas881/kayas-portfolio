@@ -12,7 +12,9 @@ export type CaseStudyBlock =
   /** One of the project's own images, with its pixel size so the page does not jump. */
   | { type: 'figure'; src: string; alt: string; caption: string; width: number; height: number }
   /** Where a claim can be checked: a commit, a file or a published figure. */
-  | { type: 'evidence'; blocks: CaseStudyBlock[] };
+  | { type: 'evidence'; blocks: CaseStudyBlock[] }
+  /** The project's listening demo, where the study places it. */
+  | { type: 'demo' };
 
 /** One case study, written as case-study.md in its project's folder. */
 export interface CaseStudy {

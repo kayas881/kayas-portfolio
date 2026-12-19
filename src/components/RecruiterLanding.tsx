@@ -211,6 +211,30 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
     );
   };
 
+  /** One of two cards side by side: the whole image above the text, so a chart is never cropped. */
+  const pairCard = (entry: WorkEntry) => {
+    const project = byId.get(entry.id);
+    if (!project) return null;
+    const badge = entryBadge(project);
+    return (
+      <article key={entry.id} className={`${cardFrame} flex flex-col overflow-hidden`}>
+        <div className="w-full border-b border-white/10 bg-obsidian">{cardImage(project, 'h-auto w-full')}</div>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <span className={cardLabel}>{entry.label} · {project.year}</span>
+            <span className={`${cardBadge} ${badge.className}`}>{badge.label}</span>
+          </div>
+          <h4 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">{cardTitleLink(project, entry)}</h4>
+          {entry.headline && <p className="mt-1 text-sm text-slate-300">{project.title}</p>}
+          <p className="mt-2 text-sm leading-6 text-slate-400">{entry.summary}</p>
+          <span className={`${cardAction} pt-5`} aria-hidden="true">
+            {entry.action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </div>
+      </article>
+    );
+  };
+
   /**
    * A card in a row of cards. On a phone it is compact: a thumbnail beside the
    * title, with the summary underneath at full width. From tablet width up the
@@ -249,11 +273,18 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
     <section key={group.id} aria-labelledby={`work-${group.id}`} className="min-w-0">
       <h3 id={`work-${group.id}`} className="text-lg font-semibold text-white">{group.title}</h3>
       <p className="mt-1 text-sm leading-6 text-slate-400">{group.proof}</p>
-      <div className={`mt-4 grid gap-5 ${group.layout === 'feature' ? '' : group.layout === 'row' ? 'sm:grid-cols-2 xl:grid-cols-4' : 'sm:grid-cols-2'}`}>
-        {group.entries.map(group.layout === 'feature' ? featureCard : smallCard)}
+      <div className={`mt-4 grid gap-5 ${GROUP_GRID[group.layout]}`}>
+        {group.entries.map(group.layout === 'feature' ? featureCard : group.layout === 'pair' ? pairCard : smallCard)}
       </div>
     </section>
   );
+
+  const GROUP_GRID: Record<WorkGroup['layout'], string> = {
+    feature: '',
+    pair: 'lg:grid-cols-2',
+    row: 'sm:grid-cols-2 xl:grid-cols-4',
+    half: 'sm:grid-cols-2',
+  };
 
   const fullGroups = workGroups.filter((group) => group.layout !== 'half');
   const halfGroups = workGroups.filter((group) => group.layout === 'half');
@@ -265,7 +296,8 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
     datasetGroups.set(key, [...(datasetGroups.get(key) ?? []), dataset]);
   }
   const orderedDatasetGroups = [...datasetGroups.entries()].sort(([a], [b]) => Number(a === '') - Number(b === ''));
-  const datasetDates = [...new Set(listedDatasets.map((dataset) => dataset.asOf))].sort();
+  // A count of zero is not shown, so its date is not cited either.
+  const datasetDates = [...new Set(listedDatasets.filter((dataset) => dataset.downloads > 0).map((dataset) => dataset.asOf))].sort();
 
   const latestProject = byId.get(profile.facts.latest.projectId);
 
@@ -282,7 +314,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
               I build full-stack software and test voice AI.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
-              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. My independent research started with a question about timing. Can a voice assistant catch a mistake before I correct myself?
+              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. My independent research started with a question about timing. Can a voice assistant catch a mistake before I correct myself? That led to a second. Does the speech recognizer write the mistake down at all?
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <a href="#featured-work" className="landing-primary-action">
@@ -377,9 +409,10 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
           <div className={splitInner}>
             <div>
               <h2 id="case-studies-heading" className={sectionHeading}>Case studies</h2>
-              <p className={sectionIntro}>Two longer accounts of what went wrong in a project, and what I did about it.</p>
+              <p className={sectionIntro}>Three longer accounts of a project: what worked, what went wrong and what I did about it.</p>
             </div>
-            <ul className="grid min-w-0 gap-5 md:grid-cols-2">
+            {/* With an odd number of studies the first, the newest, takes the full row. */}
+            <ul className="grid min-w-0 gap-5 md:grid-cols-2 md:[&>li:first-child:nth-last-child(odd)]:col-span-2">
               {caseStudies.map((study) => {
                 const about = byId.get(study.projectId);
                 return (
@@ -441,8 +474,12 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
                             <span>{dataset.size}</span>
                             <span aria-hidden="true">·</span>
                             <span>{dataset.licence}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{dataset.downloads.toLocaleString('en-GB')} downloads</span>
+                            {dataset.downloads > 0 && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span>{dataset.downloads.toLocaleString('en-GB')} downloads</span>
+                              </>
+                            )}
                           </p>
                         </li>
                       ))}
@@ -450,9 +487,11 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
                   </div>
                 );
               })}
-              <p className="text-xs text-slate-400">
-                Download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
-              </p>
+              {datasetDates.length > 0 && (
+                <p className="text-xs text-slate-400">
+                  Download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
+                </p>
+              )}
             </div>
           </div>
         </section>

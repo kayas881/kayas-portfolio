@@ -18,7 +18,7 @@ def render() -> None:
     doc = pdf.open()
     doc.set_metadata({"title": "Ayan Salmani - Software Engineer", "author": "Ayan Salmani"})
     page = doc.new_page(width=WIDTH, height=HEIGHT)
-    y = 32.0
+    y = 29.0
     section = ""
     for i, line in enumerate(SOURCE.read_text(encoding="utf8").splitlines()):
         if not line:
@@ -29,7 +29,7 @@ def render() -> None:
         if heading:
             section = line[3:]
         size = {0: 23, 1: 11.5, 2: 9.6, 3: 9.45}.get(i, 12.5 if heading else 10.6)
-        gap = 11 if heading else 5.3 if line.startswith("**") and section == "Experience" else 4.7
+        gap = 10 if heading else 4.8 if line.startswith("**") and section == "Experience" else 4.2
         y += gap + size
         indent = MARGIN + (11 if bullet else 0)
         x = indent

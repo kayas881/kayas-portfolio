@@ -1,4 +1,5 @@
 import type { PresentationMode, Project } from '../types/project';
+import demos from '../data/demos.generated.json';
 
 /**
  * One vocabulary for the whole site, so a badge in the sidebar, the search
@@ -17,14 +18,19 @@ export const LIVE_BADGE = 'bg-emerald-500/10 text-emerald-300 border-emerald-500
 export const mediaBadgeClass = (mode: PresentationMode) =>
   mode === 'LIVE_EMBED' ? LIVE_BADGE : NEUTRAL_BADGE;
 
+/** A project with a listening demo has something to try, which says more than its gallery. */
+const hasDemo = (id: string) => Object.prototype.hasOwnProperty.call(demos, id);
+
 /**
  * The badge shown beside an entry in lists. Projects are labelled by how they
  * are shown; a contribution has no media, so it is labelled by what it is.
  */
-export const entryBadge = (entry: Pick<Project, 'kind' | 'presentationMode'>) =>
-  entry.presentationMode
-    ? { label: MEDIA_LABEL[entry.presentationMode], className: mediaBadgeClass(entry.presentationMode) }
-    : { label: entry.kind === 'contribution' ? 'Pull request' : 'Write-up', className: NEUTRAL_BADGE };
+export const entryBadge = (entry: Pick<Project, 'id' | 'kind' | 'presentationMode'>) =>
+  hasDemo(entry.id)
+    ? { label: 'Interactive demo', className: NEUTRAL_BADGE }
+    : entry.presentationMode
+      ? { label: MEDIA_LABEL[entry.presentationMode], className: mediaBadgeClass(entry.presentationMode) }
+      : { label: entry.kind === 'contribution' ? 'Pull request' : 'Write-up', className: NEUTRAL_BADGE };
 
 /** How a project's status reads on its page. */
 export const STATUS_LABEL: Record<Project['status'], string> = {

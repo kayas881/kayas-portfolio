@@ -72,9 +72,9 @@ export const profile = {
     now: 'Interning at Saral Infosoft (web development) and Soryouth Renewable Energy (CRM), both since June 2026.',
     studying: 'B.E. in Electronics and Telecommunication Engineering at Shah & Anchor Kutchhi Engineering College, 2024–2027.',
     latest: {
-      text: 'A fix for the ElevenLabs CLI, sent as a pull request in December 2026. It is open and awaiting review.',
-      projectId: 'elevenlabs-cli',
-      linkLabel: 'Read about the fix',
+      text: 'A second voice AI study: do speech recognizers correct a wrong spoken answer? Published on 19 December 2026 with its report, recordings and transcripts.',
+      projectId: 'numerical-asr-fidelity',
+      linkLabel: 'See the study',
     },
   },
   portrait: {

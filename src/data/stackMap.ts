@@ -31,4 +31,8 @@ export const sharedTechnologies: SharedTechnology[] = [
   { id: 'pytorch', name: 'PyTorch', cluster: 'Python and models', match: /^PyTorch/i },
   // Qwen Image (in WanGP) is an image model and is not counted here.
   { id: 'qwen', name: 'Qwen language models', cluster: 'Python and models', match: /^Qwen(?! Image)/i },
+  // Faster-Whisper in the assistant, Whisper small.en in the second study.
+  { id: 'whisper', name: 'Whisper', cluster: 'Python and models', match: /\bWhisper\b/i },
+  { id: 'sherpa-onnx', name: 'sherpa-onnx', cluster: 'Python and models', match: /^sherpa-onnx$/i },
+  { id: 'kaggle', name: 'Kaggle', cluster: 'Python and models', match: /^Kaggle\b/i },
 ];

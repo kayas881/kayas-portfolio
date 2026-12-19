@@ -2,13 +2,14 @@ import React from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import type { CaseStudy, CaseStudyBlock, InlineNode } from '../types/caseStudy';
 import type { Project } from '../types/project';
+import { demoFor, ListeningDemo } from './ListeningDemo';
 
 interface CaseStudyPageProps {
   study: CaseStudy;
   /** The project this study is about. */
   project?: Project;
-  /** The other study, offered at the end. */
-  otherStudy?: CaseStudy;
+  /** The study after this one, offered at the end. After the last comes the first. */
+  nextStudy?: CaseStudy;
   onOpenProject: (projectKey: string) => void;
   onOpenCaseStudy: (slug: string) => void;
   onBackToOverview: () => void;
@@ -28,7 +29,7 @@ const inPlace = (action: () => void) => (event: React.MouseEvent) => {
 export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
   study,
   project,
-  otherStudy,
+  nextStudy,
   onOpenProject,
   onOpenCaseStudy,
   onBackToOverview,
@@ -121,6 +122,15 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
               )}
             </figure>
           );
+        case 'demo': {
+          const demo = demoFor(study.projectId);
+          // A little wider than the text, like the figures.
+          return demo ? (
+            <div key={index} className="mt-8 text-base lg:-mx-16">
+              <ListeningDemo demo={demo} headingLevel={3} />
+            </div>
+          ) : null;
+        }
         case 'evidence':
           return (
             <aside key={index} className="mt-6 rounded-lg border border-white/10 bg-workbench-panel px-4 py-3 text-[15px] leading-7 text-slate-300 sm:px-5">
@@ -182,16 +192,16 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
               <span className="mt-2 block text-lg font-semibold text-white group-hover:text-cyan-100">Overview</span>
             </a>
           )}
-          {otherStudy && (
+          {nextStudy && (
             <a
-              href={caseStudyHref(otherStudy.slug)}
-              onClick={inPlace(() => onOpenCaseStudy(otherStudy.slug))}
+              href={caseStudyHref(nextStudy.slug)}
+              onClick={inPlace(() => onOpenCaseStudy(nextStudy.slug))}
               className="group rounded-xl border border-white/10 bg-workbench-panel p-5 transition hover:border-cyan-300/40 sm:text-right"
             >
               <span className="flex items-center gap-2 text-sm text-slate-400 sm:justify-end">
-                Other case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Next case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="mt-2 block text-lg font-semibold text-white group-hover:text-cyan-100">{otherStudy.title}</span>
+              <span className="mt-2 block text-lg font-semibold text-white group-hover:text-cyan-100">{nextStudy.title}</span>
             </a>
           )}
         </nav>

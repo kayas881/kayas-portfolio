@@ -4,7 +4,8 @@
  * A dataset is a row on that shelf, not a page of its own: it links out to
  * Hugging Face and back to the project it belongs to. Sizes come from each
  * dataset's own statistics.json or data files. Download counts change, so each
- * carries the date it was read.
+ * carries the date it was read. A count of zero is not shown: a dataset a few
+ * hours old has nothing to report yet.
  */
 export interface PublishedDataset {
   id: string;
@@ -26,14 +27,50 @@ export interface PublishedDataset {
 
 export const publishedDatasets: PublishedDataset[] = [
   {
+    id: 'numerical-asr-fidelity',
+    name: 'Numerical ASR Fidelity transcripts',
+    summary: 'What three recognizers wrote for every clip in the study, with each answer classified.',
+    size: '3,456 transcripts',
+    licence: 'CC BY 4.0',
+    downloads: 0,
+    likes: 0,
+    asOf: '2026-12-19',
+    url: 'https://huggingface.co/datasets/kayas/numerical-asr-fidelity',
+    parent: 'numerical-asr-fidelity',
+  },
+  {
+    id: 'numerical-asr-fidelity-audio',
+    name: 'Numerical ASR Fidelity audio',
+    summary: 'The original recordings, AI-generated with Kokoro-82M, each linked to its clip and to every transcript made from it.',
+    size: '2,096 recordings (4 hours 15 minutes)',
+    licence: 'CC BY 4.0',
+    downloads: 0,
+    likes: 0,
+    asOf: '2026-12-19',
+    url: 'https://huggingface.co/datasets/kayas/numerical-asr-fidelity-audio',
+    parent: 'numerical-asr-fidelity',
+  },
+  {
+    id: 'numerical-asr-fidelity-espeak',
+    name: 'Numerical ASR Fidelity eSpeak NG audio',
+    summary: 'Engineering audio from the first voice the study tried, before it was replaced.',
+    size: '149 recordings',
+    licence: 'GPL 3.0 or later',
+    downloads: 0,
+    likes: 0,
+    asOf: '2026-12-19',
+    url: 'https://huggingface.co/datasets/kayas/numerical-asr-fidelity-espeak',
+    parent: 'numerical-asr-fidelity',
+  },
+  {
     id: 'cpi-synthetic-reasoning',
     name: 'CPI Synthetic Reasoning',
     summary: 'Mechanically verified arithmetic scripts for testing when a claim becomes wrong.',
     size: '1,240 scripts in 124 groups',
     licence: 'CC BY 4.0',
-    downloads: 43,
+    downloads: 46,
     likes: 0,
-    asOf: '2026-12-16',
+    asOf: '2026-12-19',
     url: 'https://huggingface.co/datasets/kayas/cpi-synthetic-reasoning',
     parent: 'cpi-research',
   },
@@ -43,9 +80,9 @@ export const publishedDatasets: PublishedDataset[] = [
     summary: 'Transcript prefixes labelled with what the speaker has claimed, quoted, corrected or retracted so far.',
     size: '1,440 prefixes in 80 groups',
     licence: 'CC BY 4.0',
-    downloads: 38,
+    downloads: 96,
     likes: 0,
-    asOf: '2026-12-16',
+    asOf: '2026-12-19',
     url: 'https://huggingface.co/datasets/kayas/cpi-causal-semantic-evaluation',
     parent: 'cpi-research',
   },
@@ -55,9 +92,9 @@ export const publishedDatasets: PublishedDataset[] = [
     summary: 'Recordings from one speaker, with listener judgments of when an interruption would be appropriate.',
     size: '48 recordings (9 minutes) and 4 retakes',
     licence: 'CC BY 4.0',
-    downloads: 37,
+    downloads: 81,
     likes: 0,
-    asOf: '2026-12-16',
+    asOf: '2026-12-19',
     url: 'https://huggingface.co/datasets/kayas/cpi-human-speech',
     parent: 'cpi-research',
   },
@@ -67,9 +104,9 @@ export const publishedDatasets: PublishedDataset[] = [
     summary: 'Tool-calling conversations in which a call fails and the assistant recovers.',
     size: '500 conversations',
     licence: 'Apache 2.0',
-    downloads: 63,
+    downloads: 77,
     likes: 1,
-    asOf: '2026-12-16',
+    asOf: '2026-12-19',
     url: 'https://huggingface.co/datasets/kayas/agent-recover-500',
     parent: null,
   },

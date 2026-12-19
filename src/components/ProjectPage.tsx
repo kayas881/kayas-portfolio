@@ -3,6 +3,7 @@ import { Project } from '../types/project';
 import type { CaseStudy } from '../types/caseStudy';
 import { formatAsOf, STACK_GROUPS, STATUS_LABEL } from '../lib/labels';
 import { ProjectMedia } from './ProjectMedia';
+import { demoFor, ListeningDemo } from './ListeningDemo';
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FileCode, GitBranch } from 'lucide-react';
 
 interface ProjectPageProps {
@@ -115,6 +116,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({
   const related = project.related ?? [];
   const limitations = project.limitations ?? [];
   const highlights = project.architectureHighlights;
+  const listeningDemo = demoFor(project.id);
 
   const headings = isContribution
     ? { background: 'The problem', work: 'What I did', detail: 'In detail', limits: 'Review status and limits' }
@@ -186,6 +188,13 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({
             )}
           </div>
         </header>
+
+        {/* Recordings a visitor can play, where the project has them */}
+        {listeningDemo && (
+          <div className="mt-8">
+            <ListeningDemo demo={listeningDemo} wide />
+          </div>
+        )}
 
         {/* Media */}
         <div className="mt-8">

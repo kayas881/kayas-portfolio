@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +14,7 @@ const publicProjectsDir = path.join(publicDir, 'projects');
 const dataDir = path.join(rootDir, 'src', 'data');
 const outputFile = path.join(dataDir, 'projects.generated.json');
 const caseStudiesFile = path.join(dataDir, 'caseStudies.generated.json');
+const demosFile = path.join(dataDir, 'demos.generated.json');
 
 // Ensure target directories exist
 if (!fs.existsSync(publicProjectsDir)) {
@@ -52,6 +54,8 @@ console.log('[compile-projects] Scanning workspace for project folders...');
 
 const entries = fs.readdirSync(rootDir, { withFileTypes: true });
 const validProjects = [];
+// Listening demos, by project id. See "Listening demos" below.
+const demos = {};
 const seenIds = new Set();
 const seenSlugs = new Set();
 const validKinds = new Set(['project', 'contribution']);
@@ -208,6 +212,28 @@ for (const entry of entries) {
       }
     };
 
+    // Listening demos
+    //
+    // A project folder may hold a listening-demo.json (written by
+    // scripts/prepare-listening-demo.py) and the recordings it names, in audio/.
+    // Each recording is checked against the hash recorded for it, so the site
+    // can only ever serve the published file, and is then copied to public/.
+    const demoPath = path.join(rootDir, entry.name, 'listening-demo.json');
+    if (fs.existsSync(demoPath)) {
+      const demo = JSON.parse(fs.readFileSync(demoPath, 'utf-8'));
+      const audioDir = path.join(destProjectDir, 'audio');
+      fs.mkdirSync(audioDir, { recursive: true });
+      for (const clip of demo.clips) {
+        const source = path.join(rootDir, entry.name, 'audio', clip.file);
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex');
+        if (digest !== clip.sha256) throw new Error(`recording "${clip.file}" does not match its published SHA-256`);
+        fs.copyFileSync(source, path.join(audioDir, clip.file));
+        clip.src = `/projects/${project.id}/audio/${encodeURIComponent(clip.file)}`;
+      }
+      demos[project.id] = demo;
+      console.log(`[compile-projects] ✓ Listening demo for "${project.title}" - ${demo.clips.length} recordings, hashes match`);
+    }
+
     validProjects.push(normalizedProject);
     console.log(`[compile-projects] ✓ Ingested "${project.title}" (${project.presentationMode ?? kind}) - ${processedScreenshots.length} screenshots`);
   } catch (err) {
@@ -219,13 +245,14 @@ for (const entry of entries) {
 // Case studies
 //
 // A project folder may hold a case-study.md: front matter (title, summary and
-// an optional slug) followed by prose in a small subset of Markdown. The prose
+// an optional slug and order) followed by prose in a small subset of Markdown. The prose
 // is parsed here so the site renders data and ships no Markdown parser.
 //
 // Supported: "## " and "### " headings, paragraphs, "- " and "1. " lists,
 // "> " blocks (shown as an evidence box), a figure on its own line written as
 // ![alt text](file.png "Caption") where the file is one of the project's
-// screenshots, and inline **bold**, *italic*, `code`, [text](https://...) and
+// screenshots, a line reading {{listen}} where the project's listening demo
+// goes, and inline **bold**, *italic*, `code`, [text](https://...) and
 // [[project-slug|text]] links. Anything else stops the build, so a study
 // cannot be published half-rendered.
 // ---------------------------------------------------------------------------
@@ -271,6 +298,10 @@ function parseBlocks(lines, context) {
       const text = line.replace(/^#{2,3}\s+/, '').trim();
       blocks.push({ type: 'heading', level, text, id: headingId(text) });
       index += 1;
+    } else if (line.trim() === '{{listen}}') {
+      if (!context.demos[context.project.id]) throw new Error('uses {{listen}} but the project has no listening-demo.json');
+      blocks.push({ type: 'demo' });
+      index += 1;
     } else if (line.startsWith('![')) {
       const figure = line.trim().match(/^!\[([^\]]+)\]\(([^\s)]+)(?:\s+"([^"]+)")?\)$/);
       if (!figure) throw new Error(`cannot read the figure "${line.slice(0, 40)}"`);
@@ -309,7 +340,7 @@ function parseBlocks(lines, context) {
       const paragraph = [];
       while (
         index < lines.length && lines[index].trim() &&
-        !/^(#|>|!\[|\||```)/.test(lines[index]) && !listItem.test(lines[index])
+        !/^(#|>|!\[|\||```|\{\{)/.test(lines[index]) && !listItem.test(lines[index])
       ) {
         paragraph.push(lines[index].trim());
         index += 1;
@@ -324,6 +355,7 @@ const countWords = (blocks) =>
   blocks.reduce((total, block) => {
     if (block.type === 'heading') return total + block.text.split(/\s+/).length;
     if (block.type === 'evidence') return total + countWords(block.blocks);
+    if (block.type === 'demo') return total;
     if (block.type === 'figure') return total + block.caption.split(/\s+/).filter(Boolean).length;
     const runs = block.type === 'list' ? block.items.flat() : block.content;
     return total + runs.reduce((sum, node) => sum + node.text.split(/\s+/).filter(Boolean).length, 0);
@@ -343,6 +375,7 @@ function parseCaseStudy(source, project, context) {
   for (const field of ['title', 'summary']) {
     if (!meta[field]) throw new Error(`front matter is missing "${field}"`);
   }
+  if (meta.order && !/^\d+$/.test(meta.order)) throw new Error('front matter "order" must be a whole number');
 
   const blocks = parseBlocks(match[2].split('\n'), context);
   if (!blocks.some((block) => block.type === 'heading')) throw new Error('has no "## " sections');
@@ -350,6 +383,7 @@ function parseCaseStudy(source, project, context) {
 
   return {
     slug: meta.slug || project.slug,
+    order: meta.order ? Number(meta.order) : 99,
     projectId: project.id,
     title: meta.title,
     summary: meta.summary,
@@ -361,7 +395,7 @@ function parseCaseStudy(source, project, context) {
 }
 
 const caseStudies = [];
-const caseContext = { projectKeys: new Set(validProjects.flatMap((project) => [project.id, project.slug])) };
+const caseContext = { demos, projectKeys: new Set(validProjects.flatMap((project) => [project.id, project.slug])) };
 
 for (const project of validProjects) {
   const studyPath = path.join(rootDir, project.localDirectory, 'case-study.md');
@@ -377,12 +411,18 @@ for (const project of validProjects) {
   }
 }
 
+// Studies with an "order" in their front matter come first, lowest number first.
+// The rest keep the order of their folders.
+caseStudies.sort((a, b) => a.order - b.order);
+for (const study of caseStudies) delete study.order;
+
 // Sort by featuredPriority (1 = highest priority)
 validProjects.sort((a, b) => (a.featuredPriority || 99) - (b.featuredPriority || 99));
 
 // Output master generated JSON
 fs.writeFileSync(outputFile, JSON.stringify(validProjects, null, 2), 'utf-8');
 fs.writeFileSync(caseStudiesFile, JSON.stringify(caseStudies, null, 2), 'utf-8');
+fs.writeFileSync(demosFile, JSON.stringify(demos, null, 2), 'utf-8');
 
 console.log('\n======================================================');
 console.log(`[compile-projects] Success! Ingested ${validProjects.length} projects into:`);

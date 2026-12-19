@@ -323,7 +323,7 @@ export function App() {
           <CaseStudyPage
             study={openStudy}
             project={projects.find((item) => item.id === openStudy.projectId)}
-            otherStudy={caseStudies.find((study) => study.slug !== openStudy.slug)}
+            nextStudy={caseStudies.length > 1 ? caseStudies[(caseStudies.indexOf(openStudy) + 1) % caseStudies.length] : undefined}
             onOpenProject={openProjectByKey}
             onOpenCaseStudy={handleOpenCaseStudy}
             onBackToOverview={() => changeView('home')}

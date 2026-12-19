@@ -24,10 +24,11 @@ export interface WorkGroup {
   /** What this group is evidence of. */
   proof: string;
   /**
-   * `feature`: one wide card. `row`: a full-width row of cards.
+   * `feature`: one wide card. `pair`: two cards side by side, each with its
+   * image above the text. `row`: a full-width row of cards.
    * `half`: shares a row with the next `half` group on wide screens.
    */
-  layout: 'feature' | 'row' | 'half';
+  layout: 'feature' | 'pair' | 'row' | 'half';
   entries: WorkEntry[];
 }
 
@@ -35,14 +36,21 @@ export const workGroups: WorkGroup[] = [
   {
     id: 'research',
     title: 'Research',
-    proof: 'One question, tested and closed with a negative result.',
-    layout: 'feature',
+    proof: 'Two voice AI studies, each published with its report, data, code and limits.',
+    layout: 'pair',
     entries: [
+      {
+        id: 'numerical-asr-fidelity',
+        label: 'Independent research',
+        headline: 'Does speech recognition correct a wrong spoken answer?',
+        summary: 'One recording of a wrong answer follows two different sums. On clean speech, three recognizers wrote the spoken number in all 358 answers that could be located, and the same recognizers did use earlier words to spell homophones. A counting control under noise was run and no recognizer passed it, so the arithmetic test under noise was not run. The recordings, transcripts and code are published.',
+        action: 'Hear the experiment',
+      },
       {
         id: 'cpi-research',
         label: 'Independent research',
         headline: 'When should a voice assistant interrupt?',
-        summary: 'I tested 48 recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3 to 4 of 11 opportunities. The assistant still couldn’t verify a mistake in time.',
+        summary: 'A replay harness gives a recognizer only the audio available at each moment. On 48 recordings from one speaker, a matching number arrived in time for 3 of 11 opportunities, and 4 with processing time set to zero. The design needed 7, and no verified mistake was accepted in time. The harness and three datasets are published.',
         action: 'Explore the timing experiment',
       },
     ],

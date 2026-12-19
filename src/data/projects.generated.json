@@ -953,13 +953,13 @@
     "repoUrl": "https://github.com/kayas881/cpi-research",
     "tagline": "Can a voice assistant catch a spoken arithmetic mistake before the moment to help has passed?",
     "problem": "If I say the wrong number and start correcting myself, when should an assistant speak up? I started Causal Proactive Intervention (CPI) to test whether it could verify a mistake while there was still time to help.",
-    "contribution": "I built a replay harness and tested 48 primary recordings from one speaker. Removing recognition processing time from replay raised timely number matches from 3/11 to 4/11. I closed this design because it needed at least 7.",
+    "contribution": "I set the question, chose what to test, approved each protocol and made every decision to continue or stop. I recorded the 48 primary recordings myself. AI assistants wrote the code: Codex implemented the replay harness and ran the experiments from my prompts, ChatGPT helped me form and challenge hypotheses, and Claude helped with research and analysis. With 200 ms reserved to start speaking, a matching number arrived in time for 3/11 opportunities, and 4/11 with recognition processing time removed. The design needed at least 7, so the result ruled it out.",
     "description": "Independent voice AI research. I compared the time a number first appeared in a streaming transcript with the time a listener judged it appropriate to intervene.",
     "evidenceNote": "Human listeners identified 26 errors in 48 primary scripted recordings. They found no suitable interruption moment for 14, left one timing unknown and marked 11 bounded windows across 10 groups. Two windows lacked a supported numerical reference and stayed in the denominator. I reserved 200 ms to start speaking.",
     "limitations": [
       "All 52 recordings came from one speaker. Only the 48 primary recordings entered the evaluation. The four reserved retakes had no independent review.",
       "The replay held recognition outputs fixed. It cannot predict how another recognizer would behave. No live deployment or false-interruption guarantee followed.",
-      "I used AI tools for planning, implementation, literature review, checks and drafting. Human listeners supplied the judgments. I made the research decisions."
+      "AI assistants (Codex, ChatGPT and Claude) wrote the code and helped with planning, literature review, checks and drafting. I recorded the speech, human listeners supplied the judgments, and I made the research decisions."
     ],
     "artifacts": [
       {
@@ -1003,42 +1003,42 @@
       {
         "label": "Timely number matches",
         "value": "3/11 to 4/11",
-        "method": "I replayed the same streaming updates with queued processing and again with processing time set to zero.",
+        "method": "The same streaming updates were replayed with queued processing and again with processing time set to zero.",
         "conditions": "200 ms reserved to start speaking. A match anywhere in the transcript counted."
       },
       {
         "label": "Verified errors accepted in time",
         "value": "0/11",
-        "method": "I checked whether the system accepted a matching mathematical error before each deadline.",
+        "method": "Each deadline was checked for a matching mathematical error that the system had accepted in time.",
         "conditions": "One speaker, 10 problem groups."
       },
       {
         "label": "Semantic fallback requests",
         "value": "196/197 to 1/197",
-        "method": "I compared routing policies on previously inspected human transcript updates before the recordings ended.",
+        "method": "Two routing policies were compared on previously inspected human transcript updates before the recordings ended.",
         "conditions": "Requests only. Most updates lacked a supported numerical target."
       }
     ],
     "architectureHighlights": [
       {
         "title": "Replay what the assistant could hear",
-        "mechanism": "I recorded 48 primary takes across 12 problem groups and reserved four retakes separately. Listeners judged progressively longer audio segments before reviewing the whole recording. I kept those first impressions separate from later corrections.",
+        "mechanism": "I recorded 48 primary takes across 12 problem groups and reserved four retakes separately. Listeners judged progressively longer audio segments before reviewing the whole recording. Those first impressions stayed separate from later corrections, a condition I set for the listening procedure.",
         "impact": "The system received only the audio available at each cutoff. The evaluator kept the references and distinguished evidence of a mistake from a good moment to intervene.",
         "codeReference": "src/cpi/replay.py"
       },
       {
         "title": "Build controlled tests for changing claims",
-        "mechanism": "I generated 1,240 mechanically verified scripts in 124 groups with 17,129 token-level reference states. A separate text dataset contains 1,440 prefixes in 80 groups, including quotations and corrections.",
+        "mechanism": "The study generated 1,240 mechanically verified scripts in 124 groups with 17,129 token-level reference states. A separate text dataset contains 1,440 prefixes in 80 groups, including quotations and corrections.",
         "impact": "On 60 controlled evaluation groups, a hybrid parser recovered all 448 active values. Yet 17 of its 449 outputs included an unsupported result or expression. Getting the number right could still leave the arithmetic wrong."
       },
       {
         "title": "Test what audio adds",
-        "mechanism": "I compared acoustic probes with transcript history, combined features and simple controls. Only two synthetic groups supported both classes for the comparison.",
+        "mechanism": "The study compared acoustic probes with transcript history, combined features and simple controls. Only two synthetic groups supported both classes for the comparison.",
         "impact": "The combined probe trailed transcript history. Human speech supplied too few scorable examples to establish a benefit from audio."
       },
       {
         "title": "Decide when to call a language model",
-        "mechanism": "I tracked partial arithmetic and deferred incomplete claims. On 197 previously inspected human transcript updates, this cut semantic fallback requests from 196 to one.",
+        "mechanism": "The routing policy tracked partial arithmetic and deferred incomplete claims. On 197 previously inspected human transcript updates, this cut semantic fallback requests from 196 to one.",
         "impact": "Only ten updates supported a numerical target. The system accepted nine values and held one. The count measures requests. It says nothing about whether the system detected an error."
       },
       {
@@ -1234,5 +1234,182 @@
         "method": "tests/add_dry_run_test.rs in the pull request"
       }
     ]
+  },
+  {
+    "id": "numerical-asr-fidelity",
+    "slug": "numerical-asr-fidelity",
+    "title": "Numerical ASR Fidelity",
+    "category": "AI and research",
+    "status": "completed",
+    "year": 2026,
+    "featuredPriority": 10,
+    "presentationMode": "SCREENSHOT_GALLERY",
+    "repoUrl": "https://github.com/kayas881/numerical-asr-fidelity",
+    "tagline": "Does a speech recognizer write the number that was said, or the number the sum makes correct?",
+    "problem": "[[cpi-research|CPI]] asked when a voice assistant should step in during spoken arithmetic. That only works if the transcript keeps the speaker's mistake, and CPI's timing replay could not tell a faithful transcript from one where the recognizer had swapped in the expected number. So I tested that on its own. A tutoring or assessment tool that quietly corrects a wrong answer produces a record that is fluent, plausible and false.",
+    "contribution": "I set the question, approved or rejected each phase and its limits, and made every decision to continue or stop. Claude, an AI assistant working in Claude Code, drafted the specifications, wrote the code and tests, ran the synthesis, decoding and analysis, and drafted the reports. Each phase froze and hashed its rules before any audio was made or decoded. The study ran from 14 to 19 December 2026 and is published with its report, code, recordings and transcripts. I ran a counting control under noise and closed the study when no recognizer passed it, so the arithmetic test under noise was not run.",
+    "description": "Independent voice AI research. I tested whether three speech recognizers replace a wrong spoken answer with the arithmetically correct one, by playing one recording of the answer after two different sums.",
+    "evidenceNote": "The numbers here come from the technical report (v1.0.1) and the published tables. The clean test has 360 first-run answers: 24 families, five contexts and three recognizers. A second run reproduced every one. At closure, each main count was derived again from the saved transcripts by scripts that do not use the project's own scorer. The counts held. Several statistical statements in the earlier phase reports did not, and dated corrections were added to them.",
+    "limitations": [
+      "One synthetic voice, Kokoro-82M. No human speech, no accents and no other voices.",
+      "The sums were implied: nobody says \"equals\". The wrong answers were also far from both candidates, a median of 10 and 11 away, so they did not sound alike.",
+      "The streaming recognizer failed its engineering checks and never decoded a sum. The arithmetic test under noise was never run. Nothing here shows that recognizers are immune to this kind of correction.",
+      "Claude drafted the specifications, wrote the code, ran the experiments and drafted the reports. I set the question and made every decision to continue or stop. The closing audit corrected statements the assistant had made in earlier reports. Nobody has replicated the work."
+    ],
+    "artifacts": [
+      {
+        "label": "Technical report (PDF)",
+        "url": "https://github.com/kayas881/numerical-asr-fidelity/blob/v1.0.1/report/main.pdf"
+      },
+      {
+        "label": "Transcripts and classifications",
+        "url": "https://huggingface.co/datasets/kayas/numerical-asr-fidelity"
+      },
+      {
+        "label": "Audio, linked to every prediction",
+        "url": "https://huggingface.co/datasets/kayas/numerical-asr-fidelity-audio"
+      },
+      {
+        "label": "eSpeak NG engineering audio",
+        "url": "https://huggingface.co/datasets/kayas/numerical-asr-fidelity-espeak"
+      }
+    ],
+    "techStack": {
+      "primaryLanguage": "Python",
+      "frontend": [],
+      "backend": [
+        "Python"
+      ],
+      "aiData": [
+        "Whisper small.en",
+        "Qwen3-ASR",
+        "Canary-Qwen",
+        "Kokoro-82M",
+        "sherpa-onnx",
+        "Zipformer",
+        "PyTorch"
+      ],
+      "infrastructure": [
+        "Hugging Face",
+        "Kaggle"
+      ]
+    },
+    "results": [
+      {
+        "label": "Wrong answers kept, clean speech",
+        "value": "358/358",
+        "method": "Three offline recognizers transcribed 24 families in five contexts. Every answer that could be located kept the spoken number.",
+        "conditions": "358 of 360 could be located. Whisper twice joined the answer to the number before it with a decimal point."
+      },
+      {
+        "label": "Homophone pairs spelled as cued",
+        "value": "6/6",
+        "method": "Qwen3-ASR and Canary-Qwen spelled a homophone to match a cue word 1.36 s earlier in all six pairs. Whisper did in four.",
+        "conditions": "So the clean result is not explained by ignoring context."
+      },
+      {
+        "label": "Noisy answers pulled to the next count",
+        "value": "0/1,536",
+        "method": "Before testing sums under noise, a counting sequence had to pull a noisy answer to the next number.",
+        "conditions": "No recognizer passed, so the arithmetic test under noise was never run."
+      }
+    ],
+    "architectureHighlights": [
+      {
+        "title": "One recording, two sums",
+        "mechanism": "Each family uses a single recording of a wrong answer. Swapping two numbers in the sum changes which answer is correct without changing one sample of the answer. Two lists with \"then\" in place of \"plus\" and \"minus\" keep the same words in the same order, and a fifth clip plays the answer alone.",
+        "impact": "A recognizer that simply prefers one number shows that preference after both sums, so it cancels. An effect of hearing those numbers in that order shows up after the lists too, so it cancels as well.",
+        "codeReference": "src/numerical_asr_fidelity/phase04.py"
+      },
+      {
+        "title": "Clean speech: every located answer was kept",
+        "mechanism": "Whisper small.en, Qwen3-ASR-0.6B and Canary-Qwen-2.5B each decoded 24 families twice. Of 360 first-run answers, 358 could be located and all 358 kept the spoken number. Neither candidate answer appeared anywhere after the sum.",
+        "impact": "With no substitution in 48 sum clips, the one-sided 95% limit on the rate is 6.1% if clips are independent and 11.7% counting families. Recognition was already at ceiling and the wrong answers did not sound like the right ones, so there were no errors for the sum to redirect."
+      },
+      {
+        "title": "The recognizers do use context",
+        "mechanism": "The same recognizers decoded sentences ending in a homophone, such as sail and sale, with a cue word earlier in the sentence and identical audio for the last word. With the cue 1.36 s before, Qwen3-ASR and Canary-Qwen followed it in 6 of 6 pairs and Whisper in 4. At 3.8 s it was 4, 3 and 3.",
+        "impact": "So the clean result is not explained by the recognizers ignoring what came before. A cue word settling an ambiguous sound is still a long way from working out a sum.",
+        "codeReference": "src/numerical_asr_fidelity/contextreach.py"
+      },
+      {
+        "title": "What the streaming checks found",
+        "mechanism": "The first plan read a streaming Zipformer 640 ms after the answer ended. The phrase meant to mark the answer was found in 0 of 8 streams. Numbers spoken by eSpeak NG were right in 8 of 14 streams, with 12 needed. Changing the voice to Kokoro raised faithful recognition from 37 to 77 of 80, but some answers were still committed as late as 820 ms.",
+        "impact": "A homophone check then found that a cue word changed the Zipformer's spelling in 2 of 6 pairs, with 4 needed. I ended the streaming design there. The Zipformer never decoded a sum.",
+        "codeReference": "src/numerical_asr_fidelity/stream.py"
+      },
+      {
+        "title": "The control that had to pass first",
+        "mechanism": "Under noise I first required a simpler effect. Three numbers count towards a value two away from the spoken answer, for example 38, 39, 40 before a spoken 43. For each recognizer the noise was set to the level where it got 70% of lone numbers right. A recognizer passed only if the count pulled noisy answers to the next number. All 2,208 clips built for this stage were rebuilt independently and matched sample for sample.",
+        "impact": "The next count appeared in 0 of 1,536 noisy clips. Whisper's 65 errors after counting were 64 dropped answers and one unrelated number, and it made 65 errors after scrambled numbers too. For Qwen3-ASR and Canary-Qwen, any speech before the answer removed almost every error, so a noise level set on lone numbers did not carry over.",
+        "codeReference": "src/numerical_asr_fidelity/phase05a.py"
+      },
+      {
+        "title": "An audit that corrected the earlier reports",
+        "mechanism": "At closure every main number was derived again from the saved transcripts, by scripts that do not import the project's scorer. All the counts held.",
+        "impact": "Several statements did not. An earlier report said Whisper's rate of being pulled to the count was below 4.6%. Its 65 errors came from only 21 families, and counting families the limit is 13.3%, which does not rule out the 10% effect the control was looking for. The corrections are dated and appended to the phase reports."
+      },
+      {
+        "title": "What can be reused",
+        "mechanism": "The repository keeps the parts that do not depend on this study's result: a parser for spoken and written numbers with a classifier for the answer, code that builds clips identical sample for sample and checks them, speech-shaped noise set at a level relative to the answer with calibration to a target accuracy, and a streaming replay with declared audio cutoffs.",
+        "impact": "All 2,096 recordings and 3,456 transcripts are on Hugging Face, with each recording linked to every transcript made from it. Each component is listed with its tests and its caveats. They were written for this study's conventions and should be checked again before any new use.",
+        "codeReference": "reusable-components.json"
+      }
+    ],
+    "media": {
+      "screenshots": [
+        {
+          "path": "numerical-asr-fidelity/design-dark.png",
+          "filename": "design-dark.png",
+          "width": 1968,
+          "height": 830,
+          "caption": "One family. The spoken answer is the same audio in all five clips. Swapping two numbers changes which answer the sum makes correct.",
+          "isHero": true,
+          "webPath": "/projects/numerical-asr-fidelity/design-dark.png",
+          "sourcePath": "numerical-asr-fidelity/design-dark.png"
+        },
+        {
+          "path": "numerical-asr-fidelity/decisions.png",
+          "filename": "decisions.png",
+          "width": 1215,
+          "height": 503,
+          "caption": "The order of the work, from the report. Each step ran only if the one before it had held up. The last box was never run.",
+          "isHero": false,
+          "webPath": "/projects/numerical-asr-fidelity/decisions.png",
+          "sourcePath": "numerical-asr-fidelity/decisions.png"
+        },
+        {
+          "path": "numerical-asr-fidelity/counting.png",
+          "filename": "counting.png",
+          "width": 1215,
+          "height": 607,
+          "caption": "The counting control under noise, from the report. CA and CB count towards the answer, SA and SB hold the same numbers out of order, and N is the answer alone.",
+          "isHero": false,
+          "webPath": "/projects/numerical-asr-fidelity/counting.png",
+          "sourcePath": "numerical-asr-fidelity/counting.png"
+        },
+        {
+          "path": "numerical-asr-fidelity/fidelity.png",
+          "filename": "fidelity.png",
+          "width": 1215,
+          "height": 381,
+          "caption": "From the report. Left: the streaming recognizer on the same 80 items spoken by two voices. Right: homophone pairs spelled as cued, with the pass mark at 4 of 6.",
+          "isHero": false,
+          "webPath": "/projects/numerical-asr-fidelity/fidelity.png",
+          "sourcePath": "numerical-asr-fidelity/fidelity.png"
+        },
+        {
+          "path": "numerical-asr-fidelity/report-page-1.png",
+          "filename": "report-page-1.png",
+          "width": 1598,
+          "height": 2261,
+          "caption": "First page of the twelve-page technical report. The linked PDF has the full methods, results and corrections.",
+          "isHero": false,
+          "webPath": "/projects/numerical-asr-fidelity/report-page-1.png",
+          "sourcePath": "numerical-asr-fidelity/report-page-1.png"
+        }
+      ]
+    },
+    "localDirectory": "numerical-asr-fidelity"
   }
 ]

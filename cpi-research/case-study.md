@@ -1,6 +1,6 @@
 ---
 title: Why I closed the CPI design after two weeks
-summary: I tested whether a voice assistant could verify a spoken arithmetic mistake in time to say something. The design failed the test I had set for it, and I stopped there. These are the results that led to that decision.
+summary: I tested whether a voice assistant could verify a spoken arithmetic mistake in time to say something. The work produced a replay method, three datasets and a clear timing result. The design did not pass the test I had set for it. These are the results, the decision to stop and what is still useful.
 slug: cpi-research
 ---
 
@@ -80,12 +80,14 @@ Someone testing a different recognizer or a different interruption policy can st
 
 ## What I would do differently
 
-- Test whether the evidence arrives in time before anything else. I built extraction and routing first, and the timing result made much of that work beside the point.
+- Test whether the evidence arrives in time before anything else. Extraction and routing were built first, and the timing result made much of that work beside the point.
 - Settle the listening procedure before collecting recordings, and find out whether the study needs ethics review. I did not assess that, and the report says so.
 - Record more than one speaker. With one voice I cannot say how far any of this generalizes.
 
-The next question I want to investigate is whether mathematical context changes what a speech recognizer hears. If the exact same recording of an incorrect answer is placed after two different arithmetic questions, does the recognizer preserve the spoken number, or does its output shift towards the expected answer?
+## The question this left open
 
-I would also measure when the number first appears, when it becomes stable and whether subsequent recognition updates change it. This is a separate hypothesis that CPI did not test.
+CPI's timing test assumed that the transcript keeps the number the speaker said. I had not checked that. If the exact same recording of a wrong answer is placed after two different sums, does the recognizer keep the spoken number, or does its output shift towards the expected answer?
+
+I tested that next, as a separate study with its own protocol: [[numerical-asr-fidelity|Numerical ASR Fidelity]]. I had also planned to measure when a number first appears in a streaming transcript and when it settles. That part did not happen, because the streaming recognizer failed its checks before any sum was tried.
 
 [[cpi-research|The project page]] has the figures, the report and the code.
