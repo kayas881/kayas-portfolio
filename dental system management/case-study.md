@@ -33,7 +33,7 @@ In August 2026 the dashboard's order total was wrong. It was counting the rows t
 
 It was the same bug twice. I had fixed the limit in three places instead of in one shared helper, so nothing protected the next function that read the table.
 
-> **Evidence:** [b89b3b7](https://github.com/kayas881/Dental-system-management/commit/b89b3b7), 15 September 2025, adds the loop to three functions. [5920d47](https://github.com/kayas881/Dental-system-management/commit/5920d47), 10 August 2026, adds it to `getWorkOrdersWithBatchInfo`.
+> **Evidence:** [5a3a1c7](https://github.com/kayas881/Dental-system-management/commit/5a3a1c7), 15 September 2025, adds the loop to three functions. [141d254](https://github.com/kayas881/Dental-system-management/commit/141d254), 10 August 2026, adds it to `getWorkOrdersWithBatchInfo`.
 
 ## The fix that used up the data allowance
 
@@ -45,7 +45,7 @@ It ran out again in December. The work-orders screen was still downloading the f
 
 The December outage also forced a decision. The allowance resets each month, and the lab needed the site back before then. I had moved the database to a second Supabase account during the earlier outage, so the older project was out of date. I chose to take a fresh backup, restore it into the older project, and check the restored data before switching the site over. Pointing the site straight at the older database would have been faster, and it would have dropped the newest orders.
 
-> **Evidence:** [64f972a](https://github.com/kayas881/Dental-system-management/commit/64f972a) replaces the downloads with two summary functions, and [f134f60](https://github.com/kayas881/Dental-system-management/commit/f134f60) batches the billing-status requests. Both are from 6 October 2026.
+> **Evidence:** [da1c576](https://github.com/kayas881/Dental-system-management/commit/da1c576) replaces the downloads with two summary functions, and [c3c2a78](https://github.com/kayas881/Dental-system-management/commit/c3c2a78) batches the billing-status requests. Both are from 6 October 2026.
 
 ## Android printed the app instead of the bill
 
@@ -57,7 +57,7 @@ Bills are also printed from Android phones. On Android Chrome the print preview 
 
 The third version is the one that stayed in the code.
 
-> **Evidence:** [5c16f06](https://github.com/kayas881/Dental-system-management/commit/5c16f06), [594465a](https://github.com/kayas881/Dental-system-management/commit/594465a) and [3d2114f](https://github.com/kayas881/Dental-system-management/commit/3d2114f), in that order. The reason for each is written as a comment in [BillPrintUtils.js](https://github.com/kayas881/Dental-system-management/blob/main/src/components/bills/BillPrintUtils.js).
+> **Evidence:** [8782383](https://github.com/kayas881/Dental-system-management/commit/8782383), [cee6909](https://github.com/kayas881/Dental-system-management/commit/cee6909) and [2aba351](https://github.com/kayas881/Dental-system-management/commit/2aba351), in that order. The reason for each is written as a comment in [BillPrintUtils.js](https://github.com/kayas881/Dental-system-management/blob/main/src/components/bills/BillPrintUtils.js).
 
 ## What I would do differently
 
