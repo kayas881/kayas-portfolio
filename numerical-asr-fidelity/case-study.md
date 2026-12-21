@@ -1,6 +1,6 @@
 ---
 title: What three speech recognizers did with a wrong answer
-summary: I played one recording of a wrong answer after two different sums. On clean speech, three recognizers wrote down the number that was said every time I could find it in the transcript, while still using earlier words to spell homophones. The arithmetic test under noise needed a counting control to pass first. I ran the control and no recognizer passed it, so that test was not run. This is how the experiment was built, what it found and what it could not test.
+summary: One recording of a wrong answer was played after two different sums. On clean speech, three recognizers wrote down the number that was said every time I could find it in the transcript, while still using earlier words to spell homophones. The arithmetic test under noise needed a counting control to pass first. The control was run and no recognizer passed it, so that test was not run. This is how the experiment was built, what it found and what it could not test.
 slug: numerical-asr-fidelity
 order: 1
 ---

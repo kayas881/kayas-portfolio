@@ -4,41 +4,38 @@ Thane, Maharashtra, India | [ayan.salmani.dev@gmail.com](mailto:ayan.salmani.dev
 [github.com/kayas881](https://github.com/kayas881) | [kayas-portfolio.vercel.app](https://kayas-portfolio.vercel.app/) | [linkedin.com/in/ayan-salmani-aa8a9a27b](https://www.linkedin.com/in/ayan-salmani-aa8a9a27b/) | [huggingface.co/kayas](https://huggingface.co/kayas)
 
 ## Summary
-Software engineer focused on applied AI. Directed two independent studies of voice AI, published seven datasets, built a voice assistant with LLM tool calling and shipped full-stack apps to real clients.
+Final-year engineering student (B.E., graduating 2027) who builds full-stack apps for real users: a dental lab's order and billing system, a website monitor used daily at Saral Infosoft and a gym's membership app. I also ran two small evaluation studies of speech recognition.
 
-## Experience
-**Saral Infosoft | Web Development Intern | Jun 2026 - Present**
-- Worked on scheduled HTTP checks, latency tracking, DNS, TLS and timeout diagnostics and seven-day history retention for Saral Watch, using React, TypeScript, Node.js, Express, Prisma and MySQL.
-- Implemented one background job shared by scheduled checks and manual refreshes.
+## Client Project
+**Dental Lab Management | Freelance Full-Stack Developer | Jul 2025 - Oct 2025** | [project page](https://kayas-portfolio.vercel.app/?project=dental-lab-management)
+- Gathered requirements from a dental lab and replaced a paper notebook and hand-made Excel bills with a React and Supabase app: work orders, tooth charting, unpriced technician slips and owner-priced invoices.
+- Handed it over to the lab, which runs it on its own domain and still uses it daily. A [case study](https://kayas-portfolio.vercel.app/?case=dental-lab) covers three problems daily use exposed and my fixes.
+
+## Internships
+**Saral Infosoft | Web Development Intern | Jun 2026 - Present** | [github.com/kayas881/kayas-watch](https://github.com/kayas881/kayas-watch)
+- Built Saral Watch, a website monitoring tool, with React, TypeScript, Node.js, Express, Prisma and MySQL. The company's admin uses it daily to check whether clients' websites are down or have been hacked.
+- Wrote a Next.js and PostgreSQL first version, then rewrote it in React, Express and MySQL (Oct 2026).
 **Soryouth Renewable Energy Pvt. Ltd. | Web Developer Intern (CRM Technology) | Jun 2026 - Present**
-- Compared the old and new CRM screen by screen and wrote a seven-page review for the sales team, covering quotes, leads, follow-ups, deals, tickets and tasks. Now working on fixes from that review.
-**Dental Lab Management | Freelance Full-Stack Developer | Jul 2025 - Oct 2025**
-- Gathered requirements from the client and replaced a paper notebook and hand-made Excel bills with a React and Supabase app for work orders, tooth charting, technician slips and invoices. In daily use since.
-
-## Independent Research
-**Numerical ASR Fidelity | ASR Evaluation | 2026** | [github.com/kayas881/numerical-asr-fidelity](https://github.com/kayas881/numerical-asr-fidelity)
-- Defined the question and directed a controlled study of whether speech recognizers correct a wrong spoken answer. Published a [technical report](https://github.com/kayas881/numerical-asr-fidelity/blob/v1.0.1/report/main.pdf), [3,456 classified transcripts](https://huggingface.co/datasets/kayas/numerical-asr-fidelity) and [2,096 synthetic recordings](https://huggingface.co/datasets/kayas/numerical-asr-fidelity-audio).
-- Whisper, Qwen3-ASR and Canary-Qwen kept the spoken number in all 358 locatable clean-speech answers. None passed a noisy counting control, so the arithmetic test under noise was not run.
-**Causal Proactive Intervention (CPI) | Voice AI Evaluation | 2026** | [github.com/kayas881/cpi-research](https://github.com/kayas881/cpi-research)
-- Designed and directed a Python evaluation of streaming ASR that replays only audio available at each cutoff. Timely number matches: 3 of 11 (4 at zero processing cost) against 7 needed, ruling out the design.
-- Recorded all 48 test clips myself. Published a [technical report](https://github.com/kayas881/cpi-research/blob/v0.1.0/paper/report.pdf) and [three datasets](https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi) with 1,240 verified scripts.
+- Improved a solar company's CRM (Next.js, React, TypeScript, Prisma): role-based dashboards, automatic attendance punch-in and a workflow moving closed leads from Sales to Operations to Annual Maintenance.
+- Tested the workflows in Chrome with fictional data for admin, sales and operations users.
 
 ## Projects
-- [ElevenLabs CLI](https://github.com/elevenlabs/cli/pull/237) - Reproduced a bug where three add commands ignored the dry-run flag and opened a pull request in Rust with the fix and six integration tests. Open, awaiting review.
-- [Gymnos](https://gymnos.tech) - Built a React Native, Expo and Supabase app for memberships, payments and QR attendance, used by a gym in India. Added a voice workout logger for the Meta Global AI Developer Hackathon 2026.
-- [Race-OS](https://raceos.me) - Built a live React, Express and MongoDB app for transactions, invoices and tax estimates.
-- [Kayas Assistant](https://github.com/kayas881/kayas_Assistant) - Built a Python voice assistant for Windows with speech recognition, text-to-speech and a ReAct tool loop. Used UI Automation, OpenCV, OCR and Playwright for desktop and browser control.
-- [AgentRecover-500](https://huggingface.co/datasets/kayas/agent-recover-500) - Published 500 tool-call conversations where a call fails and the assistant recovers.
-- [College Assistant Chatbot](https://github.com/kayas881/College-assistant-chatbot) - Adapted [Mayooear's LangChain starter](https://github.com/mayooear/ai-pdf-chatbot-langchain/tree/138bba4f0782e5667f75df104743b11fc1308541) with my diploma team. Integrated document retrieval into a college website using TypeScript, Next.js and Pinecone.
-- [WanGP on Kaggle](https://github.com/kayas881/Wangp-new-kaggle) - Adapted WanGP and ComfyUI notebooks to run on Kaggle T4 GPUs.
+- [Gymnos](https://gymnos.tech) - React Native, Expo and Supabase app for memberships, payments and QR attendance, used by a gym in India. Added a voice workout logger for the Meta Global AI Developer Hackathon 2026.
+- [Race-OS](https://raceos.me) - Live React, Express and MongoDB app for transactions, invoices and tax estimates.
+- **Hindi voice receptionist for clinics (Dec 2026)** - Working demo, not deployed at a clinic. Takes appointment calls in Hindi with Sarvam Voice Agents and saves bookings to a Google Sheet. [Demo video](https://lnkd.in/p/deyEHr-i).
+- [ElevenLabs CLI PR #237](https://github.com/elevenlabs/cli/pull/237) - Open, awaiting maintainer review. Fixes three add commands ignoring the dry-run flag ([issue #234](https://github.com/elevenlabs/cli/issues/234)), in Rust with six integration tests. Also reported a docs error ([issue #235](https://github.com/elevenlabs/cli/issues/235)), which the maintainers fixed the same day.
+- [Kayas Assistant](https://github.com/kayas881/kayas_Assistant) - Python voice assistant for Windows with speech recognition, text-to-speech and an LLM tool loop for desktop and browser control.
+
+## Research
+- Set the questions, stop rules and go/no-go decisions for two small evaluation studies of speech recognition. Implementation, design and drafting were AI-assisted, as each report states. Recorded the 48 test clips for one study myself.
+- [CPI](https://github.com/kayas881/cpi-research): a streaming recognizer delivered the number in time for 3 of 11 chances, against 7 needed. [Numerical ASR Fidelity](https://github.com/kayas881/numerical-asr-fidelity): on clean synthetic speech, three recognizers kept a wrong spoken answer in all 358 locatable cases. Published two reports and six datasets ([CPI](https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi), [NAF](https://huggingface.co/collections/kayas/numerical-asr-fidelity)).
 
 ## Technical Skills
-**Languages and frameworks** - TypeScript, JavaScript, Python, PHP, React, React Native, Next.js, Node.js
-**Backend and data** - Express, REST APIs, SQL, PostgreSQL, MySQL, MongoDB, Prisma, Supabase, SQLite
-**Applied AI** - Automatic speech recognition (ASR) evaluation, dataset engineering, LLM tool calling, retrieval-augmented generation (RAG), LangChain, Pinecone, LoRA fine-tuning
-**Tools and automation** - Git, Docker, Playwright, OpenCV, OCR, PyTorch, Hugging Face Transformers
+**Languages and frameworks** - TypeScript, JavaScript, Python, React, React Native, Next.js, Node.js
+**Backend and data** - Express, REST APIs, SQL, PostgreSQL, MySQL, MongoDB, Prisma, Supabase
+**Tools** - Git, Docker, Playwright, GitHub Actions
+**Applied AI** - ASR evaluation, LLM tool calling, RAG
 
 ## Education
-**Shah & Anchor Kutchhi Engineering College** - B.E. in Electronics and Telecommunication Engineering
-2024 - 2027 (expected) | CGPA 7.8/10
+**Shah & Anchor Kutchhi Engineering College** - B.E. in Electronics and Telecommunication Engineering | 2024 - July 2027 (expected) | CGPA 7.8/10
 **St. Xavier's Technical Institute** - Diploma in Electronics and Telecommunication | 2021 - 2024 | 78.10%

@@ -36,19 +36,19 @@ export const workGroups: WorkGroup[] = [
   {
     id: 'research',
     title: 'Research',
-    proof: 'Two voice AI studies, each published with its report, data, code and limits.',
+    proof: 'Two small evaluation studies of speech recognition, each published with its report, data, code and limits.',
     layout: 'pair',
     entries: [
       {
         id: 'numerical-asr-fidelity',
-        label: 'Independent research',
+        label: 'Evaluation study',
         headline: 'Does speech recognition correct a wrong spoken answer?',
         summary: 'One recording of a wrong answer follows two different sums. On clean speech, three recognizers wrote the spoken number in all 358 answers that could be located, and the same recognizers did use earlier words to spell homophones. A counting control under noise was run and no recognizer passed it, so the arithmetic test under noise was not run. The recordings, transcripts and code are published.',
         action: 'Hear the experiment',
       },
       {
         id: 'cpi-research',
-        label: 'Independent research',
+        label: 'Evaluation study',
         headline: 'When should a voice assistant interrupt?',
         summary: 'A replay harness gives a recognizer only the audio available at each moment. On 48 recordings from one speaker, a matching number arrived in time for 3 of 11 opportunities, and 4 with processing time set to zero. The design needed 7, and no verified mistake was accepted in time. The harness and three datasets are published.',
         action: 'Explore the timing experiment',
@@ -116,7 +116,7 @@ export const workGroups: WorkGroup[] = [
       {
         id: 'elevenlabs-cli',
         label: 'Bug report and fix',
-        summary: 'The ElevenLabs CLI’s dry-run flag created a real agent. I reported it, traced the cause and sent a fix with tests. The pull request is open and unreviewed.',
+        summary: 'The ElevenLabs CLI’s dry-run flag created a real agent. I reported it, traced the cause and sent a fix with tests. Pull request #237 is open, awaiting maintainer review.',
         action: 'Read the bug and the fix',
       },
       {

@@ -22,7 +22,7 @@ const experience: ExperienceEntry[] = [
     role: 'Web development internship',
     dates: 'June 2026–present',
     current: true,
-    summary: 'I work on website monitoring.',
+    summary: 'I built Saral Watch, a website monitor. The company’s admin uses it daily to check whether clients’ websites are down or have been hacked.',
     projectId: 'kayas-watch',
     linkLabel: 'See Saral Watch',
   },
@@ -31,7 +31,7 @@ const experience: ExperienceEntry[] = [
     role: 'CRM internship',
     dates: 'June 2026–present',
     current: true,
-    summary: 'I compared the old and new CRM screen by screen and wrote a review for the sales team. I am now working on fixes from that review.',
+    summary: 'I improve the company’s CRM: role-based dashboards, automatic attendance punch-in, and a workflow that moves closed leads from Sales to Operations and then to Annual Maintenance. I test each workflow with fictional data for every role.',
   },
   {
     organization: 'Dental lab',

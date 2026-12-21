@@ -314,7 +314,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
               I build full-stack software and test voice AI.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
-              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. My independent research started with a question about timing. Can a voice assistant catch a mistake before I correct myself? That led to a second. Does the speech recognizer write the mistake down at all?
+              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. I’ve also run two small evaluation studies of speech recognition, with AI-assisted implementation, design and drafting. The first started with a question about timing. Can a voice assistant catch a mistake before I correct myself? That led to a second. Does the speech recognizer write the mistake down at all?
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <a href="#featured-work" className="landing-primary-action">
