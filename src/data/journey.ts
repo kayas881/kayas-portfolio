@@ -21,9 +21,9 @@ export interface JourneyEntry {
 export const journey: JourneyEntry[] = [
   {
     id: 'ayaka-discord-bot',
-    year: 2024,
+    year: 2022,
     title: 'Ayaka, a Discord bot',
-    text: 'As a teenager I was obsessed with Discord bots. I hand-coded Ayaka in JavaScript, a game with collectible characters, profile cards and battles, and often spent days and nights on a single feature. The people in my Discord server played with it.',
+    text: "As a teenager I was obsessed with Discord bots. In 2022 I started Ayaka, a JavaScript game with collectible characters, profile cards and battles, started from T.F.A's open-source template. I often spent days and nights on a single feature. By October 2026, Discord counted 10,000 users across its servers.",
     links: [
       { label: 'Bot', url: 'https://github.com/kayas881/ayaka-discord-bot' },
       { label: 'Dashboard', url: 'https://github.com/kayas881/Ayaka-Dashboard' },

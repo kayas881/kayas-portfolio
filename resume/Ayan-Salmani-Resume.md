@@ -9,7 +9,7 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 ## Client Project
 **Dental Lab Management | Freelance Full-Stack Developer | Jul 2025 - Oct 2025** | [project page](https://kayas-portfolio.vercel.app/?project=dental-lab-management)
 - Gathered requirements from a dental lab and replaced a paper notebook and hand-made Excel bills with a React and Supabase app: work orders, tooth charting, unpriced technician slips and owner-priced invoices.
-- Handed it over to the lab, which runs it on its own domain and still uses it daily. A [case study](https://kayas-portfolio.vercel.app/?case=dental-lab) covers three problems daily use exposed and my fixes.
+- Handed it over to the lab, which runs it on its own domain and still uses it daily. A [case study](https://kayas-portfolio.vercel.app/?case=dental-lab) covers three problems daily use exposed and how they were fixed.
 
 ## Internships
 **Saral Infosoft | Web Development Intern | Jun 2026 - Present** | [github.com/kayas881/kayas-watch](https://github.com/kayas881/kayas-watch)
@@ -17,7 +17,6 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 - Wrote a Next.js and PostgreSQL first version, then rewrote it in React, Express and MySQL (Oct 2026).
 **Soryouth Renewable Energy Pvt. Ltd. | Web Developer Intern (CRM Technology) | Jun 2026 - Present**
 - Improved a solar company's CRM (Next.js, React, TypeScript, Prisma): role-based dashboards, automatic attendance punch-in and a workflow moving closed leads from Sales to Operations to Annual Maintenance.
-- Tested the workflows in Chrome with fictional data for admin, sales and operations users.
 
 ## Projects
 - [Gymnos](https://gymnos.tech) - React Native, Expo and Supabase app for memberships, payments and QR attendance, used by a gym in India. Added a voice workout logger for the Meta Global AI Developer Hackathon 2026.
@@ -25,9 +24,10 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 - **Hindi voice receptionist for clinics (Dec 2026)** - Working demo, not deployed at a clinic. Takes appointment calls in Hindi with Sarvam Voice Agents and saves bookings to a Google Sheet. [Demo video](https://lnkd.in/p/deyEHr-i).
 - [ElevenLabs CLI PR #237](https://github.com/elevenlabs/cli/pull/237) - Open, awaiting maintainer review. Fixes three add commands ignoring the dry-run flag ([issue #234](https://github.com/elevenlabs/cli/issues/234)), in Rust with six integration tests. Also reported a docs error ([issue #235](https://github.com/elevenlabs/cli/issues/235)), which the maintainers fixed the same day.
 - [Kayas Assistant](https://github.com/kayas881/kayas_Assistant) - Python voice assistant for Windows with speech recognition, text-to-speech and an LLM tool loop for desktop and browser control.
+- [Ayaka](https://github.com/kayas881/ayaka-discord-bot) (2022-2024) - Discord game bot in JavaScript and MongoDB with collectible characters, battles and profile cards, built on an open-source template. Reached 10,000 users across its servers, per Discord.
 
 ## Research
-- Set the questions, stop rules and go/no-go decisions for two small evaluation studies of speech recognition. Implementation, design and drafting were AI-assisted, as each report states. Recorded the 48 test clips for one study myself.
+- Set the questions, stop rules and go/no-go decisions for two small speech-recognition studies, and recorded the 48 test clips for one. Implementation, design and drafting were AI-assisted, as each report states.
 - [CPI](https://github.com/kayas881/cpi-research): a streaming recognizer delivered the number in time for 3 of 11 chances, against 7 needed. [Numerical ASR Fidelity](https://github.com/kayas881/numerical-asr-fidelity): on clean synthetic speech, three recognizers kept a wrong spoken answer in all 358 locatable cases. Published two reports and six datasets ([CPI](https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi), [NAF](https://huggingface.co/collections/kayas/numerical-asr-fidelity)).
 
 ## Technical Skills
