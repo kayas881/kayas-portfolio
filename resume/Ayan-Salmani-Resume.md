@@ -4,7 +4,7 @@ Thane, Maharashtra, India | [ayan.salmani.dev@gmail.com](mailto:ayan.salmani.dev
 [github.com/kayas881](https://github.com/kayas881) | [kayas-portfolio.vercel.app](https://kayas-portfolio.vercel.app/) | [linkedin.com/in/ayan-salmani-aa8a9a27b](https://www.linkedin.com/in/ayan-salmani-aa8a9a27b/) | [huggingface.co/kayas](https://huggingface.co/kayas)
 
 ## Summary
-Final-year engineering student (B.E., graduating 2027) who builds full-stack apps for real users: a dental lab's order and billing system, a website monitor used daily at Saral Infosoft and a gym's membership app. I have also submitted open-source fixes to LiveKit and ElevenLabs.
+Final-year engineering student (B.E., graduating 2027) who builds full-stack apps for real users: a dental lab's order and billing system, a website monitor used daily at Saral Infosoft and a gym's membership app. I also published heardcheck, an open-source test tool for voice agents, and sent fixes to LiveKit and ElevenLabs.
 
 ## Client Project
 **Dental Lab Management | Freelance Full-Stack Developer | Jul 2025 - Oct 2025** | [project page](https://kayas-portfolio.vercel.app/?project=dental-lab-management)
@@ -22,9 +22,9 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 - [Gymnos](https://gymnos.tech) - React Native, Expo and Supabase app for memberships, payments and QR attendance, used by a gym in India. Added a voice workout logger for the Meta Global AI Developer Hackathon 2026.
 - [Race-OS](https://raceos.me) - Live React, Express and MongoDB app for transactions, invoices and tax estimates.
 - **Hindi voice receptionist for clinics (Dec 2026)** - Working demo, not deployed at a clinic. Takes appointment calls in Hindi with Sarvam Voice Agents and saves bookings to a Google Sheet. [Demo video](https://lnkd.in/p/deyEHr-i).
-- [LiveKit Agents PR #9467](https://github.com/livekit/agents/pull/9467) - Open, awaiting maintainer review. Fixes a bug where an interrupted voice agent remembered saying words the caller never heard, if the reply had a number ([issue #9466](https://github.com/livekit/agents/issues/9466)). Its record is within a word of the audio in 83% of synthetic tests, up from 49%. Python with tests, AI-assisted.
-- [ElevenLabs CLI PR #237](https://github.com/elevenlabs/cli/pull/237) - Open, awaiting maintainer review. Fixes three add commands ignoring the dry-run flag ([issue #234](https://github.com/elevenlabs/cli/issues/234)), in Rust with six tests. Also reported a docs error ([issue #235](https://github.com/elevenlabs/cli/issues/235)), fixed the same day.
-- [Kayas Assistant](https://github.com/kayas881/kayas_Assistant) - Windows voice assistant in Python with an LLM tool loop for desktop and browser.
+- [heardcheck](https://github.com/kayas881/heardcheck) (Dec 2026) - Python tool, published on [PyPI](https://pypi.org/project/heardcheck/). Finds what a voice agent remembers saying but the caller never heard. Caught 30 of 36 cases in a synthetic test, with 1 false alarm in 175. AI-assisted.
+- [LiveKit Agents PR #9467](https://github.com/livekit/agents/pull/9467) - Open, awaiting review. Stops interrupted agents remembering unheard words after a number ([issue #9466](https://github.com/livekit/agents/issues/9466)): right to within a word in 83% of synthetic tests, up from 49%. AI-assisted.
+- [ElevenLabs CLI PR #237](https://github.com/elevenlabs/cli/pull/237) - Open, awaiting review. Fixes three add commands ignoring the dry-run flag ([issue #234](https://github.com/elevenlabs/cli/issues/234)), in Rust with six tests. Also reported a docs error ([issue #235](https://github.com/elevenlabs/cli/issues/235)), fixed the same day.
 - [Ayaka](https://github.com/kayas881/ayaka-discord-bot) (2022-2024) - Discord game bot in JavaScript and MongoDB with collectible characters, battles and profile cards, built on an open-source template. Reached 10,000 users across its servers, per Discord.
 
 ## Research
