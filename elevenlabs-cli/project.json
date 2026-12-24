@@ -15,7 +15,7 @@
     "I tested on Windows 11 only. Nine tests fail there on the main branch as well, before and after this change."
   ],
   "evidenceNote": "Status read from GitHub on 16 December 2026: pull request #237 is open and awaiting review, issue #234 is open, and issue #235 is closed. An automated reviewer has commented on the pull request; no maintainer has. I prepared the pull request with Claude Code, as its description says. The two screenshots are crops of issue #235 as GitHub showed it. They are proof of the closed docs issue, not of the pull request, which is still unreviewed.",
-  "featuredPriority": 9,
+  "featuredPriority": 10,
   "liveUrl": null,
   "repoUrl": "https://github.com/elevenlabs/cli",
   "status": "in-review",

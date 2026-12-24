@@ -72,9 +72,9 @@ export const profile = {
     now: 'Interning at Saral Infosoft (web development) and Soryouth Renewable Energy (CRM), both since June 2026.',
     studying: 'B.E. in Electronics and Telecommunication Engineering at Shah & Anchor Kutchhi Engineering College, 2024–2027.',
     latest: {
-      text: 'A second voice AI study: do speech recognizers correct a wrong spoken answer? Published on 19 December 2026 with its report, recordings and transcripts.',
-      projectId: 'numerical-asr-fidelity',
-      linkLabel: 'See the study',
+      text: 'heardcheck, a tool that finds what a voice agent remembers saying but the caller never heard. Published on PyPI on 24 December 2026.',
+      projectId: 'heardcheck',
+      linkLabel: 'See the tool',
     },
   },
   portrait: {

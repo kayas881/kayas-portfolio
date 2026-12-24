@@ -5,7 +5,7 @@
   "category": "AI and research",
   "status": "completed",
   "year": 2026,
-  "featuredPriority": 10,
+  "featuredPriority": 11,
   "presentationMode": "SCREENSHOT_GALLERY",
   "repoUrl": "https://github.com/kayas881/numerical-asr-fidelity",
   "tagline": "Does a speech recognizer write the number that was said, or the number the sum makes correct?",

@@ -25,10 +25,10 @@ export interface WorkGroup {
   proof: string;
   /**
    * `feature`: one wide card. `pair`: two cards side by side, each with its
-   * image above the text. `row`: a full-width row of cards.
+   * image above the text. `row`: a full-width row of four cards. `trio`: of three.
    * `half`: shares a row with the next `half` group on wide screens.
    */
-  layout: 'feature' | 'pair' | 'row' | 'half';
+  layout: 'feature' | 'pair' | 'row' | 'trio' | 'half';
   entries: WorkEntry[];
 }
 
@@ -91,7 +91,7 @@ export const workGroups: WorkGroup[] = [
     id: 'agents',
     title: 'AI agents',
     proof: 'A voice assistant that acts on a Windows PC, and a document chatbot.',
-    layout: 'half',
+    layout: 'pair',
     entries: [
       {
         id: 'kayas-assistant',
@@ -110,9 +110,15 @@ export const workGroups: WorkGroup[] = [
   {
     id: 'open-source',
     title: 'Open source',
-    proof: 'A fix sent to someone else’s codebase, and notebooks other people use.',
-    layout: 'half',
+    proof: 'A tool published on PyPI, fixes sent to two other codebases, and notebooks other people use.',
+    layout: 'trio',
     entries: [
+      {
+        id: 'heardcheck',
+        label: 'Python tool',
+        summary: 'After a number, an interrupted LiveKit agent remembered words the caller never heard. I reported it, sent a fix that is awaiting review, and published a tool that finds this in recorded calls. Tested on synthetic voices only, and AI-assisted.',
+        action: 'See what it finds',
+      },
       {
         id: 'elevenlabs-cli',
         label: 'Bug report and fix',

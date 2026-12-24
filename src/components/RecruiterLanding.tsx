@@ -283,6 +283,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
     feature: '',
     pair: 'lg:grid-cols-2',
     row: 'sm:grid-cols-2 xl:grid-cols-4',
+    trio: 'md:grid-cols-3',
     half: 'sm:grid-cols-2',
   };
 

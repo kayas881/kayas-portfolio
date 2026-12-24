@@ -1,0 +1,126 @@
+{
+  "id": "heardcheck",
+  "localDirectory": "heardcheck",
+  "title": "heardcheck",
+  "slug": "heardcheck",
+  "category": "Open source",
+  "tagline": "What a voice agent remembers saying, but the caller never heard.",
+  "description": "An open-source Python tool that checks recorded calls from LiveKit voice agents. It flags the replies where the agent’s chat history holds words that the caller never heard.",
+  "problem": "When a caller interrupts, a voice agent has to guess how much of its reply was heard, and it saves that much in the chat history. LiveKit Agents counts syllables to make the guess, and it counts any number as one syllable. So after a price or a booking code, an interrupted agent can remember words the caller never heard. No error is logged, and the transcript looks fine.",
+  "contribution": "I reported the bug to LiveKit as issue #9466 and opened pull request #9467 with a fix and tests. It is open and awaiting review. Then I built heardcheck, which finds the same problem in calls that are already recorded, and published it on PyPI on 24 December 2026. I used AI help (Claude and Claude Code) for both.",
+  "limitations": [
+    "It works with English calls from LiveKit Agents. Every test used version 1.9.7.",
+    "All the test voices are synthetic. It has not been tested on real phone calls yet.",
+    "It only checks the end of each reply. It can’t tell when a number was cut off halfway.",
+    "LiveKit records on the agent’s side, so sound lost on the network or the phone line doesn’t show up.",
+    "Whisper sometimes mishears, so listen to a flagged reply before acting on it."
+  ],
+  "evidenceNote": "Test figures are from RESULTS.md in the repository, for heardcheck 0.1.0. The labels in that test are worked out from syllables, so they can be off by one word. Status read from GitHub on 24 December 2026: pull request #9467 and issue #9466 are open, and no maintainer has reviewed the fix yet. The screenshot is the first of the three sample calls in heardcheck demo; every name and number in it is made up.",
+  "featuredPriority": 9,
+  "presentationMode": "SCREENSHOT_GALLERY",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/kayas881/heardcheck",
+  "status": "active-development",
+  "year": 2026,
+  "techStack": {
+    "primaryLanguage": "Python",
+    "frontend": [],
+    "backend": [
+      "Python"
+    ],
+    "aiData": [
+      "faster-whisper",
+      "Whisper base.en"
+    ],
+    "infrastructure": [
+      "PyPI",
+      "uv",
+      "pytest",
+      "GitHub Actions",
+      "LiveKit Agents"
+    ]
+  },
+  "architectureHighlights": [
+    {
+      "title": "Reading the call",
+      "mechanism": "LiveKit can save a stereo recording and a session report for each call. heardcheck takes the agent’s side of the recording, cuts out the stretch where each reply was played, and transcribes it with a local Whisper model.",
+      "impact": "The calls stay on your computer, and no API key or account is needed.",
+      "codeReference": "src/heardcheck/call.py"
+    },
+    {
+      "title": "Finding the unheard words",
+      "mechanism": "It lines up the saved text with the transcript and looks for the last saved word that is in the audio. Anything after that was not heard. Prices, codes, dates and times are treated as one item, because their written and spoken forms differ.",
+      "impact": "Three or more unheard words at the end are flagged. One or two are marked but not flagged.",
+      "codeReference": "src/heardcheck/compare.py"
+    },
+    {
+      "title": "What it found in LiveKit Agents",
+      "mechanism": "Among test replies interrupted at random moments, 17 of 52 with a number kept three or more unheard words, against 1 of 56 without a number.",
+      "impact": "This is the bug that pull request #9467 fixes.",
+      "codeReference": "https://github.com/livekit/agents/issues/9466"
+    },
+    {
+      "title": "A check on a real LiveKit server",
+      "mechanism": "A second participant joined as the caller and recorded what reached them, without using anything from LiveKit’s records or heardcheck. The replies were recorded clips, interrupted at fixed moments, on one computer.",
+      "impact": "Over two calls, that recording agreed with all 24 verdicts.",
+      "codeReference": "real-server-test/README.md"
+    }
+  ],
+  "media": {
+    "youtubeUrl": null,
+    "videoWalkthroughUrl": null,
+    "demoGifUrl": null,
+    "primaryEmbedUrl": null,
+    "screenshots": [
+      {
+        "path": "heardcheck/screenshots/demo.png",
+        "filename": "demo.png",
+        "caption": "heardcheck demo on a sample call: 4 of 12 replies are flagged UNHEARD, with the words the caller never heard in red brackets.",
+        "width": 1948,
+        "height": 978,
+        "aspectRatio": "2:1",
+        "isHero": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "label": "Unheard endings caught",
+      "value": "30 of 36",
+      "method": "RESULTS.md, replies with three or more unheard words",
+      "conditions": "synthetic voices, audio as recorded"
+    },
+    {
+      "label": "False alarms",
+      "value": "1 of 175",
+      "method": "RESULTS.md, replies with no more than one unheard word",
+      "conditions": "synthetic voices, audio as recorded"
+    },
+    {
+      "label": "LiveKit fix",
+      "value": "Open, awaiting review",
+      "method": "GitHub pull request #9467",
+      "conditions": "read 24 December 2026"
+    }
+  ],
+  "related": [
+    {
+      "label": "heardcheck on PyPI",
+      "url": "https://pypi.org/project/heardcheck/",
+      "note": "Try it with uvx heardcheck demo."
+    },
+    {
+      "label": "Test results",
+      "url": "https://github.com/kayas881/heardcheck/blob/main/RESULTS.md",
+      "note": "Every miss and every false alarm."
+    },
+    {
+      "label": "LiveKit issue #9466",
+      "url": "https://github.com/livekit/agents/issues/9466"
+    },
+    {
+      "label": "LiveKit pull request #9467",
+      "url": "https://github.com/livekit/agents/pull/9467"
+    }
+  ]
+}
