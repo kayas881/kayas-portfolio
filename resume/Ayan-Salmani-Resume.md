@@ -14,7 +14,6 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 ## Internships
 **Saral Infosoft | Web Development Intern | Jun 2026 - Present** | [github.com/kayas881/kayas-watch](https://github.com/kayas881/kayas-watch)
 - Built Saral Watch, a website monitoring tool, with React, TypeScript, Node.js, Express, Prisma and MySQL. The company's admin uses it daily to check whether clients' websites are down or have been hacked.
-- Wrote a Next.js and PostgreSQL first version, then rewrote it in React, Express and MySQL (Oct 2026).
 **Soryouth Renewable Energy Pvt. Ltd. | Web Developer Intern (CRM Technology) | Jun 2026 - Present**
 - Improved a solar company's CRM (Next.js, React, TypeScript, Prisma): role-based dashboards, automatic attendance punch-in and a workflow moving closed leads from Sales to Operations to Annual Maintenance.
 
@@ -25,11 +24,11 @@ Final-year engineering student (B.E., graduating 2027) who builds full-stack app
 - [heardcheck](https://github.com/kayas881/heardcheck) (Dec 2026) - Python tool, published on [PyPI](https://pypi.org/project/heardcheck/). Finds what a voice agent remembers saying but the caller never heard. Caught 30 of 36 cases in a synthetic test, with 1 false alarm in 175. AI-assisted.
 - [LiveKit Agents PR #9467](https://github.com/livekit/agents/pull/9467) - Open, awaiting review. Stops interrupted agents remembering unheard words after a number ([issue #9466](https://github.com/livekit/agents/issues/9466)): right to within a word in 83% of synthetic tests, up from 49%. AI-assisted.
 - [ElevenLabs CLI PR #237](https://github.com/elevenlabs/cli/pull/237) - Open, awaiting review. Fixes three add commands that ignored the dry-run flag ([issue #234](https://github.com/elevenlabs/cli/issues/234)), in Rust with six tests. Also reported a docs error ([issue #235](https://github.com/elevenlabs/cli/issues/235)), fixed the same day.
-- [Ayaka](https://github.com/kayas881/ayaka-discord-bot) (2022-2024) - Discord game bot in JavaScript and MongoDB with collectible characters, battles and profile cards, built on an open-source template. Reached 10,000 users across its servers, per Discord.
+- [Ayaka](https://github.com/kayas881/ayaka-discord-bot) (2022-2024) - Discord game bot on an open-source template. 10,000 users, per Discord.
 
 ## Research
-- Set the questions, stop rules and go/no-go decisions for two small speech-recognition studies, and recorded the 48 test clips for one. Implementation, design and drafting were AI-assisted, as each report states.
-- [CPI](https://github.com/kayas881/cpi-research): a streaming recognizer delivered the number in time for 3 of 11 chances, against 7 needed. [Numerical ASR Fidelity](https://github.com/kayas881/numerical-asr-fidelity): on clean synthetic speech, three recognizers kept a wrong spoken answer in all 358 locatable cases. Published two reports and six datasets ([CPI](https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi), [NAF](https://huggingface.co/collections/kayas/numerical-asr-fidelity)).
+- [Speaking up in time](https://github.com/kayas881/speaking-up-in-time) (Dec 2026) - Voice tutor that interrupts when a step in spoken maths is wrong. On 600 AI-voice recordings, not live, it corrected 115 of 300 wrong solutions in time, with 23 false alarms on 300 right ones (AI judge). Set the goals, approved the protocol; Claude did most of the work and wrote the code.
+- Two earlier speech-recognition studies, AI-assisted as each report states: set the questions, stop rules and go/no-go decisions, and recorded the 48 CPI test clips. [CPI](https://github.com/kayas881/cpi-research): a streaming recognizer delivered the number in time for 3 of 11 chances, against 7 needed. [Numerical ASR Fidelity](https://github.com/kayas881/numerical-asr-fidelity): on clean synthetic speech, three recognizers kept a wrong spoken answer in all 358 locatable cases. Six datasets published ([CPI](https://huggingface.co/collections/kayas/causal-proactive-intervention-cpi), [NAF](https://huggingface.co/collections/kayas/numerical-asr-fidelity)).
 
 ## Technical Skills
 **Languages and frameworks** - TypeScript, JavaScript, Python, React, React Native, Next.js, Node.js
