@@ -275,8 +275,10 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({ project }) => {
 
   const shot = shots[index];
   const many = shots.length > 1;
+  const { videoDetails } = project.media;
+  const squareVideo = videoDetails?.aspectRatio === '1:1';
   // A hosted video shows a black frame until it starts, so give it a still.
-  const poster = project.media.coverImage?.webPath ?? imageSrc(shots.find((item) => item.isHero) ?? shots[0] ?? ({} as Screenshot));
+  const poster = videoDetails?.posterWebPath ?? project.media.coverImage?.webPath ?? imageSrc(shots.find((item) => item.isHero) ?? shots[0] ?? ({} as Screenshot));
 
   return (
     <section aria-label="Media" className="min-w-0">
@@ -394,8 +396,9 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({ project }) => {
 
       {/* Video */}
       {tab === 'video' && videoUrl && (
-        <div>
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+        // A square video gets a square frame, with its caption beside it on wide screens.
+        <div className={squareVideo ? 'lg:grid lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:items-end lg:gap-8' : undefined}>
+          <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${squareVideo ? 'aspect-square max-w-[36rem]' : 'aspect-video'}`}>
             {error ? (
               <MediaError message={error} href={videoUrl} />
             ) : project.media.youtubeUrl ? (
@@ -409,6 +412,7 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({ project }) => {
             ) : project.media.videoWalkthroughUrl ? (
               <video
                 src={project.media.videoWalkthroughUrl}
+                aria-label={`${project.title} video`}
                 poster={poster}
                 preload="metadata"
                 controls
@@ -425,7 +429,8 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({ project }) => {
               />
             )}
           </div>
-          <p className="mt-2 text-sm text-slate-400">
+          <div className="mt-2 text-sm text-slate-400">
+            {videoDetails?.caption && <p className="mb-3 mt-3 max-w-[36rem] leading-6 text-slate-300">{videoDetails.caption}</p>}
             <a
               href={videoUrl}
               target="_blank"
@@ -434,7 +439,7 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({ project }) => {
             >
               Open the video on its own <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-          </p>
+          </div>
         </div>
       )}
 

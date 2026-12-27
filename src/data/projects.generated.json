@@ -1539,5 +1539,187 @@
       ]
     },
     "localDirectory": "numerical-asr-fidelity"
+  },
+  {
+    "id": "speaking-up-in-time",
+    "slug": "speaking-up-in-time",
+    "title": "Speaking up in time",
+    "category": "AI and research",
+    "status": "completed",
+    "year": 2026,
+    "featuredPriority": 12,
+    "presentationMode": "VIDEO_DEMO",
+    "repoUrl": "https://github.com/kayas881/speaking-up-in-time",
+    "tagline": "When should an AI interrupt? A voice tutor that speaks up when a step in spoken maths is wrong.",
+    "description": "Independent voice AI research. A voice tutor listens to someone solving a maths problem aloud and interrupts when a step is wrong. I built and tested it together with Claude, an AI tool that wrote the code. It ran on 600 recordings of an AI voice, not live, and no real students took part.",
+    "problem": "A student solves a maths problem aloud and makes a mistake. Can a voice tutor break in, in time, and say what went wrong, without interrupting students who are right? [[cpi-research|CPI]], my earlier project on the same question, verified no mistake in time. Here I came back to it with a tutor built for one task, tested on a public benchmark: Model Interruption Bench, with 600 spoken solutions, half with a mistake and half right.",
+    "contribution": "Claude, an AI made by Anthropic, did most of the work, including all of the code and the video. My part was to set the goals and the limits, choose between options and approve the protocol before the run. I also found the 13 listeners and the free quota for the judge, checked the sources and read 60 of the corrections. In the video I speak the lines, most of them written by Claude.",
+    "evidenceNote": "The numbers come from the paper of 27 December 2026, which is not peer-reviewed. \"False alarm\" is the judge's count. \"Interrupted\" is by timing only, so the two numbers differ. The code and protocols on GitHub are a copy with a single commit. The full history, with the protocols committed before the results, is in a private repository and can be shown on request.",
+    "limitations": [
+      "Recordings with AI voices, not live. No real student has used the tutor, and nothing here says whether being interrupted helps anyone learn.",
+      "The comparison with the six other agents is not strict: a different AI judge scored my tutor, and it had practised on this style of material.",
+      "Reading 60 of the corrections without seeing a verdict, I agreed with the judge on 45. After a second look it was 58, but that look was not blind, and agreement could hardly go down. The judge's 115 may be too high.",
+      "It was one run, with one AI voice, clean sound and school arithmetic. The language model has probably seen these questions.",
+      "The two moments in the video were chosen by hand."
+    ],
+    "artifacts": [
+      {
+        "label": "The paper (PDF)",
+        "url": "https://github.com/kayas881/speaking-up-in-time/releases/download/v1.0/report.pdf"
+      },
+      {
+        "label": "Evidence pack (ZIP, 6 MB)",
+        "url": "https://github.com/kayas881/speaking-up-in-time/releases/download/v1.0/cpi-timing-evidence.zip"
+      },
+      {
+        "label": "The paper as a web page",
+        "url": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/report.md"
+      },
+      {
+        "label": "The benchmark's paper (Kuan et al., 2026)",
+        "url": "https://aclanthology.org/2026.emnlp-main.2349/"
+      }
+    ],
+    "techStack": {
+      "primaryLanguage": "Python",
+      "frontend": [],
+      "backend": [
+        "Python"
+      ],
+      "aiData": [
+        "Nemotron Speech Streaming 0.6B",
+        "Qwen3.6-35B-A3B",
+        "Piper",
+        "sherpa-onnx",
+        "llama.cpp",
+        "ONNX Runtime",
+        "PyTorch"
+      ],
+      "infrastructure": [
+        "Kaggle",
+        "Cloudflare"
+      ]
+    },
+    "results": [
+      {
+        "label": "Wrong solutions corrected in time",
+        "value": "115/300",
+        "method": "One run on 26 December 2026, scored by an AI judge, GPT-5.4.",
+        "conditions": "That is 38.3%, with a 95% interval of 33 to 44."
+      },
+      {
+        "label": "Right solutions with a false alarm",
+        "value": "23/300",
+        "method": "The judge's count from the same run.",
+        "conditions": "That is 7.7%, with a 95% interval of 5 to 11. Five of them came after the student had finished."
+      },
+      {
+        "label": "Right solutions interrupted",
+        "value": "21, or 37 at once",
+        "method": "Timing only, from the tutor's logs.",
+        "conditions": "It interrupted 21 of 300 as it ran, and would have interrupted 37 by speaking at once."
+      }
+    ],
+    "architectureHighlights": [
+      {
+        "title": "What happens before it speaks",
+        "mechanism": "A speech recognizer delivers words every 0.56 seconds, and a language model works out the question three times on its own. For each number the student states, the model gives the chance that it is wrong, and a calculator recomputes the spoken sums. A suspect number gets a second look, which in most cases asks whether the student could be right.",
+        "impact": "If the number still looks wrong, the tutor holds back until the student has gone on, for about six seconds at most, and says nothing if the student fixes it. At the median it spoke 4.6 seconds after hearing the number it objected to.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/study3/coach.py"
+      },
+      {
+        "title": "Committed, then run once",
+        "mechanism": "The tutor and its protocol were fixed before the benchmark was opened. The run used Kaggle machines with two T4 graphics cards. The model's thinking time was measured. The recognizer's delay was added by calculation.",
+        "impact": "Two rehearsals on another 120 solutions had given 28 and then 31 of 60 in time. The second flatters the tutor, because one change was written after reading those solutions. The benchmark came out lower than both, mostly because the tutor stayed silent more often.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/study3_protocol.md"
+      },
+      {
+        "title": "Next to six other voice agents",
+        "mechanism": "The benchmark's paper reports six agents. Gemini 2.5 Flash Live corrected 8.3% of the wrong solutions in time and raised a false alarm on 46.7% of the right ones. Freeze-Omni corrected none and raised a false alarm on 2.0%. Moshi and PersonaPlex raised one on more than 95%.",
+        "impact": "Setting my tutor's 38.3% and 7.7% beside them is not a strict comparison: a different AI judge scored it, GPT-5.4 instead of GPT-5.2, and it had practised on this style of material. The six had no practice and are general assistants.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/study3_results.md"
+      },
+      {
+        "title": "Late noticing, not slow thinking",
+        "mechanism": "Ninety corrections came too late or after the student had finished. In 72 of them the tutor reacted to a number said after the wrong step was over. In 52 other wrong solutions it stayed silent, and in 30 of those no number ever got a careful look.",
+        "impact": "Most of the remaining mistakes slipped by because the tutor didn't notice them when they happened. Hearing was not the problem: 11,869 of 11,892 numbers were heard right.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/report.md#6-errors"
+      },
+      {
+        "title": "Sentences the judge never read",
+        "mechanism": "For 23 of the tutor's 275 sentences, the benchmark's recognizer returned nothing, although the sound was there in the 20 that were checked. The likely cause is a late change to the tutor: \"Wait,\" recorded beforehand, then a pause. All 23 had the shortest pause, 0.15 seconds.",
+        "impact": "With every sentence written down, the results would be about 40.3% and 8.7%, by Claude's reading. The second rehearsal had already lost one sentence, and that warning was missed.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/study3_results.md#what-broke"
+      },
+      {
+        "title": "Recompute the results",
+        "mechanism": "The evidence pack holds what was heard, the tutor's decisions and timings, the transcripts, the judge's answers and the readings. Its script, recompute.py, needs Python 3.11 or later, nothing else, and no internet.",
+        "impact": "It checks every file, scores all recordings again with the benchmark authors' code and the judge's saved answers, and compares the result with the published numbers. It takes about 20 seconds.",
+        "codeReference": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/study3/recompute.py"
+      }
+    ],
+    "media": {
+      "youtubeUrl": null,
+      "videoWalkthroughUrl": "https://github.com/user-attachments/assets/a7143966-dbf9-483f-9eef-ef4352e357b1",
+      "videoDetails": {
+        "aspectRatio": "1:1",
+        "poster": "speaking-up-in-time/video-still.jpg",
+        "caption": "93 seconds, with sound. Two recordings from the test, chosen by hand; a recorded run, not live. I speak in it; the student's and the tutor's voices are AI.",
+        "posterWebPath": "/projects/speaking-up-in-time/video-still.jpg"
+      },
+      "demoGifUrl": null,
+      "primaryEmbedUrl": null,
+      "coverImage": {
+        "path": "speaking-up-in-time/cover.jpg",
+        "alt": "Left: a desk lamp and a smart speaker on a desk at night, under the words Can you catch the mistake before the AI does? Right: Ayan Salmani, facing the camera.",
+        "width": 1920,
+        "height": 1080,
+        "webPath": "/projects/speaking-up-in-time/cover.jpg",
+        "sourcePath": "speaking-up-in-time/cover.jpg"
+      },
+      "screenshots": [
+        {
+          "path": "speaking-up-in-time/agents-dark.png",
+          "filename": "agents-dark.png",
+          "width": 1968,
+          "height": 830,
+          "caption": "Seven voice agents on the same 600 recordings. Not a strict comparison: a different AI judge scored my tutor, and it had practised on this style of material.",
+          "isHero": true,
+          "webPath": "/projects/speaking-up-in-time/agents-dark.png",
+          "sourcePath": "speaking-up-in-time/agents-dark.png"
+        },
+        {
+          "path": "speaking-up-in-time/waiting-dark.png",
+          "filename": "waiting-dark.png",
+          "width": 1968,
+          "height": 830,
+          "caption": "The same run, counted by timing only. Speaking at once would have been in time more often, and would have interrupted more students who were right.",
+          "isHero": false,
+          "webPath": "/projects/speaking-up-in-time/waiting-dark.png",
+          "sourcePath": "speaking-up-in-time/waiting-dark.png"
+        },
+        {
+          "path": "speaking-up-in-time/steps-dark.png",
+          "filename": "steps-dark.png",
+          "width": 1968,
+          "height": 830,
+          "caption": "The tutor's six steps. At three of them it can decide to stay quiet.",
+          "isHero": false,
+          "webPath": "/projects/speaking-up-in-time/steps-dark.png",
+          "sourcePath": "speaking-up-in-time/steps-dark.png"
+        },
+        {
+          "path": "speaking-up-in-time/report-page-1.png",
+          "filename": "report-page-1.png",
+          "width": 1598,
+          "height": 2262,
+          "caption": "The opening page of the twelve-page paper. The linked PDF has the full methods, results and errors.",
+          "isHero": false,
+          "webPath": "/projects/speaking-up-in-time/report-page-1.png",
+          "sourcePath": "speaking-up-in-time/report-page-1.png"
+        }
+      ]
+    },
+    "localDirectory": "speaking-up-in-time"
   }
 ]

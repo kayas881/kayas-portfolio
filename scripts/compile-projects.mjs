@@ -201,12 +201,21 @@ for (const entry of entries) {
       }
     }
 
+    // A still of the video's own shape, shown until the video starts.
+    let videoDetails = project.media?.videoDetails;
+    if (videoDetails?.poster) {
+      const posterFilename = path.basename(videoDetails.poster);
+      fs.copyFileSync(path.join(rootDir, videoDetails.poster), path.join(destProjectDir, posterFilename));
+      videoDetails = { ...videoDetails, posterWebPath: `/projects/${project.id}/${encodeURIComponent(posterFilename)}` };
+    }
+
     // Create normalized project object
     const normalizedProject = {
       ...project,
       localDirectory: entry.name,
       media: {
         ...project.media,
+        ...(videoDetails ? { videoDetails } : {}),
         ...(processedCoverImage ? { coverImage: processedCoverImage } : {}),
         screenshots: processedScreenshots
       }

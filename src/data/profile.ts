@@ -72,9 +72,9 @@ export const profile = {
     now: 'Interning at Saral Infosoft (web development) and Soryouth Renewable Energy (CRM), both since June 2026.',
     studying: 'B.E. in Electronics and Telecommunication Engineering at Shah & Anchor Kutchhi Engineering College, 2024–2027.',
     latest: {
-      text: 'heardcheck, a tool that finds what a voice agent remembers saying but the caller never heard. Published on PyPI on 24 December 2026.',
-      projectId: 'heardcheck',
-      linkLabel: 'See the tool',
+      text: 'Speaking up in time, a voice tutor that interrupts when a step in spoken maths is wrong. Published with its paper on 27 December 2026.',
+      projectId: 'speaking-up-in-time',
+      linkLabel: 'Watch the video',
     },
   },
   portrait: {

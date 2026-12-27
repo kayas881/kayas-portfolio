@@ -90,4 +90,6 @@ CPI's timing test assumed that the transcript keeps the number the speaker said.
 
 I tested that next, as a separate study with its own protocol: [[numerical-asr-fidelity|Numerical ASR Fidelity]]. I had also planned to measure when a number first appears in a streaming transcript and when it settles. That part did not happen, because the streaming recognizer failed its checks before any sum was tried.
 
+Later I came back to CPI's own question, when an assistant should speak up. [[speaking-up-in-time|Speaking up in time]] is a voice tutor that interrupts when a step in spoken maths is wrong, tested on recordings of an AI voice.
+
 [[cpi-research|The project page]] has the figures, the report and the code.

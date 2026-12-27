@@ -244,6 +244,27 @@
           "pattern": "^https?://",
           "description": "Hosted MP4/WebM video walkthrough asset link (e.g. GitHub attachment or CDN)."
         },
+        "videoDetails": {
+          "type": "object",
+          "description": "Optional details for the video in videoWalkthroughUrl.",
+          "properties": {
+            "aspectRatio": {
+              "type": "string",
+              "description": "The shape of the video, so its frame fits.",
+              "enum": ["16:9", "1:1"],
+              "default": "16:9"
+            },
+            "poster": {
+              "type": "string",
+              "description": "Relative workspace path to a still of the same shape, shown until the video starts. Falls back to the cover image."
+            },
+            "caption": {
+              "type": "string",
+              "description": "What the visitor is watching and how it was made."
+            }
+          },
+          "additionalProperties": false
+        },
         "demoGifUrl": {
           "type": ["string", "null"],
           "format": "uri",
@@ -268,6 +289,14 @@
             "alt": {
               "type": "string",
               "description": "Accessible description of the preview image."
+            },
+            "width": {
+              "type": "integer",
+              "description": "Native image pixel width."
+            },
+            "height": {
+              "type": "integer",
+              "description": "Native image pixel height."
             }
           },
           "additionalProperties": false

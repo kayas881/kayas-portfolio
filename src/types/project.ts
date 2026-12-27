@@ -45,13 +45,26 @@ export interface Screenshot {
 export interface ProjectCoverImage {
   path: string;
   alt: string;
+  width?: number;
+  height?: number;
   webPath?: string;
   sourcePath?: string;
+}
+
+/** Optional details for the video in `videoWalkthroughUrl`. */
+export interface ProjectVideoDetails {
+  /** The shape of the video, so its frame fits. 16:9 when left out. */
+  aspectRatio?: '16:9' | '1:1';
+  /** A still of the same shape, shown until the video starts. */
+  poster?: string;
+  posterWebPath?: string;
+  caption?: string;
 }
 
 export interface ProjectMedia {
   youtubeUrl?: string | null;
   videoWalkthroughUrl?: string | null;
+  videoDetails?: ProjectVideoDetails;
   demoGifUrl?: string | null;
   primaryEmbedUrl?: string | null;
   /** Optional reliable local preview used by project cards before falling back to a hero screenshot. */

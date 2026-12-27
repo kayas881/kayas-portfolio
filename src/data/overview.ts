@@ -11,7 +11,7 @@ export interface WorkEntry {
   id: string;
   /** What the entry is, in two or three words, short enough to share a line with the year added from project data. */
   label: string;
-  /** Used in place of the project title, for the one entry that leads with its question. */
+  /** Used in place of the project title, for entries that lead with their question. */
   headline?: string;
   summary: string;
   /** What opening the entry lets the visitor do. */
@@ -25,10 +25,11 @@ export interface WorkGroup {
   proof: string;
   /**
    * `feature`: one wide card. `pair`: two cards side by side, each with its
-   * image above the text. `row`: a full-width row of four cards. `trio`: of three.
+   * image above the text. `lead`: the first as one wide card, the others side
+   * by side below it. `row`: a full-width row of four cards. `trio`: of three.
    * `half`: shares a row with the next `half` group on wide screens.
    */
-  layout: 'feature' | 'pair' | 'row' | 'trio' | 'half';
+  layout: 'feature' | 'pair' | 'lead' | 'row' | 'trio' | 'half';
   entries: WorkEntry[];
 }
 
@@ -36,9 +37,16 @@ export const workGroups: WorkGroup[] = [
   {
     id: 'research',
     title: 'Research',
-    proof: 'Two small evaluation studies of speech recognition, each published with its report, data, code and limits.',
-    layout: 'pair',
+    proof: 'Three small studies of voice AI, each published with its report, data, code and limits.',
+    layout: 'lead',
     entries: [
+      {
+        id: 'speaking-up-in-time',
+        label: 'Voice tutor',
+        headline: 'When should an AI interrupt?',
+        summary: 'A voice tutor that speaks up when a step in spoken maths is wrong. On 600 recordings of an AI voice, not live, it corrected 115 of 300 wrong solutions in time and raised a false alarm on 23 of 300 right ones, by an AI judge’s count. It checks twice, then gives the student a few seconds to fix the mistake. Claude did most of the work, including the code. The paper, the code and the evidence are published.',
+        action: 'Watch the video',
+      },
       {
         id: 'numerical-asr-fidelity',
         label: 'Evaluation study',
@@ -49,7 +57,7 @@ export const workGroups: WorkGroup[] = [
       {
         id: 'cpi-research',
         label: 'Evaluation study',
-        headline: 'When should a voice assistant interrupt?',
+        headline: 'Does the number arrive in time?',
         summary: 'A replay harness gives a recognizer only the audio available at each moment. On 48 recordings from one speaker, a matching number arrived in time for 3 of 11 opportunities, and 4 with processing time set to zero. The design needed 7, and no verified mistake was accepted in time. The harness and three datasets are published.',
         action: 'Explore the timing experiment',
       },

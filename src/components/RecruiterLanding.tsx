@@ -274,7 +274,11 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
       <h3 id={`work-${group.id}`} className="text-lg font-semibold text-white">{group.title}</h3>
       <p className="mt-1 text-sm leading-6 text-slate-400">{group.proof}</p>
       <div className={`mt-4 grid gap-5 ${GROUP_GRID[group.layout]}`}>
-        {group.entries.map(group.layout === 'feature' ? featureCard : group.layout === 'pair' ? pairCard : smallCard)}
+        {group.layout === 'lead'
+          ? group.entries.map((entry, index) =>
+              index === 0 ? <div key={entry.id} className="min-w-0 lg:col-span-2">{featureCard(entry)}</div> : pairCard(entry)
+            )
+          : group.entries.map(group.layout === 'feature' ? featureCard : group.layout === 'pair' ? pairCard : smallCard)}
       </div>
     </section>
   );
@@ -282,6 +286,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
   const GROUP_GRID: Record<WorkGroup['layout'], string> = {
     feature: '',
     pair: 'lg:grid-cols-2',
+    lead: 'lg:grid-cols-2',
     row: 'sm:grid-cols-2 xl:grid-cols-4',
     trio: 'md:grid-cols-3',
     half: 'sm:grid-cols-2',
@@ -315,7 +320,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
               I build full-stack software and test voice AI.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg">
-              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. I’ve also run two small evaluation studies of speech recognition, with AI-assisted implementation, design and drafting. The first started with a question about timing. Can a voice assistant catch a mistake before I correct myself? That led to a second. Does the speech recognizer write the mistake down at all?
+              I’m a software engineer working across web and mobile apps, backend services and applied AI. I’ve built a dental lab’s order system and worked on website monitoring. I’ve also run three small studies of voice AI, with AI-assisted implementation, design and drafting. The first started with a question about timing. Can a voice assistant catch a mistake before I correct myself? That led to a second. Does the speech recognizer write the mistake down at all? The third came back to timing, with a voice tutor that interrupts when a step in spoken maths is wrong. Claude did most of that work.
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <a href="#featured-work" className="landing-primary-action">
@@ -410,7 +415,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
           <div className={splitInner}>
             <div>
               <h2 id="case-studies-heading" className={sectionHeading}>Case studies</h2>
-              <p className={sectionIntro}>Three longer accounts of a project: what worked, what went wrong and what I did about it.</p>
+              <p className={sectionIntro}>Four longer accounts of a project: what worked, what went wrong and what I did about it.</p>
             </div>
             {/* With an odd number of studies the first, the newest, takes the full row. */}
             <ul className="grid min-w-0 gap-5 md:grid-cols-2 md:[&>li:first-child:nth-last-child(odd)]:col-span-2">

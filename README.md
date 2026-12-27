@@ -42,10 +42,14 @@ project-schema.json  Shared project metadata schema
 college chatbot/
 cpi-research/
 dental system management/
+elevenlabs-cli/
 gymnos/
+heardcheck/
 Kayas-assistant/
 kayas-watch/
+numerical-asr-fidelity/
 raceos/
+speaking-up-in-time/
 Wangp-new-kaggle/
 ```
 
