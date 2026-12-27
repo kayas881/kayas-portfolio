@@ -27,6 +27,18 @@ export interface PublishedDataset {
 
 export const publishedDatasets: PublishedDataset[] = [
   {
+    id: 'speaking-up-in-time',
+    name: 'Speaking up in time cases',
+    summary: 'Every case of the benchmark run: what the student said, what the tutor said and when, and how it was judged.',
+    size: '600 recordings and 6,837 checks',
+    licence: 'CC BY 4.0, with Apache 2.0 and MIT parts',
+    downloads: 0,
+    likes: 0,
+    asOf: '2026-12-28',
+    url: 'https://huggingface.co/datasets/kayas/speaking-up-in-time',
+    parent: 'speaking-up-in-time',
+  },
+  {
     id: 'numerical-asr-fidelity',
     name: 'Numerical ASR Fidelity transcripts',
     summary: 'What three recognizers wrote for every clip in the study, with each answer classified.',

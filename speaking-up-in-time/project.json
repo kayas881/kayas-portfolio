@@ -30,6 +30,10 @@
       "url": "https://github.com/kayas881/speaking-up-in-time/releases/download/v1.0/cpi-timing-evidence.zip"
     },
     {
+      "label": "All 600 cases on Hugging Face",
+      "url": "https://huggingface.co/datasets/kayas/speaking-up-in-time"
+    },
+    {
       "label": "The paper as a web page",
       "url": "https://github.com/kayas881/speaking-up-in-time/blob/v1.0/docs/report.md"
     },
