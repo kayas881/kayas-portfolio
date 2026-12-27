@@ -495,7 +495,7 @@ export function RecruiterLanding({ projects, caseStudies, onSelectProject, onOpe
               })}
               {datasetDates.length > 0 && (
                 <p className="text-xs text-slate-400">
-                  Download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
+                  All-time download counts read from Hugging Face on {datasetDates.map(formatAsOf).join(' and ')}.
                 </p>
               )}
             </div>

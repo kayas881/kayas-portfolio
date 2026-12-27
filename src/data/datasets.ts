@@ -14,6 +14,7 @@ export interface PublishedDataset {
   summary: string;
   size: string;
   licence: string;
+  /** All-time total: `downloadsAllTime` in the API. Its `downloads` field covers only the last 30 days. */
   downloads: number;
   likes: number;
   /** ISO date the download and like counts were read from the Hugging Face API. */
@@ -116,7 +117,7 @@ export const publishedDatasets: PublishedDataset[] = [
     summary: 'Tool-calling conversations in which a call fails and the assistant recovers.',
     size: '500 conversations',
     licence: 'Apache 2.0',
-    downloads: 81,
+    downloads: 161,
     likes: 1,
     asOf: '2026-12-28',
     url: 'https://huggingface.co/datasets/kayas/agent-recover-500',
